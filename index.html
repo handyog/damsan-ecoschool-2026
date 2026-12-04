@@ -1113,25 +1113,33 @@
     <div class="tay-nguyen-border" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
       <div><strong class="text-white">Trường PTDT Nội Trú THPT Đam San</strong> • Giải thưởng Trường học Sinh thái ASEAN 2026</div>
-      <div class="font-mono text-amber-300">Tập thể Lớp 11A1 thực hiện</div>
+      <div class="flex items-center gap-3 font-mono text-amber-300"><span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 text-[11px]"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Đang kết nối Firebase...</span><span>Lớp 11A1</span></div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT                                                            -->
+  <!-- JAVASCRIPT — KẾT NỐI FIREBASE REALTIME DATABASE (LƯU VĨNH VIỄN)       -->
   <!-- ===================================================================== -->
   <script>
+    const DB_URL = "https://damsan-ecoschool-2026-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ADMIN_SECRET = "asean20260";
-    const KEYS = {
-      USERS: "ds_eco_users_v4",
-      SESSION: "ds_eco_session_v4",
-      ADMIN_ACTIVE: "ds_eco_admin_v4",
-      REPORTS: "ds_eco_reports_v4",
-      PLEDGES: "ds_eco_pledges_v4",
-      WATERING: "ds_eco_watering_v4",
-      NOTIFS: "ds_eco_notifs_v4",
-      LOGS: "ds_eco_logs_v4",
-      THEME: "ds_eco_theme_v4"
+
+    // Chỉ dùng localStorage cho phiên đăng nhập hiện tại & giao diện Sáng/Tối
+    const LOCAL_KEYS = {
+      SESSION: "ds_eco_session_v5",
+      ADMIN_ACTIVE: "ds_eco_admin_v5",
+      THEME: "ds_eco_theme_v5"
+    };
+
+    // Bộ nhớ đệm RAM đồng bộ trực tiếp từ Firebase Realtime Database
+    const STATE = {
+      users: {},
+      reports: {},
+      pledges: {},
+      watering: {},
+      notifs: {},
+      logs: {},
+      loaded: false
     };
 
     const GREEN_MESSAGES = [
@@ -1180,46 +1188,155 @@
       { q: "5. Khu KTX Trường PTDTNT THPT Đam San gồm mấy dãy nhà và bao nhiêu phòng?", opts: ["1 dãy – 40 phòng", "2 dãy B1 & B2 (3 tầng) – 82 phòng", "3 dãy – 100 phòng", "2 dãy – 50 phòng"], a: 1, exp: "Gồm 2 dãy B1 & B2, mỗi dãy 3 tầng với 82 phòng KTX." }
     ];
 
-    const loadJSON = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v !== null ? v : def; } catch { return def; } };
-    const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    /* ===== HÀM KẾT NỐI FIREBASE REALTIME DATABASE (REST API) ===== */
+    const safeKey = (str) => String(str).trim().toLowerCase().replace(/[.#$\[\]\/\s]+/g, "_");
+
+    async function fbGet(path) {
+      const res = await fetch(`${DB_URL}/${path}.json`);
+      if (!res.ok) throw new Error(`Firebase GET ${path} failed: ${res.status}`);
+      return await res.json();
+    }
+
+    async function fbPut(path, data) {
+      const res = await fetch(`${DB_URL}/${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(`Firebase PUT ${path} failed: ${res.status}`);
+      return await res.json();
+    }
+
+    async function fbPatch(path, data) {
+      const res = await fetch(`${DB_URL}/${path}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(`Firebase PATCH ${path} failed: ${res.status}`);
+      return await res.json();
+    }
+
+    async function fbDelete(path) {
+      const res = await fetch(`${DB_URL}/${path}.json`, { method: "DELETE" });
+      if (!res.ok) throw new Error(`Firebase DELETE ${path} failed: ${res.status}`);
+      return true;
+    }
+
+    function setCloudStatus(ok, text) {
+      const el = document.getElementById("cloudStatusBadge");
+      if (!el) return;
+      el.className = ok
+        ? "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 text-[11px]"
+        : "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-700 text-[11px]";
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${ok ? 'bg-emerald-400 animate-pulse' : 'bg-rose-400'}"></span> ${text}`;
+    }
+
+    // Tải toàn bộ dữ liệu từ Firebase về STATE
+    async function syncFromCloud(silent = false) {
+      try {
+        const root = (await fbGet("")) || {};
+        STATE.users = root.users || {};
+        STATE.reports = root.reports || {};
+        STATE.pledges = root.pledges || {};
+        STATE.watering = root.watering || {};
+        STATE.notifs = root.notifs || {};
+        STATE.logs = root.logs || {};
+        STATE.loaded = true;
+
+        // Khởi tạo tài khoản Giám khảo mẫu nếu chưa có trên Firebase
+        if (!STATE.users["giamkhao"]) {
+          const demoJudge = {
+            fullName: "Ban Giám Khảo Cuộc Thi",
+            username: "giamkhao",
+            phone: "0967181555",
+            gender: "Nam",
+            school: "BTC Ecoschool ASEAN",
+            className: "",
+            role: "Ban giám khảo",
+            isAdmin: false,
+            pass: "123456"
+          };
+          STATE.users["giamkhao"] = demoJudge;
+          await fbPut("users/giamkhao", demoJudge);
+        }
+
+        // Đồng bộ lại thông tin phiên đăng nhập nếu đang đăng nhập
+        const cur = getCurrentUser();
+        if (cur && STATE.users[safeKey(cur.username)]) {
+          localStorage.setItem(LOCAL_KEYS.SESSION, JSON.stringify(STATE.users[safeKey(cur.username)]));
+        }
+
+        setCloudStatus(true, "Firebase Cloud Online");
+        refreshAllUI();
+      } catch (err) {
+        console.error(err);
+        setCloudStatus(false, "Lỗi kết nối Firebase");
+        if (!silent) showToast("Không thể kết nối Firebase. Kiểm tra lại mạng hoặc Rules!", "error");
+      }
+    }
+
+    function refreshAllUI() {
+      syncAuthState();
+      renderWateringUI();
+      renderIncidents();
+      renderPledgeSection();
+      renderPledgeWall();
+      if (document.getElementById("view-admin").classList.contains("active-view")) {
+        renderAdminPanel();
+      }
+    }
+
     const todayISO = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
 
-    function getCurrentUser() { return loadJSON(KEYS.SESSION, null); }
+    function getCurrentUser() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_KEYS.SESSION)); } catch { return null; }
+    }
     function hasAdminPrivilege() {
       const u = getCurrentUser();
-      if (u && u.isAdmin) return true; // Giáo viên đã xác thực mã khi đăng ký
-      return localStorage.getItem(KEYS.ADMIN_ACTIVE) === "true";
+      if (u && u.isAdmin) return true;
+      return localStorage.getItem(LOCAL_KEYS.ADMIN_ACTIVE) === "true";
     }
 
-    function addLog(text) {
-      const logs = loadJSON(KEYS.LOGS, []);
+    function getUsersList() { return Object.values(STATE.users || {}); }
+    function getReportsList() { return Object.values(STATE.reports || {}).sort((a, b) => (b.id || 0) - (a.id || 0)); }
+    function getPledgesList() { return Object.values(STATE.pledges || {}).sort((a, b) => (b.id || 0) - (a.id || 0)); }
+    function getWateringList() { return Object.values(STATE.watering || {}).sort((a, b) => (b.id || 0) - (a.id || 0)); }
+    function getNotifsList() { return Object.values(STATE.notifs || {}).sort((a, b) => (b.id || 0) - (a.id || 0)); }
+    function getLogsList() { return Object.values(STATE.logs || {}).sort((a, b) => (b.id || 0) - (a.id || 0)); }
+
+    async function addLog(text) {
+      const id = Date.now();
       const now = new Date().toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
-      logs.unshift(`[${now}] ${text}`);
-      saveJSON(KEYS.LOGS, logs.slice(0, 100));
+      const entry = { id, text: `[${now}] ${text}` };
+      STATE.logs[id] = entry;
+      try { await fbPut(`logs/${id}`, entry); } catch (e) { console.error(e); }
     }
 
-    function pushNotif(targetUsername, message, type = "info") {
+    async function pushNotif(targetUsername, message, type = "info") {
       if (!targetUsername) return;
-      const all = loadJSON(KEYS.NOTIFS, []);
-      all.unshift({
-        id: Date.now() + Math.random(),
-        to: targetUsername,
+      const id = Date.now() + Math.floor(Math.random() * 1000);
+      const item = {
+        id,
+        to: safeKey(targetUsername),
         message,
         type,
         read: false,
         time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
-      });
-      saveJSON(KEYS.NOTIFS, all);
+      };
+      STATE.notifs[id] = item;
       renderNotifs();
+      try { await fbPut(`notifs/${id}`, item); } catch (e) { console.error(e); }
     }
 
-    // Gửi thông báo cho tất cả tài khoản Giáo viên (Admin)
-    function notifyAllAdmins(message) {
-      const admins = getUsers().filter(u => u.isAdmin);
-      admins.forEach(a => pushNotif(a.username, message, "info"));
+    async function notifyAllAdmins(message) {
+      const admins = getUsersList().filter(u => u.isAdmin);
+      for (const a of admins) {
+        await pushNotif(a.username, message, "info");
+      }
     }
 
     function showToast(msg, type = "success") {
@@ -1239,13 +1356,13 @@
 
     /* ===== SÁNG / TỐI (MẶC ĐỊNH SÁNG) ===== */
     function initTheme() {
-      const saved = localStorage.getItem(KEYS.THEME) || "light";
+      const saved = localStorage.getItem(LOCAL_KEYS.THEME) || "light";
       document.documentElement.classList.toggle("dark", saved === "dark");
       updateThemeIcon();
     }
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem(KEYS.THEME, isDark ? "dark" : "light");
+      localStorage.setItem(LOCAL_KEYS.THEME, isDark ? "dark" : "light");
       updateThemeIcon();
     }
     function updateThemeIcon() {
@@ -1275,7 +1392,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (viewId === "home") setTimeout(initHomeCharts, 80);
       if (viewId === "propaganda") renderWateringUI();
-      if (viewId === "admin") renderAdminPanel();
+      if (viewId === "admin") { syncFromCloud(true).then(renderAdminPanel); }
       if (viewId === "water-report") { updateReportAutoFill(); renderIncidents(); }
       if (viewId === "interactive") { renderPledgeSection(); renderPledgeWall(); }
     }
@@ -1295,10 +1412,8 @@
       });
     }
 
-    /* ===== ĐIỂM DANH TƯỚI CÂY (1 LẦN / NGÀY / TÀI KHOẢN + BÁO ADMIN) ===== */
-    function getWateringRecords() { return loadJSON(KEYS.WATERING, []); }
-
-    function handleWaterCheckin() {
+    /* ===== ĐIỂM DANH TƯỚI CÂY (LƯU FIREBASE • 1 LẦN/NGÀY/TÀI KHOẢN) ===== */
+    async function handleWaterCheckin() {
       const user = getCurrentUser();
       if (!user) {
         showToast("Vui lòng đăng nhập tài khoản để điểm danh tưới cây và lưu lịch sử!", "warning");
@@ -1306,9 +1421,8 @@
         return;
       }
       const today = todayISO();
-      const all = getWateringRecords();
-      const alreadyToday = all.some(r => r.username === user.username && r.date === today);
-      if (alreadyToday) {
+      const recordKey = `${safeKey(user.username)}_${today}`;
+      if (STATE.watering[recordKey]) {
         showToast("Hôm nay bạn đã điểm danh tưới cây rồi! Hãy quay lại vào ngày mai nhé.", "warning");
         renderWateringUI();
         return;
@@ -1319,7 +1433,7 @@
       const dateVN = new Date().toLocaleDateString("vi-VN");
       const record = {
         id: Date.now(),
-        username: user.username,
+        username: safeKey(user.username),
         fullName: user.fullName,
         unit: user.className ? `Lớp ${user.className}` : user.role,
         date: today,
@@ -1327,18 +1441,22 @@
         time: nowTime,
         message: msg
       };
-      all.unshift(record);
-      saveJSON(KEYS.WATERING, all);
 
-      document.getElementById("greenMsgBox").textContent = msg;
-      addLog(`🌱 ${user.fullName} (${record.unit}) đã điểm danh tưới cây ngày ${dateVN} lúc ${nowTime}`);
-      notifyAllAdmins(`🌱 Học sinh ${user.fullName} (${record.unit}) vừa điểm danh đã tưới cây hôm nay (${nowTime}).`);
-      renderWateringUI();
-      showToast("Điểm danh tưới cây thành công! Đã lưu vào lịch sử tài khoản và báo về Quản trị viên.");
+      try {
+        await fbPut(`watering/${recordKey}`, record);
+        STATE.watering[recordKey] = record;
+        document.getElementById("greenMsgBox").textContent = msg;
+        await addLog(`🌱 ${user.fullName} (${record.unit}) đã điểm danh tưới cây ngày ${dateVN} lúc ${nowTime}`);
+        await notifyAllAdmins(`🌱 Học sinh ${user.fullName} (${record.unit}) vừa điểm danh đã tưới cây hôm nay (${nowTime}).`);
+        renderWateringUI();
+        showToast("Điểm danh tưới cây thành công! Dữ liệu đã lưu vĩnh viễn trên Firebase.");
+      } catch {
+        showToast("Lỗi khi lưu điểm danh lên Firebase, vui lòng thử lại!", "error");
+      }
     }
 
     function renderWateringUI() {
-      const all = getWateringRecords();
+      const all = getWateringList();
       document.getElementById("qrTotalBadge").textContent = `${all.length} lượt toàn trường`;
       const user = getCurrentUser();
       const statusBox = document.getElementById("wateringUserStatus");
@@ -1355,8 +1473,9 @@
         return;
       }
 
-      const mine = all.filter(r => r.username === user.username);
-      const doneToday = mine.some(r => r.date === todayISO());
+      const uKey = safeKey(user.username);
+      const mine = all.filter(r => safeKey(r.username) === uKey);
+      const doneToday = !!STATE.watering[`${uKey}_${todayISO()}`];
 
       if (doneToday) {
         statusBox.innerHTML = `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ ${user.fullName} đã điểm danh tưới cây hôm nay!</span> (Mỗi ngày chỉ điểm danh 1 lần).`;
@@ -1399,14 +1518,7 @@
     }
     function closeLightbox() { document.getElementById("lightboxModal").classList.add("hidden"); }
 
-    /* ===== ĐĂNG KÝ / ĐĂNG NHẬP (GIÁM KHẢO KHÔNG CHỌN LỚP • GIÁO VIÊN NHẬP MÃ ADMIN) ===== */
-    function getUsers() {
-      const def = [{ fullName: "Ban Giám Khảo Cuộc Thi", username: "giamkhao", phone: "0967181555", gender: "Nam", school: "BTC Ecoschool ASEAN", className: "", role: "Ban giám khảo", isAdmin: false, pass: "123456" }];
-      const u = loadJSON(KEYS.USERS, null);
-      if (!u || !u.length) { saveJSON(KEYS.USERS, def); return def; }
-      return u;
-    }
-
+    /* ===== ĐĂNG KÝ / ĐĂNG NHẬP TRÊN FIREBASE ===== */
     function openAuthModal(mode) {
       document.getElementById("authModal").classList.remove("hidden");
       toggleAuthMode(mode);
@@ -1424,25 +1536,25 @@
       const school = document.getElementById("regSchool").value;
       const isDamSan = school.includes("Đam San") || school.includes("Dam San");
 
-      // Giám khảo & Giáo viên KHÔNG cần chọn lớp học (chỉ hiện lớp khi là Học sinh Đam San)
       const showClass = (role === "Học sinh") && isDamSan;
       document.getElementById("regClassBox").classList.toggle("hidden", !showClass);
 
-      // Giáo viên PHẢI nhập mã quản trị viên để xác thực
       const isTeacher = (role === "Giáo viên");
       document.getElementById("regTeacherCodeBox").classList.toggle("hidden", !isTeacher);
       document.getElementById("regTeacherAdminCode").required = isTeacher;
     }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
       e.preventDefault();
       const fullName = document.getElementById("regFullName").value.trim();
-      const username = document.getElementById("regUsername").value.trim().toLowerCase();
+      const username = safeKey(document.getElementById("regUsername").value);
       const phone = document.getElementById("regPhone").value.trim();
       const gender = document.getElementById("regGender").value;
       const school = document.getElementById("regSchool").value.trim();
       const role = document.getElementById("regRole").value;
       const pass = document.getElementById("regPassword").value;
+
+      if (!username) { showToast("Tên đăng nhập không hợp lệ!", "error"); return; }
 
       let grantedAdmin = false;
       if (role === "Giáo viên") {
@@ -1457,42 +1569,53 @@
       const isDamSan = school.includes("Đam San") || school.includes("Dam San");
       const className = (role === "Học sinh" && isDamSan) ? document.getElementById("regClassSelect").value : "";
 
-      const users = getUsers();
-      if (users.find(x => x.username === username)) { showToast("Tên đăng nhập đã tồn tại!", "error"); return; }
+      try {
+        const existing = await fbGet(`users/${username}`);
+        if (existing) { showToast("Tên đăng nhập này đã tồn tại trên hệ thống!", "error"); return; }
 
-      const newUser = { fullName, username, phone, gender, school, className, role, isAdmin: grantedAdmin, pass };
-      users.push(newUser);
-      saveJSON(KEYS.USERS, users);
-      saveJSON(KEYS.SESSION, newUser);
-      addLog(`Tài khoản mới đăng ký: ${fullName} (${role}${className ? " " + className : ""}${grantedAdmin ? " • Xác thực Admin" : ""})`);
-      closeAuthModal();
-      syncAuthState();
-      if (grantedAdmin) {
-        showToast(`Xác thực Giáo viên thành công! ${fullName} đã được cấp sẵn quyền Admin.`);
-      } else {
-        showToast(`Chào mừng ${fullName} đã tham gia Đam San Eco-School!`);
+        const newUser = { fullName, username, phone, gender, school, className, role, isAdmin: grantedAdmin, pass };
+        await fbPut(`users/${username}`, newUser);
+        STATE.users[username] = newUser;
+        localStorage.setItem(LOCAL_KEYS.SESSION, JSON.stringify(newUser));
+        await addLog(`Tài khoản mới đăng ký: ${fullName} (${role}${className ? " " + className : ""}${grantedAdmin ? " • Xác thực Admin" : ""})`);
+        closeAuthModal();
+        refreshAllUI();
+        showToast(grantedAdmin
+          ? `Xác thực Giáo viên thành công! ${fullName} đã được cấp sẵn quyền Admin.`
+          : `Đăng ký thành công! Tài khoản ${username} đã được lưu vĩnh viễn trên Firebase.`);
+      } catch {
+        showToast("Lỗi kết nối Firebase khi đăng ký, vui lòng thử lại!", "error");
       }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
-      const u = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const u = safeKey(document.getElementById("loginUsername").value);
       const p = document.getElementById("loginPassword").value;
-      const found = getUsers().find(x => x.username === u && x.pass === p);
-      if (!found) { showToast("Sai tên đăng nhập hoặc mật khẩu!", "error"); return; }
-      saveJSON(KEYS.SESSION, found);
-      addLog(`Đăng nhập: ${found.fullName} (${found.role})`);
-      closeAuthModal();
-      syncAuthState();
-      showToast(`Xin chào ${found.fullName}!${found.isAdmin ? " Quyền Admin Giáo viên đã tự động kích hoạt." : ""}`);
+
+      try {
+        const found = await fbGet(`users/${u}`);
+        if (!found || found.pass !== p) {
+          showToast("Sai tên đăng nhập hoặc mật khẩu!", "error");
+          return;
+        }
+        STATE.users[u] = found;
+        localStorage.setItem(LOCAL_KEYS.SESSION, JSON.stringify(found));
+        await addLog(`Đăng nhập: ${found.fullName} (${found.role})`);
+        closeAuthModal();
+        await syncFromCloud(true);
+        showToast(`Xin chào ${found.fullName}!${found.isAdmin ? " Quyền Admin Giáo viên đã tự động kích hoạt." : ""}`);
+      } catch {
+        showToast("Lỗi kết nối Firebase khi đăng nhập!", "error");
+      }
     }
 
     function logout() {
       const u = getCurrentUser();
       if (u) addLog(`Đăng xuất: ${u.fullName}`);
-      localStorage.removeItem(KEYS.SESSION);
-      localStorage.removeItem(KEYS.ADMIN_ACTIVE);
-      syncAuthState();
+      localStorage.removeItem(LOCAL_KEYS.SESSION);
+      localStorage.removeItem(LOCAL_KEYS.ADMIN_ACTIVE);
+      refreshAllUI();
       switchNav("home");
       showToast("Đã đăng xuất.", "info");
     }
@@ -1507,7 +1630,7 @@
       e.preventDefault();
       const code = document.getElementById("adminCodeInput").value.trim();
       if (code === ADMIN_SECRET) {
-        localStorage.setItem(KEYS.ADMIN_ACTIVE, "true");
+        localStorage.setItem(LOCAL_KEYS.ADMIN_ACTIVE, "true");
         addLog("Kích hoạt quyền Quản trị viên (Admin) bằng mã");
         closeAdminCodeModal();
         syncAuthState();
@@ -1519,7 +1642,7 @@
     }
 
     function deactivateAdmin() {
-      localStorage.removeItem(KEYS.ADMIN_ACTIVE);
+      localStorage.removeItem(LOCAL_KEYS.ADMIN_ACTIVE);
       const u = getCurrentUser();
       if (u && u.isAdmin) {
         showToast("Tài khoản Giáo viên luôn có sẵn quyền Admin.", "info");
@@ -1540,7 +1663,6 @@
       document.getElementById("authUserBox").classList.toggle("hidden", !user);
       document.getElementById("notifWrapper").classList.toggle("hidden", !user);
 
-      // Ẩn nút "Mã Admin" nếu đã là Giáo viên có sẵn Admin hoặc đã kích hoạt Admin
       document.getElementById("btnOpenAdminCode").classList.toggle("hidden", adm);
       document.getElementById("mobileBtnAdminCode").classList.toggle("hidden", adm);
 
@@ -1558,10 +1680,7 @@
         badge.className = `inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${adm ? "bg-emerald-600 text-white" : (isJudge ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-900")}`;
       }
       renderNotifs();
-      renderWateringUI();
       updateReportAutoFill();
-      renderPledgeSection();
-      renderIncidents();
     }
 
     /* ===== THÔNG BÁO ===== */
@@ -1569,7 +1688,8 @@
     function renderNotifs() {
       const user = getCurrentUser();
       if (!user) return;
-      const mine = loadJSON(KEYS.NOTIFS, []).filter(n => n.to === user.username);
+      const uKey = safeKey(user.username);
+      const mine = getNotifsList().filter(n => safeKey(n.to) === uKey);
       const unread = mine.filter(n => !n.read).length;
       const badge = document.getElementById("notifBadgeCount");
       badge.textContent = unread;
@@ -1582,14 +1702,20 @@
           <span class="text-[10px] font-mono text-slate-400">${n.time}</span>
         </div>`).join("") : `<div class="text-slate-400 text-center py-4">Chưa có thông báo nào.</div>`;
     }
-    function markAllNotifRead() {
+    async function markAllNotifRead() {
       const user = getCurrentUser();
       if (!user) return;
-      saveJSON(KEYS.NOTIFS, loadJSON(KEYS.NOTIFS, []).map(n => n.to === user.username ? { ...n, read: true } : n));
+      const uKey = safeKey(user.username);
+      const mine = getNotifsList().filter(n => safeKey(n.to) === uKey && !n.read);
+      for (const n of mine) {
+        n.read = true;
+        STATE.notifs[n.id] = n;
+        try { await fbPatch(`notifs/${n.id}`, { read: true }); } catch {}
+      }
       renderNotifs();
     }
 
-    /* ===== BÁO HỎNG KTX ===== */
+    /* ===== BÁO HỎNG KTX (LƯU FIREBASE + THU HỒI + ADMIN DUYỆT) ===== */
     function handleZoneChange() {
       const z = document.getElementById("mainZoneSelect").value;
       document.getElementById("ktxFields").classList.toggle("hidden", z !== "KTX");
@@ -1606,9 +1732,7 @@
       }
     }
 
-    function getReports() { return loadJSON(KEYS.REPORTS, []); }
-
-    document.getElementById("campusReportForm").addEventListener("submit", (e) => {
+    document.getElementById("campusReportForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const user = getCurrentUser();
       if (!user) { showToast("Vui lòng đăng nhập trước khi gửi phản ánh!", "warning"); openAuthModal("login"); return; }
@@ -1622,9 +1746,10 @@
       } else if (z === "NHA_AN") loc = "Khu Nhà ăn tập thể";
       else loc = "Khuôn viên sân trường / Vườn rau";
 
+      const id = Date.now();
       const item = {
-        id: Date.now(),
-        username: user.username,
+        id,
+        username: safeKey(user.username),
         reporter: `${user.fullName}${user.className ? " (" + user.className + ")" : ""}`,
         loc,
         type: document.getElementById("incidentType").value,
@@ -1632,30 +1757,38 @@
         status: "pending",
         time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
       };
-      const list = getReports();
-      list.unshift(item);
-      saveJSON(KEYS.REPORTS, list);
-      addLog(`🔧 ${item.reporter} gửi phản ánh hư hỏng tại ${loc}`);
-      notifyAllAdmins(`🔧 Phản ánh mới tại "${loc}" từ ${item.reporter} đang chờ xác nhận.`);
-      e.target.reset();
-      handleZoneChange();
-      renderIncidents();
-      showToast("Đã gửi phản ánh tới Admin! Bạn có thể thu hồi nếu Admin chưa xác nhận.");
+
+      try {
+        await fbPut(`reports/${id}`, item);
+        STATE.reports[id] = item;
+        await addLog(`🔧 ${item.reporter} gửi phản ánh hư hỏng tại ${loc}`);
+        await notifyAllAdmins(`🔧 Phản ánh mới tại "${loc}" từ ${item.reporter} đang chờ xác nhận.`);
+        e.target.reset();
+        handleZoneChange();
+        renderIncidents();
+        showToast("Đã gửi phản ánh lên Firebase tới Admin! Bạn có thể thu hồi nếu Admin chưa xác nhận.");
+      } catch {
+        showToast("Lỗi lưu phản ánh lên Firebase!", "error");
+      }
     });
 
-    function recallReport(id) {
+    async function recallReport(id) {
       const user = getCurrentUser();
-      const list = getReports();
-      const target = list.find(r => r.id === id);
-      if (!target || !user || target.username !== user.username || target.status !== "pending") return;
-      saveJSON(KEYS.REPORTS, list.filter(r => r.id !== id));
-      addLog(`${target.reporter} đã thu hồi phản ánh tại ${target.loc}`);
-      renderIncidents();
-      showToast("Đã thu hồi phản ánh thành công!", "info");
+      const target = STATE.reports[id];
+      if (!target || !user || safeKey(target.username) !== safeKey(user.username) || target.status !== "pending") return;
+      try {
+        await fbDelete(`reports/${id}`);
+        delete STATE.reports[id];
+        await addLog(`${target.reporter} đã thu hồi phản ánh tại ${target.loc}`);
+        renderIncidents();
+        showToast("Đã thu hồi phản ánh thành công!", "info");
+      } catch {
+        showToast("Lỗi khi thu hồi phản ánh!", "error");
+      }
     }
 
     function renderIncidents() {
-      const list = getReports();
+      const list = getReportsList();
       const user = getCurrentUser();
       document.getElementById("incidentCountBadge").textContent = `${list.length} phản ánh`;
       const container = document.getElementById("incidentListContainer");
@@ -1672,13 +1805,13 @@
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
           <div class="flex items-start justify-between gap-2">
             <strong class="text-slate-900 dark:text-white">${r.loc}</strong>
-            ${statusBadge[r.status]}
+            ${statusBadge[r.status] || statusBadge.pending}
           </div>
           <div class="text-taynguyen-red dark:text-amber-400 font-semibold">${r.type}</div>
           <p class="text-slate-600 dark:text-slate-300">${r.desc}</p>
           <div class="flex items-center justify-between pt-1 text-[11px] text-slate-400">
             <span>Người gửi: ${r.reporter} • ${r.time}</span>
-            ${(user && r.username === user.username && r.status === "pending")
+            ${(user && safeKey(r.username) === safeKey(user.username) && r.status === "pending")
               ? `<button type="button" onclick="recallReport(${r.id})" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white font-bold transition-colors">Thu hồi</button>`
               : ""}
           </div>
@@ -1686,8 +1819,7 @@
       `).join("");
     }
 
-    /* ===== BẢN CAM KẾT XANH (1 LẦN/TK) ===== */
-    function getPledges() { return loadJSON(KEYS.PLEDGES, []); }
+    /* ===== BẢN CAM KẾT XANH (LƯU FIREBASE • 1 LẦN/TK) ===== */
     function renderPledgeSection() {
       const box = document.getElementById("pledgeUserStateBox");
       const user = getCurrentUser();
@@ -1697,7 +1829,7 @@
         </div>`;
         return;
       }
-      const existing = getPledges().find(p => p.username === user.username);
+      const existing = STATE.pledges[safeKey(user.username)];
       if (existing) {
         box.innerHTML = `
           <div class="p-4 rounded-2xl border ${existing.status === "approved" ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300" : "bg-amber-50 dark:bg-amber-950/40 border-amber-300"} text-xs space-y-2">
@@ -1722,32 +1854,39 @@
         </form>`;
     }
 
-    function submitPledge(e) {
+    async function submitPledge(e) {
       e.preventDefault();
       const user = getCurrentUser();
       if (!user) return;
-      const list = getPledges();
-      if (list.some(p => p.username === user.username)) { showToast("Mỗi tài khoản chỉ được gửi bản cam kết 1 lần!", "warning"); return; }
+      const uKey = safeKey(user.username);
+      if (STATE.pledges[uKey]) { showToast("Mỗi tài khoản chỉ được gửi bản cam kết 1 lần!", "warning"); return; }
+
       const items = Array.from(document.querySelectorAll('input[name="pCheck"]:checked')).map(c => c.value);
-      list.unshift({
+      const pledge = {
         id: Date.now(),
-        username: user.username,
+        username: uKey,
         fullName: user.fullName,
         unit: user.className ? `Lớp ${user.className} • Đam San` : user.school,
         items,
         status: "pending",
         time: new Date().toLocaleDateString("vi-VN")
-      });
-      saveJSON(KEYS.PLEDGES, list);
-      addLog(`📝 ${user.fullName} đã gửi Bản Cam Kết Sống Xanh`);
-      notifyAllAdmins(`📝 ${user.fullName} vừa gửi Bản Cam Kết Sống Xanh đang chờ xác nhận.`);
-      renderPledgeSection();
-      renderPledgeWall();
-      showToast("Đã gửi Bản Cam Kết tới Admin chờ xác nhận!");
+      };
+
+      try {
+        await fbPut(`pledges/${uKey}`, pledge);
+        STATE.pledges[uKey] = pledge;
+        await addLog(`📝 ${user.fullName} đã gửi Bản Cam Kết Sống Xanh`);
+        await notifyAllAdmins(`📝 ${user.fullName} vừa gửi Bản Cam Kết Sống Xanh đang chờ xác nhận.`);
+        renderPledgeSection();
+        renderPledgeWall();
+        showToast("Đã gửi Bản Cam Kết lên Firebase tới Admin chờ xác nhận!");
+      } catch {
+        showToast("Lỗi khi lưu bản cam kết lên Firebase!", "error");
+      }
     }
 
     function renderPledgeWall() {
-      const approved = getPledges().filter(p => p.status === "approved");
+      const approved = getPledgesList().filter(p => p.status === "approved");
       document.getElementById("pledgeCounter").textContent = `${approved.length} đã xác nhận`;
       const wall = document.getElementById("pledgeWall");
       wall.innerHTML = approved.length ? approved.map(p => `
@@ -1759,11 +1898,11 @@
 
     /* ===== BẢNG QUẢN TRỊ ADMIN ===== */
     function renderAdminPanel() {
-      const users = getUsers();
-      const reports = getReports();
-      const pledges = getPledges();
-      const watering = getWateringRecords();
-      const logs = loadJSON(KEYS.LOGS, []);
+      const users = getUsersList();
+      const reports = getReportsList();
+      const pledges = getPledgesList();
+      const watering = getWateringList();
+      const logs = getLogsList();
 
       document.getElementById("admStatUsers").textContent = users.length;
       document.getElementById("admStatWatering").textContent = watering.length;
@@ -1792,8 +1931,8 @@
             <strong>${p.fullName} (${p.unit})</strong>
             <span class="font-mono text-[10px] font-bold ${p.status==='approved'?'text-emerald-600':'text-amber-600'}">${p.status==='approved'?'Đã xác nhận':'Chờ duyệt'}</span>
           </div>
-          <div class="text-slate-600 dark:text-slate-300">Nội dung: ${p.items.join(" • ")}</div>
-          ${p.status === "pending" ? `<button type="button" onclick="adminApprovePledge(${p.id})" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Xác nhận &amp; Chấp thuận Cam kết</button>` : ""}
+          <div class="text-slate-600 dark:text-slate-300">Nội dung: ${(p.items || []).join(" • ")}</div>
+          ${p.status === "pending" ? `<button type="button" onclick="adminApprovePledge('${p.username}')" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Xác nhận &amp; Chấp thuận Cam kết</button>` : ""}
         </div>`).join("") : `<div class="text-xs text-slate-400">Chưa có bản cam kết nào.</div>`;
 
       document.getElementById("adminWateringList").innerHTML = watering.length ? watering.map(w => `
@@ -1803,41 +1942,47 @@
         </div>`).join("") : `<div class="text-slate-400">Chưa có học sinh nào điểm danh tưới cây.</div>`;
 
       document.getElementById("adminActivityLog").innerHTML = logs.length
-        ? logs.map(l => `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300">${l}</div>`).join("")
+        ? logs.map(l => `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300">${l.text || l}</div>`).join("")
         : `<div class="text-slate-400">Chưa có hoạt động nào.</div>`;
     }
 
-    function adminHandleReport(id, decision) {
-      const list = getReports();
-      const target = list.find(r => r.id === id);
+    async function adminHandleReport(id, decision) {
+      const target = STATE.reports[id];
       if (!target) return;
-      target.status = decision;
-      saveJSON(KEYS.REPORTS, list);
-      if (decision === "approved") {
-        pushNotif(target.username, `✅ Phản ánh sự cố tại "${target.loc}" của bạn đã được Admin xác nhận và phê duyệt khắc phục!`, "success");
-        addLog(`Admin PHÊ DUYỆT phản ánh tại ${target.loc}`);
-        showToast("Đã phê duyệt phản ánh & gửi thông báo tới học sinh!");
-      } else {
-        pushNotif(target.username, `❌ Phản ánh tại "${target.loc}" của bạn đã bị Admin từ chối do không đúng sự thật hoặc quy định.`, "error");
-        addLog(`Admin TỪ CHỐI phản ánh tại ${target.loc}`);
-        showToast("Đã từ chối phản ánh & gửi thông báo tới học sinh!", "warning");
+      try {
+        await fbPatch(`reports/${id}`, { status: decision });
+        target.status = decision;
+        if (decision === "approved") {
+          await pushNotif(target.username, `✅ Phản ánh sự cố tại "${target.loc}" của bạn đã được Admin xác nhận và phê duyệt khắc phục!`, "success");
+          await addLog(`Admin PHÊ DUYỆT phản ánh tại ${target.loc}`);
+          showToast("Đã phê duyệt phản ánh & gửi thông báo tới học sinh!");
+        } else {
+          await pushNotif(target.username, `❌ Phản ánh tại "${target.loc}" của bạn đã bị Admin từ chối do không đúng sự thật hoặc quy định.`, "error");
+          await addLog(`Admin TỪ CHỐI phản ánh tại ${target.loc}`);
+          showToast("Đã từ chối phản ánh & gửi thông báo tới học sinh!", "warning");
+        }
+        renderAdminPanel();
+        renderIncidents();
+      } catch {
+        showToast("Lỗi khi cập nhật trạng thái lên Firebase!", "error");
       }
-      renderAdminPanel();
-      renderIncidents();
     }
 
-    function adminApprovePledge(id) {
-      const list = getPledges();
-      const target = list.find(p => p.id === id);
+    async function adminApprovePledge(usernameKey) {
+      const target = STATE.pledges[usernameKey];
       if (!target) return;
-      target.status = "approved";
-      saveJSON(KEYS.PLEDGES, list);
-      pushNotif(target.username, `🎉 Bản Cam Kết Sống Xanh của bạn đã được Admin chấp thuận và xác nhận!`, "success");
-      addLog(`Admin XÁC NHẬN bản cam kết của ${target.fullName}`);
-      renderAdminPanel();
-      renderPledgeWall();
-      renderPledgeSection();
-      showToast(`Đã xác nhận bản cam kết của ${target.fullName}!`);
+      try {
+        await fbPatch(`pledges/${usernameKey}`, { status: "approved" });
+        target.status = "approved";
+        await pushNotif(target.username, `🎉 Bản Cam Kết Sống Xanh của bạn đã được Admin chấp thuận và xác nhận!`, "success");
+        await addLog(`Admin XÁC NHẬN bản cam kết của ${target.fullName}`);
+        renderAdminPanel();
+        renderPledgeWall();
+        renderPledgeSection();
+        showToast(`Đã xác nhận bản cam kết của ${target.fullName}!`);
+      } catch {
+        showToast("Lỗi khi xác nhận bản cam kết trên Firebase!", "error");
+      }
     }
 
     /* ===== QUIZ, ĐÁNH GIÁ, BIỂU ĐỒ ===== */
@@ -1918,14 +2063,15 @@
         <div><h4 class="font-bold text-sm">${m.name}</h4><p class="text-xs text-slate-500 dark:text-slate-400">${m.role}</p></div>
       </div>`).join("");
 
-    window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("DOMContentLoaded", async () => {
       initTheme();
       lucide.createIcons();
-      syncAuthState();
       renderQuiz();
-      renderPledgeWall();
       filterEval("ALL");
       switchNav("home");
+      await syncFromCloud();
+      // Tự động đồng bộ dữ liệu mới mỗi 15 giây giữa các máy
+      setInterval(() => syncFromCloud(true), 15000);
     });
   </script>
 </body>
