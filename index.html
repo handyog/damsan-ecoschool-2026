@@ -4,1063 +4,1163 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đam San Eco-School 2026 | Trường Học Sinh Thái ASEAN</title>
-  <meta name="description" content="Cổng thông tin sinh thái và sáng kiến chuyển đổi số dự thi Trường học Sinh thái ASEAN 2026 - Trường PTDTNT THPT Đam San, Đắk Lắk." />
+  <meta name="description" content="Cổng thông tin tuyên truyền sinh thái, trưng bày sản phẩm và quản trị xanh dự thi Trường học Sinh thái ASEAN Việt Nam 2026 — Trường PTDT Nội Trú THPT Đam San, Đắk Lắk." />
 
-  <!-- Google Fonts: Be Vietnam Pro & Space Grotesk -->
+  <!-- FAVICON ĐỘC QUYỀN CHO TAB TRÌNH DUYỆT (Mái Nhà Rông + Cồng Chiêng + Mầm Xanh) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23991B1B'/%3E%3Cstop offset='50%25' stop-color='%23D97706'/%3E%3Cstop offset='100%25' stop-color='%2314532D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M50 10 L18 68 L26 72 L50 26 L74 72 L82 68 Z' fill='%23FEF3C7'/%3E%3Ccircle cx='50' cy='58' r='22' fill='%2314532D' stroke='%23F59E0B' stroke-width='4'/%3E%3Cpath d='M50 42 C41 51 43 63 50 70 C57 63 59 51 50 42 Z' fill='%2310B981'/%3E%3Ccircle cx='50' cy='58' r='4' fill='%23F59E0B'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN với Dark Mode Class -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
             taynguyen: {
-              red: '#991B1B',       /* Đỏ đất bazan / thổ cẩm */
-              ochre: '#D97706',     /* Vàng sáp ong / hoa dã quỳ */
-              forest: '#14532D',    /* Xanh đại ngàn */
-              emerald: '#059669',   /* Xanh chồi non */
-              bark: '#451A03',      /* Nâu gỗ nhà Rông */
-              cream: '#FEF9F2',     /* Nền be sáng ấm áp */
-              light: '#F8F6F0',
+              red: '#991B1B',
+              ochre: '#D97706',
+              forest: '#14532D',
+              emerald: '#059669',
+              bark: '#451A03',
+              cream: '#FEF9F2',
             }
-          },
-          boxShadow: {
-            'ethnic': '0 4px 20px -2px rgba(69, 26, 3, 0.08), 0 2px 6px -1px rgba(69, 26, 3, 0.04)',
-            'ethnic-lg': '0 12px 30px -4px rgba(69, 26, 3, 0.12), 0 4px 10px -2px rgba(69, 26, 3, 0.06)',
           }
         }
       }
     };
   </script>
 
-  <!-- Lucide Icons CDN -->
+  <!-- Lucide Icons & Chart.js -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
   <style>
-    /* Nền hoa văn thổ cẩm Tây Nguyên dệt mảnh */
-    .bg-brocade-pattern {
+    /* Nền thổ cẩm nhẹ cho Light & Dark Mode */
+    body {
       background-color: #FEF9F2;
-      background-image: radial-gradient(#D97706 0.75px, transparent 0.75px), radial-gradient(#14532D 0.75px, #FEF9F2 0.75px);
-      background-size: 30px 30px;
-      background-position: 0 0, 15px 15px;
-      background-opacity: 0.04;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(20, 83, 45, 0.1) 1px, #FEF9F2 1px);
+      background-size: 34px 34px;
+      background-position: 0 0, 17px 17px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+    html.dark body {
+      background-color: #0B1117;
+      background-image: radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(16, 185, 129, 0.08) 1px, #0B1117 1px);
     }
 
-    /* Dải hoa văn thổ cẩm Tây Nguyên truyền thống (Chiêng, ngọn lửa, hạt thóc, hoa pơ-lang) */
+    /* Dải hoa văn thổ cẩm Tây Nguyên chạy mượt */
     .tay-nguyen-border {
-      height: 10px;
+      height: 8px;
       width: 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' viewBox='0 0 64 10'%3E%3Crect width='64' height='10' fill='%237F1D1D'/%3E%3Cpolygon points='0,5 8,0 16,5 8,10' fill='%23F59E0B'/%3E%3Cpolygon points='16,5 24,0 32,5 24,10' fill='%2310B981'/%3E%3Cpolygon points='32,5 40,0 48,5 40,10' fill='%23FEF3C7'/%3E%3Cpolygon points='48,5 56,0 64,5 56,10' fill='%230284C7'/%3E%3Ccircle cx='8' cy='5' r='1.5' fill='%237F1D1D'/%3E%3Ccircle cx='24' cy='5' r='1.5' fill='%237F1D1D'/%3E%3Ccircle cx='40' cy='5' r='1.5' fill='%237F1D1D'/%3E%3Ccircle cx='56' cy='5' r='1.5' fill='%237F1D1D'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Crect width='64' height='8' fill='%237F1D1D'/%3E%3Cpolygon points='0,4 8,0 16,4 8,8' fill='%23F59E0B'/%3E%3Cpolygon points='16,4 24,0 32,4 24,8' fill='%2310B981'/%3E%3Cpolygon points='32,4 40,0 48,4 40,8' fill='%23FEF3C7'/%3E%3Cpolygon points='48,4 56,0 64,4 56,8' fill='%230EA5E9'/%3E%3C/svg%3E");
       background-repeat: repeat-x;
+      animation: brocadeSlide 24s linear infinite;
+    }
+    @keyframes brocadeSlide {
+      from { background-position: 0 0; }
+      to { background-position: 256px 0; }
     }
 
-    /* Card mang phong vị kiến trúc mộc mạc Tây Nguyên kết hợp kính mờ */
+    /* Logo chuyển động (Cồng chiêng xoay êm + Mầm xanh nhịp thở) */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes leafBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+    .logo-gong-ring {
+      transform-origin: 50px 56px;
+      animation: spinSlow 22s linear infinite;
+    }
+    .logo-leaf-pulse {
+      transform-origin: 50px 56px;
+      animation: leafBreathe 3.2s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng nền động Hero */
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(18px, -14px) scale(1.06); }
+      66% { transform: translate(-12px, 12px) scale(0.96); }
+    }
+    .orb-float { animation: floatOrb 9s ease-in-out infinite; }
+    .orb-float-delay { animation: floatOrb 12s ease-in-out infinite reverse; }
+
+    /* Card hiện đại mượt mà */
     .ethnic-card {
-      background: #FFFFFF;
-      border: 1px solid #EADDCE;
-      box-shadow: 0 4px 18px rgba(69, 26, 3, 0.05);
-      border-radius: 1.25rem;
-      transition: all 0.25s ease-in-out;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+      box-shadow: 0 8px 28px -6px rgba(69, 26, 3, 0.08);
+      border-radius: 1.5rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease, background-color 0.3s ease;
+    }
+    html.dark .ethnic-card {
+      background: rgba(21, 29, 40, 0.88);
+      border-color: rgba(245, 158, 11, 0.18);
+      box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45);
     }
     .ethnic-card:hover {
-      border-color: #D97706;
-      box-shadow: 0 10px 28px rgba(153, 27, 27, 0.09);
-      transform: translateY(-2px);
+      transform: translateY(-4px);
+      border-color: rgba(217, 119, 6, 0.55);
+      box-shadow: 0 18px 40px -10px rgba(153, 27, 27, 0.14);
     }
 
-    /* Tab phân chia các phần riêng biệt */
-    .view-section {
-      display: none;
-    }
+    /* Chuyển trang SPA cực mượt */
+    .view-section { display: none; }
     .view-section.active-view {
       display: block;
-      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: viewEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Custom scrollbar */
+    /* Pulse cảnh báo IoT */
+    @keyframes alarmPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+    }
+    .alarm-active { animation: alarmPulse 1.3s infinite; }
+
+    /* Thanh cuộn tinh gọn */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #FEF9F2; }
-    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(217, 119, 6, 0.45); border-radius: 999px; }
   </style>
 </head>
-<body class="bg-brocade-pattern text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col">
 
-  <!-- Dải thổ cẩm trên cùng -->
+  <!-- Dải thổ cẩm Tây Nguyên chuyển động -->
   <div class="tay-nguyen-border" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. HEADER & LOGO BẢN SẮC TÂY NGUYÊN (NHÀ RÔNG + CỒNG CHIÊNG + LÁ XANH) -->
+  <!-- 1. HEADER: LOGO ĐỘNG + MENU TÁCH BIỆT + DARK MODE + CHUÔNG THÔNG BÁO -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#EADDCE] shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-amber-200/70 dark:border-slate-800 shadow-sm transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- LOGO ĐẬM CHẤT TÂY NGUYÊN SINH THÁI -->
-        <button type="button" onclick="switchNav('home')" class="flex items-center gap-3 text-left group">
-          <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-taynguyen-red via-taynguyen-ochre to-taynguyen-forest p-1 shadow-md group-hover:scale-105 transition-transform">
-            <!-- Custom SVG: Mái Nhà Rông + Mặt trời Cồng Chiêng + Mầm Xanh & Giọt Nước -->
-            <svg viewBox="0 0 100 100" class="w-full h-full text-white" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Mái nhà rông vút cao -->
-              <path d="M50 8 L18 68 L24 72 L50 25 L76 72 L82 68 Z" fill="#FEF3C7" opacity="0.95"/>
-              <!-- Hoa văn gác mái nóc nhà rông -->
-              <line x1="50" y1="8" x2="50" y2="28" stroke="#991B1B" stroke-width="3" stroke-linecap="round"/>
-              <path d="M42 16 Q50 11 58 16" stroke="#991B1B" stroke-width="2.5" fill="none"/>
-              <!-- Mặt cồng chiêng mặt trời tròn trung tâm -->
-              <circle cx="50" cy="58" r="26" fill="#14532D" stroke="#F59E0B" stroke-width="3.5"/>
-              <circle cx="50" cy="58" r="20" stroke="#FEF3C7" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <!-- Mầm xanh & giọt nước giao thoa -->
-              <path d="M50 42 C41 51 44 63 50 69 C56 63 59 51 50 42 Z" fill="#10B981"/>
-              <path d="M50 42 V69" stroke="#FEF3C7" stroke-width="2"/>
-              <!-- Điểm núm chiêng vàng -->
-              <circle cx="50" cy="58" r="4.5" fill="#F59E0B"/>
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-base sm:text-lg font-black tracking-tight text-taynguyen-red">ĐAM SAN</span>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-taynguyen-forest text-white font-mono font-bold tracking-wider">ECO-SCHOOL</span>
+      <div class="flex items-center justify-between h-20 gap-2">
+
+        <!-- LOGO ĐỘNG BẢN SẮC TÂY NGUYÊN & SINH THÁI -->
+        <button type="button" onclick="switchNav('home')" class="flex items-center gap-3 text-left group shrink-0">
+          <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-taynguyen-red via-taynguyen-ochre to-taynguyen-forest p-0.5 shadow-lg group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[14px] bg-slate-950/20 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 100 100" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Mái Nhà Rông Tây Nguyên cách điệu -->
+                <path d="M50 7 L16 68 L24 72 L50 23 L76 72 L84 68 Z" fill="#FEF3C7" />
+                <path d="M50 7 L50 26" stroke="#991B1B" stroke-width="3" stroke-linecap="round" />
+                <path d="M40 16 Q50 10 60 16" stroke="#F59E0B" stroke-width="2.5" fill="none" />
+                <!-- Vòng mặt trời Cồng Chiêng xoay chậm -->
+                <g class="logo-gong-ring">
+                  <circle cx="50" cy="56" r="26" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 4" />
+                  <circle cx="50" cy="30" r="2.5" fill="#FEF3C7" />
+                  <circle cx="50" cy="82" r="2.5" fill="#FEF3C7" />
+                  <circle cx="24" cy="56" r="2.5" fill="#FEF3C7" />
+                  <circle cx="76" cy="56" r="2.5" fill="#FEF3C7" />
+                </g>
+                <!-- Lõi xanh đại ngàn -->
+                <circle cx="50" cy="56" r="20" fill="#14532D" stroke="#FEF3C7" stroke-width="1.5" />
+                <!-- Mầm xanh & giọt nước nhịp thở -->
+                <g class="logo-leaf-pulse">
+                  <path d="M50 40 C41 49 43 62 50 70 C57 62 59 49 50 40 Z" fill="#10B981" />
+                  <path d="M50 43 V68" stroke="#FEF3C7" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="50" cy="56" r="3.5" fill="#F59E0B" />
+                </g>
+              </svg>
             </div>
-            <div class="text-[11px] font-semibold text-taynguyen-bark/80 tracking-wide uppercase">
-              Trường PTDTNT THPT Đam San • Đắk Lắk
+          </div>
+          <div class="hidden sm:block">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base font-black tracking-tight text-taynguyen-red dark:text-amber-400">ĐAM SAN</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-taynguyen-forest text-white font-mono font-bold">ECO 2026</span>
+            </div>
+            <div class="text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
+              PTDT Nội Trú THPT Đam San
             </div>
           </div>
         </button>
 
-        <!-- MENU ĐIỀU HƯỚNG TÁCH BIỆT RÕ RÀNG (KHÔNG RỐI MẮT) -->
-        <nav class="hidden lg:flex items-center gap-1.5 text-sm font-medium">
-          <button type="button" onclick="switchNav('home')" id="nav-home" class="nav-btn px-3.5 py-2 rounded-xl text-taynguyen-red font-bold bg-amber-50/90 border border-amber-200">
-            <i data-lucide="home" class="w-4 h-4 inline mr-1"></i> Trang chủ
+        <!-- MENU TÁCH BIỆT TỪNG PHẦN (DESKTOP) -->
+        <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+          <button type="button" onclick="switchNav('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-xl transition-all">Trang chủ</button>
+          <button type="button" onclick="switchNav('propaganda')" id="nav-propaganda" class="nav-btn px-3 py-2 rounded-xl transition-all">Tuyên truyền &amp; 3 Dự án</button>
+          <button type="button" onclick="switchNav('water-report')" id="nav-water-report" class="nav-btn px-3 py-2 rounded-xl transition-all">Báo hỏng KTX</button>
+          <button type="button" onclick="switchNav('interactive')" id="nav-interactive" class="nav-btn px-3 py-2 rounded-xl transition-all">Tương tác Xanh</button>
+          <button type="button" onclick="switchNav('team')" id="nav-team" class="nav-btn px-3 py-2 rounded-xl transition-all">Đội ngũ 11A1</button>
+          <!-- Chỉ hiện cho Ban giám khảo -->
+          <button type="button" onclick="switchNav('evaluation')" id="nav-evaluation" class="nav-btn hidden px-3 py-2 rounded-xl text-white bg-gradient-to-r from-taynguyen-red to-taynguyen-ochre shadow-sm">
+            Hồ Sơ Đánh Giá (300đ)
           </button>
-          <button type="button" onclick="switchNav('water-report')" id="nav-water-report" class="nav-btn px-3.5 py-2 rounded-xl text-slate-700 hover:text-taynguyen-red hover:bg-amber-50/60">
-            <i data-lucide="droplet" class="w-4 h-4 inline mr-1 text-sky-600"></i> Báo hỏng &amp; KTX
-          </button>
-          <button type="button" onclick="switchNav('interactive')" id="nav-interactive" class="nav-btn px-3.5 py-2 rounded-xl text-slate-700 hover:text-taynguyen-red hover:bg-amber-50/60">
-            <i data-lucide="sparkles" class="w-4 h-4 inline mr-1 text-emerald-600"></i> Tương tác Xanh
-          </button>
-          <button type="button" onclick="switchNav('documents')" id="nav-documents" class="nav-btn px-3.5 py-2 rounded-xl text-slate-700 hover:text-taynguyen-red hover:bg-amber-50/60">
-            <i data-lucide="folder-git-2" class="w-4 h-4 inline mr-1 text-amber-600"></i> Kho Hồ sơ
-          </button>
-          <button type="button" onclick="switchNav('team')" id="nav-team" class="nav-btn px-3.5 py-2 rounded-xl text-slate-700 hover:text-taynguyen-red hover:bg-amber-50/60">
-            <i data-lucide="users" class="w-4 h-4 inline mr-1 text-red-600"></i> Đội ngũ 11A1
-          </button>
-          
-          <!-- NÚT ĐÁNH GIÁ DỰ THI (CHỈ XUẤT HIỆN KHI LÀ GIÁM KHẢO) -->
-          <button type="button" onclick="switchNav('evaluation')" id="nav-evaluation" class="nav-btn hidden px-3.5 py-2 rounded-xl text-white font-bold bg-gradient-to-r from-taynguyen-red to-taynguyen-ochre shadow-sm">
-            <i data-lucide="award" class="w-4 h-4 inline mr-1"></i> Hồ Sơ Tiêu Chuẩn Đánh Giá
+          <!-- Chỉ hiện khi nhập mã Admin asean20260 -->
+          <button type="button" onclick="switchNav('admin')" id="nav-admin" class="nav-btn hidden px-3 py-2 rounded-xl text-white bg-gradient-to-r from-emerald-700 to-teal-600 shadow-sm">
+            Quản trị Admin
           </button>
         </nav>
 
-        <!-- KHU VỰC TÀI KHOẢN (ĐĂNG NHẬP / ĐĂNG KÝ) -->
-        <div class="flex items-center gap-2">
-          <!-- Khi chưa đăng nhập -->
-          <div id="authGuestBox" class="flex items-center gap-2">
-            <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl text-taynguyen-red border border-taynguyen-red/30 hover:bg-red-50 transition-colors">
+        <!-- CÔNG CỤ PHẢI: SÁNG/TỐI + THÔNG BÁO + MÃ ADMIN + TÀI KHOẢN -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Nút chuyển Sáng/Tối (Mặc định Sáng) -->
+          <button type="button" id="themeToggleBtn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối" class="p-2 rounded-xl border border-amber-200/80 dark:border-slate-700 bg-amber-50/70 dark:bg-slate-800 text-amber-700 dark:text-amber-300 hover:scale-105 transition-transform">
+            <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Chuông Thông báo (Khi đã đăng nhập) -->
+          <div id="notifWrapper" class="relative hidden">
+            <button type="button" onclick="toggleNotifDropdown()" title="Thông báo tài khoản" class="relative p-2 rounded-xl border border-amber-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-700 transition-colors">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notifBadgeCount" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center animate-bounce">0</span>
+            </button>
+            <!-- Dropdown Thông báo -->
+            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 shadow-2xl p-4 z-50">
+              <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800 mb-2">
+                <span class="text-xs font-bold uppercase text-taynguyen-red dark:text-amber-400">Thông báo của bạn</span>
+                <button type="button" onclick="markAllNotifRead()" class="text-[11px] text-sky-600 dark:text-sky-400 hover:underline">Đánh dấu đã đọc</button>
+              </div>
+              <div id="notifList" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Nút Nhập mã Admin -->
+          <button type="button" id="btnOpenAdminCode" onclick="openAdminCodeModal()" title="Nhập mã quản trị Admin" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-colors">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Mã Admin</span>
+          </button>
+
+          <!-- Chưa đăng nhập -->
+          <div id="authGuestBox" class="flex items-center gap-1.5">
+            <button type="button" onclick="openAuthModal('login')" class="px-3 py-2 text-xs font-bold rounded-xl text-taynguyen-red dark:text-amber-300 border border-taynguyen-red/30 dark:border-amber-500/40 hover:bg-red-50 dark:hover:bg-slate-800 transition-colors">
               Đăng nhập
             </button>
-            <button type="button" onclick="openAuthModal('register')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-taynguyen-red hover:bg-red-900 shadow-sm transition-colors">
+            <button type="button" onclick="openAuthModal('register')" class="px-3 py-2 text-xs font-bold rounded-xl text-white bg-taynguyen-red hover:bg-red-800 shadow-sm transition-colors">
               Đăng ký
             </button>
           </div>
 
-          <!-- Khi đã đăng nhập -->
-          <div id="authUserBox" class="hidden flex items-center gap-2">
-            <div class="text-right hidden sm:block">
-              <span id="userDisplayName" class="block text-xs font-bold text-slate-900">Nguyễn Văn A</span>
-              <span id="userDisplayRoleBadge" class="inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Học sinh</span>
+          <!-- Đã đăng nhập -->
+          <div id="authUserBox" class="hidden flex items-center gap-2 pl-1">
+            <div class="text-right hidden md:block leading-tight">
+              <span id="userDisplayName" class="block text-xs font-bold text-slate-900 dark:text-white"></span>
+              <span id="userDisplayRoleBadge" class="inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full"></span>
             </div>
-            <button type="button" onclick="logout()" title="Đăng xuất" class="p-2 rounded-xl text-slate-500 hover:text-red-700 hover:bg-red-50">
+            <button type="button" onclick="logout()" title="Đăng xuất" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-800 transition-colors">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>
 
           <!-- Mobile Menu Button -->
-          <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-amber-50">
-            <i data-lucide="menu" class="w-6 h-6"></i>
+          <button type="button" id="mobileMenuBtn" class="xl:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
-
       </div>
 
-      <!-- Mobile Nav Drawer -->
-      <div id="mobileMenu" class="hidden lg:hidden py-3 border-t border-amber-200 space-y-1">
-        <button type="button" onclick="switchNav('home')" class="w-full text-left px-3 py-2 text-sm font-semibold rounded-lg text-taynguyen-red bg-amber-50">Trang chủ</button>
-        <button type="button" onclick="switchNav('water-report')" class="w-full text-left px-3 py-2 text-sm font-semibold rounded-lg text-slate-700 hover:bg-amber-50">Báo hỏng vòi nước KTX</button>
-        <button type="button" onclick="switchNav('interactive')" class="w-full text-left px-3 py-2 text-sm font-semibold rounded-lg text-slate-700 hover:bg-amber-50">Tương tác Xanh</button>
-        <button type="button" onclick="switchNav('documents')" class="w-full text-left px-3 py-2 text-sm font-semibold rounded-lg text-slate-700 hover:bg-amber-50">Kho Hồ sơ &amp; Báo cáo</button>
-        <button type="button" onclick="switchNav('team')" class="w-full text-left px-3 py-2 text-sm font-semibold rounded-lg text-slate-700 hover:bg-amber-50">Đội ngũ lớp 11A1</button>
-        <button type="button" onclick="switchNav('evaluation')" id="mobileNavEvaluation" class="hidden w-full text-left px-3 py-2 text-sm font-bold rounded-lg text-white bg-taynguyen-red">Hồ Sơ Tiêu Chuẩn Đánh Giá (Giám khảo)</button>
+      <!-- Mobile Drawer -->
+      <div id="mobileMenu" class="hidden xl:hidden py-3 border-t border-amber-200/70 dark:border-slate-800 grid grid-cols-2 gap-1.5 text-xs font-semibold">
+        <button type="button" onclick="switchNav('home')" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-800">Trang chủ</button>
+        <button type="button" onclick="switchNav('propaganda')" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-800">Tuyên truyền &amp; 3 Dự án</button>
+        <button type="button" onclick="switchNav('water-report')" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-800">Báo hỏng KTX</button>
+        <button type="button" onclick="switchNav('interactive')" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-800">Tương tác Xanh</button>
+        <button type="button" onclick="switchNav('team')" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-800">Đội ngũ 11A1</button>
+        <button type="button" onclick="openAdminCodeModal()" class="text-left px-3 py-2 rounded-xl text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-800">Nhập mã Admin</button>
+        <button type="button" onclick="switchNav('evaluation')" id="mobileNavEval" class="hidden col-span-2 text-left px-3 py-2 rounded-xl text-white bg-taynguyen-red">Hồ Sơ Đánh Giá (Giám khảo)</button>
+        <button type="button" onclick="switchNav('admin')" id="mobileNavAdmin" class="hidden col-span-2 text-left px-3 py-2 rounded-xl text-white bg-emerald-700">Bảng Quản Trị Admin</button>
       </div>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 2. NỘI DUNG TỪNG PHẦN ĐƯỢC CHIA TÁCH THEO MENU (SINGLE PAGE APP)     -->
+  <!-- 2. CÁC VIEW TÁCH BIỆT THEO TỪNG MỤC MENU                              -->
   <!-- ===================================================================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ==================== VIEW 1: TRANG CHỦ ==================== -->
     <section id="view-home" class="view-section active-view space-y-8">
-      
-      <!-- HERO BANNER TÂY NGUYÊN SINH THÁI -->
-      <div class="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-taynguyen-bark via-taynguyen-red to-taynguyen-forest text-white overflow-hidden shadow-ethnic-lg border-2 border-[#D97706]/40">
-        <!-- Hoa văn cồng chiêng mờ nền -->
-        <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full border-8 border-white/10 opacity-30 pointer-events-none"></div>
+      <!-- HERO BANNER ĐỘNG ĐẬM CHẤT TÂY NGUYÊN -->
+      <div class="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-taynguyen-bark via-taynguyen-red to-taynguyen-forest text-white overflow-hidden shadow-2xl border border-amber-400/30">
+        <div class="orb-float absolute -right-12 -top-12 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
+        <div class="orb-float-delay absolute -left-12 -bottom-16 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+
         <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-amber-200 mb-4">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-            Giải thưởng Trường học Sinh thái ASEAN Việt Nam 2026
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold text-amber-200 mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Dự thi Giải thưởng Trường học Sinh thái ASEAN Việt Nam 2026
           </div>
-          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4 font-sans">
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
             Trường PTDTNT THPT Đam San —
-            <span class="text-amber-300">Khát Vọng Xanh Giữa Đại Ngàn Tây Nguyên</span>
+            <span class="text-amber-300">Sức Sống Xanh Giữa Đại Ngàn Tây Nguyên</span>
           </h1>
-          <p class="text-sm sm:text-base text-amber-50/90 leading-relaxed mb-6 font-normal">
-            Công trình số hóa và 03 sáng kiến môi trường thực tiễn của học sinh nội trú lớp 11A1 — Bảo tồn thiên nhiên hùng vĩ, gắn liền kỹ thuật tái chế, công nghệ IoT ESP32 và văn hóa cộng đồng buôn làng.
+          <p class="text-sm sm:text-base text-amber-50/90 leading-relaxed mb-6">
+            Cổng tuyên truyền lối sống xanh, giảm thiểu rác thải nhựa và bảo vệ nguồn nước sạch của học sinh nội trú lớp 11A1 — kết hợp bản sắc văn hóa Tây Nguyên cùng công nghệ số (Mã QR, IoT ESP32).
           </p>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="switchNav('water-report')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition-all flex items-center gap-2">
-              <i data-lucide="wrench" class="w-4 h-4"></i> Báo hỏng vòi nước KTX (10s)
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="switchNav('propaganda')" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg hover:scale-[1.02] transition-all flex items-center gap-2">
+              <i data-lucide="megaphone" class="w-4 h-4"></i> Đọc Bài Tuyên Truyền &amp; 3 Dự Án
             </button>
-            <button type="button" onclick="switchNav('interactive')" class="px-5 py-3 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-semibold text-sm backdrop-blur-md transition-all flex items-center gap-2">
-              <i data-lucide="heart-handshake" class="w-4 h-4 text-emerald-300"></i> Ký Cam Kết Xanh
+            <button type="button" onclick="switchNav('water-report')" class="px-5 py-3 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm backdrop-blur-md transition-all flex items-center gap-2">
+              <i data-lucide="droplets" class="w-4 h-4 text-sky-300"></i> Báo Hỏng Vòi Nước KTX (10s)
+            </button>
+            <button type="button" onclick="switchNav('interactive')" class="px-5 py-3 rounded-2xl bg-emerald-600/80 hover:bg-emerald-500 text-white font-bold text-sm transition-all flex items-center gap-2">
+              <i data-lucide="feather" class="w-4 h-4"></i> Ký Cam Kết Xanh
             </button>
           </div>
         </div>
 
-        <!-- 4 Thẻ chỉ số nổi bật -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 pt-6 border-t border-white/15">
-          <div class="bg-black/20 rounded-2xl p-3 border border-white/10">
-            <div class="text-xl sm:text-2xl font-black font-mono text-amber-300">3 / 3</div>
-            <div class="text-xs text-slate-200">Chủ đề ASEAN toàn diện</div>
+        <!-- 4 Chỉ số nổi bật -->
+        <div class="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 pt-6 border-t border-white/15">
+          <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+            <div class="text-xl sm:text-2xl font-black font-mono text-amber-300">3 / 3 Chủ đề</div>
+            <div class="text-xs text-slate-200 mt-0.5">Xanh • Giảm Nhựa • Nước Sạch</div>
           </div>
-          <div class="bg-black/20 rounded-2xl p-3 border border-white/10">
-            <div class="text-xl sm:text-2xl font-black font-mono text-emerald-300">82 Phòng</div>
-            <div class="text-xs text-slate-200">KTX B1 &amp; B2 phủ sóng</div>
+          <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+            <div class="text-xl sm:text-2xl font-black font-mono text-emerald-300">82 Phòng KTX</div>
+            <div class="text-xs text-slate-200 mt-0.5">2 Dãy B1 &amp; B2 (3 tầng)</div>
           </div>
-          <div class="bg-black/20 rounded-2xl p-3 border border-white/10">
-            <div class="text-xl sm:text-2xl font-black font-mono text-sky-300">5V Low-volt</div>
-            <div class="text-xs text-slate-200">An toàn điện nội trú tuyệt đối</div>
+          <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+            <div class="text-xl sm:text-2xl font-black font-mono text-sky-300">465.000đ</div>
+            <div class="text-xs text-slate-200 mt-0.5">Tổng kinh phí cả 3 mô hình</div>
           </div>
-          <div class="bg-black/20 rounded-2xl p-3 border border-white/10">
-            <div class="text-xl sm:text-2xl font-black font-mono text-amber-300">465.000đ</div>
-            <div class="text-xs text-slate-200">Tổng chi phí cả 3 mô hình</div>
+          <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+            <div class="text-xl sm:text-2xl font-black font-mono text-amber-300">-12% → 15%</div>
+            <div class="text-xs text-slate-200 mt-0.5">Mục tiêu giảm nước tiêu thụ</div>
           </div>
         </div>
       </div>
 
-      <!-- 3 CHỦ ĐỀ SẢN PHẨM TRỰC QUAN -->
-      <div>
-        <div class="flex items-center justify-between mb-4">
+      <!-- 3 Thẻ Tóm tắt Nhanh dẫn vào Trang Tuyên truyền -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div onclick="openPropagandaTab('A')" class="cursor-pointer ethnic-card p-6 border-t-4 border-t-emerald-600 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-mono font-bold uppercase text-taynguyen-red">Dự án mũi nhọn</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900">3 Mô Hình Sinh Thái Thực Chiến</h2>
+            <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">Chủ đề A • Trường học xanh</span>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3 mb-2">Bộ Kit QR “Mầm Xanh Tái Sinh”</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Biến vỏ chai nhựa thành chậu ươm Muồng Hoàng Yến, Phượng Vĩ, Bằng Lăng. Quét mã QR nhận Thông điệp xanh mỗi ngày!
+            </p>
           </div>
-          <span class="text-xs font-mono text-slate-500">Lớp 11A1 thực hiện</span>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">Xem bài tuyên truyền &amp; báo cáo →</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Chủ đề A -->
-          <div class="ethnic-card p-5 flex flex-col justify-between border-t-4 border-t-emerald-600">
-            <div>
-              <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Chủ đề A • Trường học xanh</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-2 mb-2">Bộ Kit QR “Mầm Xanh Tái Sinh”</h3>
-              <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                Tận dụng vỏ chai PET ươm hạt cây bóng mát đại ngàn (Muồng Hoàng Yến, Phượng Vĩ, Bằng Lăng). Quét QR nhận Daily Green Message và hạ thổ phủ bóng mát sân trường.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="font-mono font-semibold text-emerald-700">Kinh phí: 150.000đ / 5 kit</span>
-              <span class="text-slate-400">Vy Triệu Mẫn, Nông Hoàng Lan</span>
-            </div>
+        <div onclick="openPropagandaTab('B')" class="cursor-pointer ethnic-card p-6 border-t-4 border-t-amber-600 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">Chủ đề B • Giảm rác thải nhựa</span>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3 mb-2">Máy Hút Bụi Mini Tái Chế 5V</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Tận dụng vỏ chai nhựa và quạt cũ chế tạo máy hút bụi 5V an toàn, vệ sinh khe giường tầng, rãnh cửa KTX chỉ với 35.000đ.
+            </p>
           </div>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400">Xem bài báo cáo &amp; quy trình →</span>
+        </div>
 
-          <!-- Chủ đề B -->
-          <div class="ethnic-card p-5 flex flex-col justify-between border-t-4 border-t-amber-600">
-            <div>
-              <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Chủ đề B • Giảm rác thải nhựa</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-2 mb-2">Máy Hút Bụi Mini Tái Chế 5V</h3>
-              <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                Nâng tầm tái chế học đường thành thiết bị kỹ thuật an toàn 5V; đầu hút dẹt linh hoạt làm sạch rãnh cửa lùa, góc giường tầng và hộc bàn KTX mà chổi không quét tới.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="font-mono font-semibold text-amber-700">Kinh phí: 35.000đ (6/8 tái chế 0đ)</span>
-              <span class="text-slate-400">CLB Sáng tạo KTX</span>
-            </div>
+        <div onclick="openPropagandaTab('C')" class="cursor-pointer ethnic-card p-6 border-t-4 border-t-sky-600 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300">Chủ đề C • Nước &amp; IoT ESP32</span>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3 mb-2">Hệ Thống IoT “Ký Túc Xá Xanh”</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Cảnh báo quên khóa vòi &gt;5p, chống tràn bể tổng và rò rỉ ban đêm 22h30–5h00. Tuần hoàn nước tưới vườn rau tăng gia.
+            </p>
           </div>
-
-          <!-- Chủ đề C -->
-          <div class="ethnic-card p-5 flex flex-col justify-between border-t-4 border-t-sky-600">
-            <div>
-              <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">Chủ đề C • Nước tiết kiệm &amp; IoT</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-2 mb-2">Hệ Thống IoT ESP32 “KTX Xanh”</h3>
-              <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                Cảnh báo quên khóa vòi giặt &gt;5 phút, phao chống tràn bể tổng và cảnh báo rò rỉ ngầm ban đêm 22h30–5h00. Tuần hoàn nước thải RO tưới vườn rau tăng gia.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="font-mono font-semibold text-sky-700">Kinh phí: ~280.000đ</span>
-              <span class="text-slate-400">Giảm 12–15% nước KTX</span>
-            </div>
-          </div>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sky-700 dark:text-sky-400">Xem Infographic &amp; mô phỏng IoT →</span>
         </div>
       </div>
 
-      <!-- BIỂU ĐỒ SỐ LIỆU ĐỊNH LƯỢNG (CHART.JS) -->
+      <!-- BIỂU ĐỒ SỐ LIỆU -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-8 ethnic-card p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="font-bold text-slate-900 text-base">Hiệu Quả Giảm Lượng Nước Tiêu Thụ KTX</h3>
-              <p class="text-xs text-slate-500">Đối chiếu chỉ số đồng hồ nước trước và sau khi gắn hệ thống IoT (m³/tuần)</p>
+              <h3 class="font-bold text-slate-900 dark:text-white text-base">Hiệu Quả Tiết Kiệm Nước Trước – Sau (KTX Xanh)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Đơn vị: m³/tuần tại khu thử nghiệm (Giảm trung bình 13.8%)</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-mono font-bold">-13.8% trung bình</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-mono font-bold">-12% → 15%</span>
           </div>
-          <div class="h-64">
-            <canvas id="homeWaterChart"></canvas>
+          <div class="h-64"><canvas id="homeWaterChart"></canvas></div>
+        </div>
+        <div class="lg:col-span-4 ethnic-card p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1">Cơ Cấu Kinh Phí 3 Mô Hình</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Tổng dự trù: 465.000 VNĐ</p>
+            <div class="h-52"><canvas id="homeBudgetChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TUYÊN TRUYỀN & BÁO CÁO 3 DỰ ÁN (TRỌNG TÂM) ==================== -->
+    <section id="view-propaganda" class="view-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-taynguyen-red dark:text-amber-400">Trọng tâm tuyên truyền &amp; hồ sơ khoa học</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Bài Tuyên Truyền &amp; Chi Tiết 3 Dự Án (A – B – C)</h2>
+        </div>
+        <!-- Bộ chuyển Tab A / B / C -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchPropTab('A')" id="prop-btn-A" class="prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow">Chủ đề A: Mầm Xanh</button>
+          <button type="button" onclick="switchPropTab('B')" id="prop-btn-B" class="prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Chủ đề B: Máy Hút Bụi</button>
+          <button type="button" onclick="switchPropTab('C')" id="prop-btn-C" class="prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Chủ đề C: IoT Nước Sạch</button>
+        </div>
+      </div>
+
+      <!-- ===== NỘI DUNG CHỦ ĐỀ A ===== -->
+      <div id="prop-panel-A" class="prop-panel space-y-6">
+        <!-- Toàn văn Bài tuyên truyền Chủ đề A -->
+        <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 text-white shadow-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-mono font-bold">
+                <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> BÀI TUYÊN TRUYỀN CHỦ ĐỀ A • TRƯỜNG HỌC XANH
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                ĐỪNG ĐỂ CHAI NHỰA NẰM IM TRONG THÙNG RÁC – HÃY BIẾN NÓ THÀNH MẦM XANH!
+              </h3>
+              <p class="text-sm text-emerald-50 leading-relaxed">
+                Mỗi ngày, chỉ riêng trong khuôn viên trường ta có hàng trăm chai nhựa và ly nhựa bị vứt bỏ sau một lần sử dụng. Bạn có biết, mất chưa đầy <strong>5 giây</strong> để uống cạn một chai nước, nhưng thiên nhiên phải mất tới <strong>450 năm</strong> để phân hủy vỏ chai đó? Trong khi ấy, góc học tập, ban công lớp học và khu nội trú của chúng ta vẫn đang cần lắm những mảng xanh trong lành để điều hòa không khí.
+              </p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-emerald-50 pt-1">
+                <li class="bg-white/10 p-2.5 rounded-xl"><strong>Thu gom &amp; Tái chế:</strong> Giữ lại vỏ chai nhựa sạch biến thành chậu ươm an toàn.</li>
+                <li class="bg-white/10 p-2.5 rounded-xl"><strong>Gieo mầm sự sống:</strong> Ươm hạt Muồng Hoàng Yến, Phượng Vĩ, Bằng Lăng.</li>
+                <li class="bg-white/10 p-2.5 rounded-xl"><strong>Kết nối công nghệ:</strong> Quét mã QR trên thân chậu điểm danh tưới nước &amp; nhận Thông điệp xanh.</li>
+                <li class="bg-white/10 p-2.5 rounded-xl"><strong>Lan tỏa tương lai:</strong> Cây cao 20–30cm đưa ra hạ thổ phủ xanh sân trường Đam San.</li>
+              </ul>
+              <p class="text-xs italic text-amber-200 pt-1">
+                “Một vỏ chai được giữ lại là một gánh nặng rác thải được gỡ bỏ. Một mầm xanh lớn lên là thêm một lá phổi xanh cho ngôi trường của chúng ta. Hành động nhỏ – Ý nghĩa lớn!”
+              </p>
+            </div>
+            <!-- Widget Mô phỏng Quét QR Nhận Thông điệp xanh -->
+            <div class="lg:col-span-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-5 shadow-xl">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">MÔ PHỎNG QUÉT QR KIT</span>
+                <span id="qrCountBadge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">24 lượt tưới</span>
+              </div>
+              <div id="greenMsgBox" class="p-3.5 rounded-xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-xs leading-relaxed min-h-[82px] flex items-center">
+                Bấm nút bên dưới để mô phỏng quét mã QR trên Bộ Kit “Mầm Xanh Tái Sinh” và nhận Thông điệp sinh thái hôm nay!
+              </div>
+              <button type="button" onclick="scanGreenQR()" class="mt-3 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                Quét QR Điểm Danh Tưới Cây
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-4 ethnic-card p-6 flex flex-col justify-between">
-          <div>
-            <h3 class="font-bold text-slate-900 text-base mb-1">Cơ Cấu Kinh Phí 3 Mô Hình</h3>
-            <p class="text-xs text-slate-500 mb-4">Tổng dự trù: 465.000 VNĐ</p>
-            <div class="h-48">
-              <canvas id="homeBudgetChart"></canvas>
-            </div>
+        <!-- Chi tiết báo cáo & Bảng kinh phí A -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 ethnic-card p-6 space-y-3 text-xs sm:text-sm">
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Nội dung triển khai dự án “Mầm Xanh Tái Sinh”</h4>
+            <p class="text-slate-600 dark:text-slate-300"><strong>Người lập báo cáo:</strong> Vy Triệu Mẫn – Nông Hoàng Lan (Lớp 11A1).</p>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>1.1 Kế hoạch &amp; Tài chính:</strong> Thiết kế lớp học, ban công KTX đón ánh sáng và gió tự nhiên; lập dự trù kinh phí tiết kiệm tận dụng phế liệu tại chỗ.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>1.2 Hành động &amp; Công nghệ QR:</strong> Triển khai “Trạm khởi động xanh”, giá thể hữu cơ ủ tại vườn trường, gắn mã QR tra cứu kỹ thuật chăm sóc &amp; nhận Daily Green Message; dùng đèn LED &amp; thùng phân loại rác.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>1.3 Giáo dục &amp; Chuyên đề:</strong> Tích hợp Sinh học, Công nghệ, HĐTN; mỗi học sinh trực tiếp chăm 1 bộ kit đến khi hạ thổ; tổ chức sinh hoạt chuyên môn giáo viên.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>1.4 &amp; 1.5 Lan tỏa cộng đồng:</strong> Nhật ký tưới cây qua Google Form chấm thi đua xanh; gửi tặng bộ kit kèm thư ngỏ về gia đình và phát động “Đổi rác thải nhựa lấy bộ kit xanh”.</div>
           </div>
-          <div class="p-3 rounded-xl bg-amber-50/80 text-xs text-amber-900 border border-amber-200 mt-2">
-            Mô hình ưu tiên sử dụng phế liệu sẵn có và linh kiện giá rẻ để trường bạn dễ nhân rộng.
+          <div class="lg:col-span-5 ethnic-card p-6">
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white mb-1">Dự trù kinh phí (5 bộ Kit)</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Trung bình ~30.000 VNĐ / 01 bộ Kit</p>
+            <table class="w-full text-xs text-left">
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-1.5">Chậu cây xơ dừa / vỏ chai PET (5)</td><td class="py-1.5 text-right font-mono">50.000đ</td></tr>
+                <tr><td class="py-1.5">Vỏ hộp giấy Kraft có quai xách (5)</td><td class="py-1.5 text-right font-mono">25.000đ</td></tr>
+                <tr><td class="py-1.5">Giá thể hữu cơ / viên nén xơ dừa</td><td class="py-1.5 text-right font-mono">20.000đ</td></tr>
+                <tr><td class="py-1.5">Hạt giống tỷ lệ nảy mầm cao</td><td class="py-1.5 text-right font-mono">15.000đ</td></tr>
+                <tr><td class="py-1.5">Giấy báo đóng gói chống vương vãi</td><td class="py-1.5 text-right font-mono">10.000đ</td></tr>
+                <tr><td class="py-1.5">In tem nhãn QR, hướng dẫn Kraft</td><td class="py-1.5 text-right font-mono">10.000đ</td></tr>
+                <tr><td class="py-1.5">Vật tư gia công phát sinh</td><td class="py-1.5 text-right font-mono">20.000đ</td></tr>
+              </tbody>
+              <tfoot>
+                <tr class="border-t-2 border-emerald-300 font-bold text-emerald-700 dark:text-emerald-400">
+                  <td class="py-2">TỔNG CỘNG</td><td class="py-2 text-right font-mono">150.000đ</td>
+                </tr>
+              </tfoot>
+            </table>
           </div>
         </div>
       </div>
 
-    </section>
-
-    <!-- ==================== VIEW 2: BÁO HỎNG VÒI NƯỚC & KTX ==================== -->
-    <section id="view-water-report" class="view-section space-y-6">
-      
-      <div class="ethnic-card p-6 sm:p-8 bg-gradient-to-r from-sky-900 to-taynguyen-forest text-white">
-        <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-mono font-bold text-sky-200 mb-2">
-            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> HỆ THỐNG PHẢN ÁNH NHANH 10 GIÂY
+      <!-- ===== NỘI DUNG CHỦ ĐỀ B ===== -->
+      <div id="prop-panel-B" class="prop-panel hidden space-y-6">
+        <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-amber-700 via-amber-600 to-orange-600 text-white shadow-xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-mono font-bold mb-3">
+            <i data-lucide="recycle" class="w-3.5 h-3.5"></i> BÁO CÁO &amp; TUYÊN TRUYỀN CHỦ ĐỀ B • GIẢM RÁC THẢI NHỰA
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black">Cổng Tiếp Nhận Sự Cố Nước Khu Nội Trú</h2>
-          <p class="text-xs sm:text-sm text-sky-100 mt-2 leading-relaxed">
-            Phục vụ toàn bộ khuôn viên Trường PTDTNT THPT Đam San: <strong>Ký túc xá 2 dãy B1 &amp; B2 (82 phòng, 3 tầng)</strong>, <strong>Khu học tập 2 dãy A1 &amp; A2 (3 tầng)</strong> và <strong>Khu Nhà ăn tập thể</strong>.
+          <h3 class="text-2xl sm:text-3xl font-black mb-3">Máy Hút Bụi Mini Tái Chế Từ Vỏ Chai Nhựa — An Toàn 5V Cho Khu Nội Trú</h3>
+          <p class="text-sm text-amber-50 leading-relaxed max-w-4xl">
+            Tại khu nội trú tập trung, giường tầng, hộc bàn học và rãnh cửa lùa thường xuyên tích tụ bụi mịn, vụn giấy, tóc rụng mà chổi quét thông thường không xử lý triệt để được. Nhóm 11A1 đã nâng tầm hoạt động tái chế từ đồ thủ công sang <strong>thiết bị kỹ thuật có tính ứng dụng cao</strong>, tận dụng vỏ chai nhựa bỏ đi và mô-tơ quạt cũ với nguồn pin 5V an toàn tuyệt đối.
           </p>
         </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 ethnic-card p-6 space-y-4 text-xs sm:text-sm">
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white">3 Điểm Mới &amp; Ý Nghĩa Khoa Học – Thực Tiễn</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">01. Vệ sinh khe hẹp</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Đầu hút nhỏ linh hoạt làm sạch bụi mịn, tóc rụng ở rãnh cửa, góc giường tầng KTX.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">02. An toàn điện 5V</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Chạy nguồn pin 5V tuân thủ tuyệt đối quy định an toàn điện tại khu nội trú tập thể.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">03. Nhân rộng KTX</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Quy trình đơn giản, phổ biến thành phong trào “Tự chế thiết bị xanh” giữa 82 phòng.</p>
+              </div>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300">
+              <strong>6 Phương pháp nghiên cứu:</strong> Quan sát khuôn viên trường • Khảo sát lượng vỏ chai &amp; khe bụi KTX • Thu thập mô hình ASEAN • Phân tích &amp; tổng hợp • Thực nghiệm chế tạo • Đánh giá trước – sau.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 ethnic-card p-6">
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">Bảng Vật Liệu &amp; Kinh Phí (Siêu Tiết Kiệm)</h4>
+            <table class="w-full text-xs text-left">
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-1.5">Vỏ chai nhựa PET (Tái chế)</td><td class="py-1.5 text-right font-mono text-emerald-600 font-bold">0đ</td></tr>
+                <tr><td class="py-1.5">Động cơ DC mini, cánh quạt, dây, công tắc (Quạt cũ)</td><td class="py-1.5 text-right font-mono text-emerald-600 font-bold">0đ</td></tr>
+                <tr><td class="py-1.5">Lưới lọc bụi (Tái chế từ màn cũ)</td><td class="py-1.5 text-right font-mono text-emerald-600 font-bold">0đ</td></tr>
+                <tr><td class="py-1.5">Nguồn điện Pin 5V</td><td class="py-1.5 text-right font-mono">20.000đ</td></tr>
+                <tr><td class="py-1.5">Keo dán cố định</td><td class="py-1.5 text-right font-mono">15.000đ</td></tr>
+              </tbody>
+              <tfoot>
+                <tr class="border-t-2 border-amber-300 font-bold text-amber-700 dark:text-amber-400">
+                  <td class="py-2">TỔNG CHI PHÍ 01 MÁY</td><td class="py-2 text-right font-mono">35.000đ</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== NỘI DUNG CHỦ ĐỀ C ===== -->
+      <div id="prop-panel-C" class="prop-panel hidden space-y-6">
+        <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-sky-800 via-sky-700 to-teal-700 text-white shadow-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-mono font-bold">
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i> TUYÊN TRUYỀN &amp; CÔNG NGHỆ IoT • CHỦ ĐỀ C
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-black">MỖI GIỌT NƯỚC Ở LẠI – TƯƠNG LAI XANH BỪNG SÁNG</h3>
+              <p class="text-xs font-mono text-sky-200">Dự án Ký túc xá Xanh • Khóa vòi ngay, đừng để còi hú! • Chung tay giữ nguồn nước Đại Ngàn</p>
+              <p class="text-sm text-sky-50 leading-relaxed">
+                Hệ thống cảnh báo quên khóa vòi, tràn bể và rò rỉ nước bán tự động ứng dụng <strong>IoT (ESP32)</strong> nguồn 5V an toàn, kết hợp tuần hoàn nước xả cuối/máy lọc RO tưới vườn rau tăng gia nội trú.
+              </p>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <div class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-4 shadow">
+                <div class="text-[11px] font-mono font-bold text-amber-600">CON SỐ THỨC TỈNH 1</div>
+                <div class="text-xl sm:text-2xl font-black font-mono text-sky-700 dark:text-sky-400 mt-1">20 Lít/đêm</div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">1 vòi nhỏ giọt = ~600 lít/tháng trôi đi vô ích.</p>
+              </div>
+              <div class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-4 shadow">
+                <div class="text-[11px] font-mono font-bold text-rose-600">CON SỐ THỨC TỈNH 2</div>
+                <div class="text-xl sm:text-2xl font-black font-mono text-rose-600 dark:text-rose-400 mt-1">300 Lít/30p</div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">30 phút quên khóa vòi đủ cho 15 bạn dùng cả ngày.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mô phỏng 3 điểm nóng IoT -->
+        <div class="ethnic-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Mô Phỏng Giám Sát 3 Điểm Nóng IoT ESP32</h4>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="simIoT('normal')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white">Bình thường</button>
+              <button type="button" onclick="simIoT('faucet')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200">Mở vòi &gt;5p</button>
+              <button type="button" onclick="simIoT('tank')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 hover:bg-sky-200">Bể sắp tràn</button>
+              <button type="button" onclick="simIoT('night')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-900 hover:bg-rose-200">Rò rỉ sau 22h30</button>
+            </div>
+          </div>
+          <div id="iotSimBanner" class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-300">
+            [ESP32 ONLINE] 3 điểm nóng (Vòi giặt YF-S201 D27 • Phao bể tổng D26 • Giám sát đêm 22h30–5h00) đang ổn định.
+          </div>
+        </div>
+
+        <!-- 2 Ảnh thực tế có Lightbox + Bảng chân ESP32 & Kinh phí -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="ethnic-card p-5">
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-2">Infographic “Mỗi Giọt Nước Ở Lại”</h4>
+            <div class="rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-[4/3] cursor-pointer" onclick="openLightbox('assets/poster-nuoc.jpg', 'Infographic: Mỗi Giọt Nước Ở Lại – Trường PTDTNT THPT Đam San')">
+              <img src="assets/poster-nuoc.jpg" alt="Infographic tiết kiệm nước" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<div class=\'p-6 text-center text-xs text-slate-500\'>Đặt ảnh vào <code>assets/poster-nuoc.jpg</code> để hiển thị.</div>'" />
+            </div>
+          </div>
+          <div class="ethnic-card p-5">
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-2">Sơ Đồ Nối Dây Kỹ Thuật IoT ESP32 (Open-source)</h4>
+            <div class="rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-[4/3] cursor-pointer" onclick="openLightbox('assets/so-do-esp32.jpg', 'Sơ đồ nối dây kỹ thuật IoT ESP32')">
+              <img src="assets/so-do-esp32.jpg" alt="Sơ đồ ESP32" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<div class=\'p-6 text-center text-xs text-slate-500\'>Đặt ảnh vào <code>assets/so-do-esp32.jpg</code> để hiển thị.</div>'" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Hành động đẹp + Kinh phí C -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="ethnic-card p-4 text-xs"><strong class="text-sky-700 dark:text-sky-400">01. Giặt đồ dùng chậu:</strong> Không xả trực tiếp dưới vòi, khóa vòi ngay khi lấy đủ nước.</div>
+          <div class="ethnic-card p-4 text-xs"><strong class="text-emerald-700 dark:text-emerald-400">02. Tuần hoàn nước sạch:</strong> Hứng nước xả cuối &amp; nước thải RO tưới vườn rau tăng gia nội trú.</div>
+          <div class="ethnic-card p-4 text-xs"><strong class="text-amber-700 dark:text-amber-400">03. Quét QR 10 giây:</strong> Báo hỏng vòi nước siêu tốc tới Tổ Tự quản (Tổng kinh phí IoT: ~280.000đ).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: BÁO HỎNG KTX (AUTO-FILL + THU HỒI) ==================== -->
+    <section id="view-water-report" class="view-section space-y-6">
+      <div class="ethnic-card p-6 sm:p-8 bg-gradient-to-r from-sky-900 to-taynguyen-forest text-white">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-mono font-bold text-sky-200 mb-2">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> PHẢN ÁNH NHANH 10 GIÂY • KẾT NỐI ADMIN
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black">Báo Hỏng Vòi Nước &amp; Phản Ánh Khu Nội Trú</h2>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          Phản ánh sẽ được gửi trực tiếp về <strong>Quản trị viên (Admin)</strong> để phê duyệt khắc phục. Bạn có thể <strong>thu hồi phản ánh</strong> nếu Admin chưa xác nhận.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Form Báo Hỏng Chi Tiết Phân Khu Vực -->
-        <div class="lg:col-span-7 ethnic-card p-6">
-          <h3 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
-            <i data-lucide="edit-3" class="w-4 h-4 text-taynguyen-red"></i> Điền Thông Tin Sự Cố
-          </h3>
+        <!-- Form Báo hỏng -->
+        <div class="lg:col-span-6 ethnic-card p-6">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-4">Gửi Phản Ánh Sự Cố</h3>
 
-          <form id="campusReportForm" class="space-y-4">
-            <!-- Chọn khu vực lớn -->
+          <!-- Banner tự động điền thông tin tài khoản -->
+          <div id="reportAutoFillInfo" class="mb-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200"></div>
+
+          <form id="campusReportForm" class="space-y-3.5">
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">1. Phân khu xảy ra sự cố</label>
-              <select id="mainZoneSelect" onchange="handleZoneChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-amber-500 font-medium">
-                <option value="KTX">Ký túc xá (Dãy B1 &amp; Dãy B2 - 82 phòng)</option>
-                <option value="HOC_TAP">Khu học tập (Dãy phòng học A1 &amp; A2)</option>
+              <label class="block text-xs font-bold uppercase mb-1">1. Phân khu xảy ra sự cố</label>
+              <select id="mainZoneSelect" onchange="handleZoneChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm">
+                <option value="KTX">Ký túc xá (Dãy B1 &amp; B2 – 3 tầng, 82 phòng)</option>
+                <option value="HOC_TAP">Khu học tập (Dãy A1 &amp; A2 – 3 tầng)</option>
                 <option value="NHA_AN">Khu Nhà ăn tập thể</option>
-                <option value="SAN_TRUONG">Khuôn viên sân trường / Vườn rau tăng gia</option>
+                <option value="SAN_TRUONG">Khuôn viên sân trường / Vườn rau</option>
               </select>
             </div>
 
-            <!-- Trường thông tin động khi chọn KTX -->
-            <div id="ktxFields" class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
-              <span class="text-xs font-mono font-bold text-taynguyen-bark uppercase">Chi tiết Ký túc xá</span>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <!-- KTX Fields -->
+            <div id="ktxFields" class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 space-y-2.5">
+              <div class="grid grid-cols-3 gap-2">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Dãy nhà</label>
-                  <select id="ktxBuilding" class="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white">
-                    <option value="Tòa B1">Tòa B1</option>
-                    <option value="Tòa B2">Tòa B2</option>
+                  <label class="block text-[11px] font-semibold mb-1">Dãy nhà</label>
+                  <select id="ktxBuilding" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                    <option value="Tòa B1">Tòa B1</option><option value="Tòa B2">Tòa B2</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Tầng lầu</label>
-                  <select id="ktxFloor" class="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white">
-                    <option value="Tầng 1">Tầng 1</option>
-                    <option value="Tầng 2">Tầng 2</option>
-                    <option value="Tầng 3">Tầng 3</option>
+                  <label class="block text-[11px] font-semibold mb-1">Tầng</label>
+                  <select id="ktxFloor" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                    <option value="Tầng 1">Tầng 1</option><option value="Tầng 2">Tầng 2</option><option value="Tầng 3">Tầng 3</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Khu vực phòng</label>
-                  <select id="ktxGender" class="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white">
-                    <option value="Khu Nam">Khu phòng Nam</option>
-                    <option value="Khu Nữ">Khu phòng Nữ</option>
+                  <label class="block text-[11px] font-semibold mb-1">Phòng Nam/Nữ</label>
+                  <select id="ktxGender" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                    <option value="Phòng Nam">Phòng Nam</option><option value="Phòng Nữ">Phòng Nữ</option>
                   </select>
                 </div>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Số phòng cụ thể (1 trong 82 phòng KTX)</label>
-                <input id="ktxRoomNumber" type="text" placeholder="VD: Phòng 204, Khu giặt Tầng 2 B1..." class="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white" />
-              </div>
+              <input id="ktxRoomNumber" type="text" placeholder="Số phòng cụ thể (VD: Phòng 204, Khu giặt tầng 2...)" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900" />
             </div>
 
-            <!-- Trường thông tin động khi chọn Khu học tập -->
-            <div id="studyFields" class="hidden p-4 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-3">
-              <span class="text-xs font-mono font-bold text-blue-900 uppercase">Chi tiết Khu phòng học</span>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Dãy phòng học</label>
-                  <select id="studyBuilding" class="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white">
-                    <option value="Dãy A1 (3 tầng)">Dãy A1 (3 tầng)</option>
-                    <option value="Dãy A2 (3 tầng)">Dãy A2 (3 tầng)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Tầng</label>
-                  <select id="studyFloor" class="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white">
-                    <option value="Tầng 1">Tầng 1</option>
-                    <option value="Tầng 2">Tầng 2</option>
-                    <option value="Tầng 3">Tầng 3</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Vị trí lớp/khu vệ sinh</label>
-                <input id="studyRoomDetail" type="text" placeholder="VD: Vòi nước trước cửa lớp 11A1, Tầng 2 Dãy A1..." class="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white" />
-              </div>
-            </div>
-
-            <!-- Loại sự cố & mô tả -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Loại hỏng hóc</label>
-                <select id="incidentType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm">
-                  <option value="Vòi nước rỉ nhỏ giọt (mất 20L/đêm)">Vòi nước rỉ nhỏ giọt (mất 20L/đêm)</option>
-                  <option value="Quên khóa vòi / Nước chảy tràn">Quên khóa vòi / Nước chảy tràn</option>
-                  <option value="Hỏng van khóa / Kẹt phao bể nước">Hỏng van khóa / Kẹt phao bể nước</option>
-                  <option value="Ống dẫn nước nứt / rò rỉ">Ống dẫn nước nứt / rò rỉ</option>
+            <!-- Khu học tập Fields -->
+            <div id="studyFields" class="hidden p-3.5 rounded-2xl bg-sky-50/70 dark:bg-slate-800/70 border border-sky-200 dark:border-slate-700 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="studyBuilding" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                  <option value="Dãy A1">Dãy A1 (3 tầng)</option><option value="Dãy A2">Dãy A2 (3 tầng)</option>
+                </select>
+                <select id="studyFloor" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                  <option value="Tầng 1">Tầng 1</option><option value="Tầng 2">Tầng 2</option><option value="Tầng 3">Tầng 3</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Người báo cáo (Họ tên / Lớp)</label>
-                <input id="incidentReporter" type="text" required placeholder="VD: Bế Hoàng Duy - 11A1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm" />
-              </div>
+              <input id="studyRoomDetail" type="text" placeholder="Vị trí lớp học / hành lang..." class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mô tả ngắn</label>
-              <textarea id="incidentDesc" rows="2" placeholder="Ghi chú chi tiết để Tổ Tự quản chuẩn bị kìm, gioăng cao su hoặc cút nối..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm"></textarea>
+              <label class="block text-xs font-bold uppercase mb-1">Loại sự cố</label>
+              <select id="incidentType" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm">
+                <option value="Vòi nước rò rỉ nhỏ giọt (20L/đêm)">Vòi nước rò rỉ nhỏ giọt (20L/đêm)</option>
+                <option value="Quên khóa vòi / Nước chảy tràn">Quên khóa vòi / Nước chảy tràn</option>
+                <option value="Hỏng van khóa / Kẹt phao bể nước">Hỏng van khóa / Kẹt phao bể nước</option>
+                <option value="Ống dẫn nước nứt vỡ">Ống dẫn nước nứt vỡ</option>
+              </select>
             </div>
 
-            <button type="submit" class="w-full py-3 rounded-xl bg-taynguyen-red hover:bg-red-900 text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i> Gửi Thông Tin Cho Tổ Tự Quản Nước KTX
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1">Mô tả chi tiết</label>
+              <textarea id="incidentDesc" rows="2" required placeholder="Mô tả tình trạng để Admin xác nhận và cử người sửa chữa..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-taynguyen-red hover:bg-red-800 text-white font-bold text-sm shadow transition-all">
+              Gửi Phản Ánh Tới Admin
             </button>
           </form>
         </div>
 
-        <!-- Danh Sách Nhật Ký Tiếp Nhận Sự Cố -->
-        <div class="lg:col-span-5 ethnic-card p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
-              <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i> Nhật Ký Xử Lý Thực Tế
-              </h3>
-              <span id="incidentCountBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0 sự cố</span>
-            </div>
-            <div id="incidentListContainer" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        <!-- Danh sách Phản ánh (Có nút Thu hồi khi chưa duyệt) -->
+        <div class="lg:col-span-6 ethnic-card p-6">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Danh Sách Phản Ánh &amp; Trạng Thái Duyệt</h3>
+            <span id="incidentCountBadge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">0</span>
           </div>
-          <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-            Học sinh trực phòng và Tổ Tự quản kiểm tra vòi nước hàng ngày lúc <strong>19:00</strong> và giờ giới nghiêm <strong>22:30</strong>.
+          <div id="incidentListContainer" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TƯƠNG TÁC XANH (CAM KẾT 1 LẦN/TK + QUIZ) ==================== -->
+    <section id="view-interactive" class="view-section space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Bảng Ký Cam Kết Xanh (Auto-fill + Giới hạn 1 lần/tài khoản) -->
+        <div class="lg:col-span-6 ethnic-card p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base">Ký Bản Cam Kết Sống Xanh</h3>
+            <span id="pledgeCounter" class="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400">0 đã duyệt</span>
           </div>
+          <div id="pledgeUserStateBox"></div>
+        </div>
+
+        <!-- Tường Cam Kết Đã Được Admin Chấp Thuận -->
+        <div class="lg:col-span-6 ethnic-card p-6">
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-3">Tường Cam Kết Đã Được Admin Xác Nhận</h3>
+          <div id="pledgeWall" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
       </div>
 
-    </section>
-
-    <!-- ==================== VIEW 3: TƯƠNG TÁC XANH ==================== -->
-    <section id="view-interactive" class="view-section space-y-8">
-      
-      <!-- MINI-QUIZ TÂY NGUYÊN SINH THÁI -->
+      <!-- Mini-Quiz -->
       <div class="ethnic-card p-6 sm:p-8 border-t-4 border-t-taynguyen-ochre">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-mono font-bold uppercase text-taynguyen-ochre">Thử thách hiểu biết sinh thái</span>
-            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">Mini-Quiz: Bạn Hiểu Gì Về Đam San Eco-School?</h3>
-          </div>
-          <span id="quizBadge" class="text-xs font-mono font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 self-start">Câu 1/5 • Điểm: 0</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">Mini-Quiz: Hiểu Về Trường Học Sinh Thái ASEAN</h3>
+          <span id="quizBadge" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300">Câu 1/5</span>
         </div>
         <div id="quizBox"></div>
       </div>
-
-      <!-- BẢNG KÝ TÊN CAM KẾT VÌ ĐẠI NGÀN XANH -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 ethnic-card p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-              <i data-lucide="feather" class="w-4 h-4 text-taynguyen-red"></i> Ký Cam Kết Sống Xanh
-            </h3>
-            <span id="pledgeCounter" class="text-lg font-black font-mono text-taynguyen-forest">142 lượt</span>
-          </div>
-
-          <form id="pledgeForm" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Họ và tên</label>
-              <input id="pledgeFullName" type="text" required placeholder="Nhập tên bạn..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp / Phòng KTX / Đơn vị</label>
-              <input id="pledgeUserClass" type="text" required placeholder="VD: 11A1 - Phòng 302 KTX B1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-            </div>
-            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs space-y-1.5 text-slate-700">
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked class="rounded text-amber-600" />
-                <span>Không sử dụng đồ nhựa 1 lần tại trường và phòng ở</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked class="rounded text-amber-600" />
-                <span>Khóa vòi nước ngay khi dùng, giặt đồ dùng chậu</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked class="rounded text-amber-600" />
-                <span>Chăm sóc mầm xanh và giữ gìn nề nếp vệ sinh nội trú</span>
-              </label>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-taynguyen-forest hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow transition-colors">
-              Gửi Chữ Ký Đồng Hành Cùng Đam San
-            </button>
-          </form>
-        </div>
-
-        <div class="lg:col-span-6 ethnic-card p-6">
-          <h3 class="font-bold text-slate-900 text-sm mb-3">Tường Cam Kết Mới Nhất</h3>
-          <div id="pledgeWall" class="space-y-2 max-h-[300px] overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ==================== VIEW 4: KHO HỒ SƠ & BÁO CÁO ==================== -->
-    <section id="view-documents" class="view-section space-y-6">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-[#EADDCE]">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase text-taynguyen-red">Kho tư liệu số hóa</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">Báo Cáo Dự Án &amp; Hồ Sơ Kỹ Thuật</h2>
-        </div>
-        <span class="text-xs font-mono text-slate-500">Sẵn sàng tải về</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- PDF A -->
-        <div class="ethnic-card p-5 flex flex-col justify-between">
-          <div>
-            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold mb-3 font-mono">A</span>
-            <h4 class="font-bold text-slate-900 text-sm">Báo cáo Chủ đề A: Trường học xanh</h4>
-            <p class="text-xs text-slate-500 mt-1">Mô hình Bộ Kit “Mầm Xanh Tái Sinh” và vườn ươm bóng mát.</p>
-          </div>
-          <button type="button" onclick="downloadNotice('Báo cáo Chủ đề A')" class="mt-4 w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-900 hover:text-white text-xs font-bold transition-colors">
-            Tải File PDF Báo Cáo
-          </button>
-        </div>
-
-        <!-- PDF B -->
-        <div class="ethnic-card p-5 flex flex-col justify-between">
-          <div>
-            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold mb-3 font-mono">B</span>
-            <h4 class="font-bold text-slate-900 text-sm">Báo cáo Chủ đề B: Giảm nhựa</h4>
-            <p class="text-xs text-slate-500 mt-1">Máy hút bụi mini tái chế vỏ chai an toàn 5V khu nội trú.</p>
-          </div>
-          <button type="button" onclick="downloadNotice('Báo cáo Chủ đề B')" class="mt-4 w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-600 text-amber-900 hover:text-white text-xs font-bold transition-colors">
-            Tải File PDF Báo Cáo
-          </button>
-        </div>
-
-        <!-- PDF C -->
-        <div class="ethnic-card p-5 flex flex-col justify-between">
-          <div>
-            <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold mb-3 font-mono">C</span>
-            <h4 class="font-bold text-slate-900 text-sm">Báo cáo Chủ đề C: Nước &amp; IoT</h4>
-            <p class="text-xs text-slate-500 mt-1">Hệ thống ESP32 và Website Ký túc xá Xanh Đam San.</p>
-          </div>
-          <button type="button" onclick="downloadNotice('Báo cáo Chủ đề C')" class="mt-4 w-full py-2 rounded-xl bg-sky-50 hover:bg-sky-600 text-sky-900 hover:text-white text-xs font-bold transition-colors">
-            Tải File PDF Báo Cáo
-          </button>
-        </div>
-
-        <!-- Video 2p30s -->
-        <div class="ethnic-card p-5 flex flex-col justify-between bg-slate-900 text-white border-slate-800">
-          <div>
-            <span class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold mb-3">
-              <i data-lucide="play" class="w-4 h-4"></i>
-            </span>
-            <h4 class="font-bold text-white text-sm">Video Tuyên Truyền (02:30)</h4>
-            <p class="text-xs text-slate-400 mt-1">“Một giọt nước đi – Một ý thức ở lại” quay tại KTX Đam San.</p>
-          </div>
-          <button type="button" onclick="downloadNotice('Video tuyên truyền 02:30')" class="mt-4 w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-colors">
-            Xem Video Dự Thi
-          </button>
-        </div>
-      </div>
-
     </section>
 
     <!-- ==================== VIEW 5: ĐỘI NGŨ 11A1 ==================== -->
     <section id="view-team" class="view-section space-y-6">
-      
-      <div class="text-center max-w-2xl mx-auto mb-4">
-        <span class="text-xs font-mono font-bold uppercase text-taynguyen-red">Tập thể học sinh nội trú</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Nhóm Tác Giả — Lớp 11A1</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">Trường PTDTNT THPT Đam San, tỉnh Đắk Lắk</p>
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-mono font-bold uppercase text-taynguyen-red dark:text-amber-400">Tập thể học sinh sáng tạo</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Đội Ngũ Thực Hiện — Lớp 11A1</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Trường PTDT Nội Trú THPT Đam San, tỉnh Đắk Lắk</p>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="teamCardsGrid"></div>
-
+      <div id="teamCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ==================== VIEW 6: HỒ SƠ TIÊU CHUẨN ĐÁNH GIÁ (CHỈ GIÁM KHẢO) ==================== -->
     <section id="view-evaluation" class="view-section space-y-6">
-      
-      <!-- Banner trang trọng cho Giám khảo -->
-      <div class="ethnic-card p-6 sm:p-8 bg-gradient-to-r from-taynguyen-red via-taynguyen-bark to-taynguyen-forest text-white">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-mono text-xs font-extrabold mb-2">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> DÀNH RIÊNG CHO HỘI ĐỒNG GIẢM KHẢO
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-black">Hồ Sơ Tiêu Chuẩn Đánh Giá Toàn Diện</h2>
-            <p class="text-xs sm:text-sm text-amber-100 mt-1">
-              Hệ thống tra cứu 15 tiêu chí thành phần (Thang điểm 300) theo Quyết định số 01/QĐ-BTC của Ban Tổ chức.
-            </p>
-          </div>
-          <div class="text-right bg-black/30 p-3.5 rounded-2xl border border-white/20 self-start sm:self-auto">
-            <span class="block text-2xl font-black font-mono text-amber-300">300 / 300</span>
-            <span class="text-[11px] text-slate-200">Điểm tối đa 3 chủ đề</span>
-          </div>
-        </div>
+      <div class="ethnic-card p-6 bg-gradient-to-r from-taynguyen-red via-taynguyen-bark to-taynguyen-forest text-white">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-mono text-xs font-extrabold mb-2">DÀNH RIÊNG CHO BAN GIÁM KHẢO</span>
+        <h2 class="text-2xl sm:text-3xl font-black">Hồ Sơ Tiêu Chuẩn Đánh Giá Toàn Diện (300 Điểm)</h2>
+        <p class="text-xs sm:text-sm text-amber-100 mt-1">Đối chiếu 15 tiêu chí thành phần theo Quyết định số 01/QĐ-BTC của Ban Tổ chức.</p>
       </div>
-
-      <!-- Bộ lọc 3 chủ đề -->
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="filterEval('ALL')" id="filter-eval-ALL" class="eval-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-taynguyen-red text-white shadow-sm">
-          Tất cả (15 tiêu chí)
-        </button>
-        <button type="button" onclick="filterEval('A')" id="filter-eval-A" class="eval-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-800 border border-emerald-300">
-          Chủ đề A: Trường học xanh (100đ)
-        </button>
-        <button type="button" onclick="filterEval('B')" id="filter-eval-B" class="eval-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-amber-800 border border-amber-300">
-          Chủ đề B: Giảm rác thải nhựa (100đ)
-        </button>
-        <button type="button" onclick="filterEval('C')" id="filter-eval-C" class="eval-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-sky-800 border border-sky-300">
-          Chủ đề C: Nước an toàn &amp; tiết kiệm (100đ)
-        </button>
+        <button type="button" onclick="filterEval('ALL')" class="eval-btn px-4 py-2 rounded-xl text-xs font-bold bg-taynguyen-red text-white">Tất cả (15)</button>
+        <button type="button" onclick="filterEval('A')" class="eval-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Chủ đề A (100đ)</button>
+        <button type="button" onclick="filterEval('B')" class="eval-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Chủ đề B (100đ)</button>
+        <button type="button" onclick="filterEval('C')" class="eval-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Chủ đề C (100đ)</button>
       </div>
-
-      <!-- Grid 15 tiêu chí -->
       <div id="evaluationCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
     </section>
 
+    <!-- ==================== VIEW 7: BẢNG QUẢN TRỊ ADMIN (MÃ: asean20260) ==================== -->
+    <section id="view-admin" class="view-section space-y-6">
+      <div class="ethnic-card p-6 bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 font-mono text-xs font-bold mb-2">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> QUYỀN QUẢN TRỊ VIÊN ĐÃ KÍCH HOẠT
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black">Trung Tâm Quản Trị &amp; Phê Duyệt Admin</h2>
+          <p class="text-xs text-emerald-100 mt-1">Theo dõi hoạt động người dùng, phê duyệt Bản cam kết sống xanh và xác nhận/từ chối Phản ánh hư hỏng KTX.</p>
+        </div>
+        <button type="button" onclick="deactivateAdmin()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-rose-600 text-white text-xs font-bold self-start sm:self-auto transition-colors">
+          Thoát chế độ Admin
+        </button>
+      </div>
+
+      <!-- Thống kê nhanh Admin -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="ethnic-card p-4"><div class="text-xs text-slate-500">Tài khoản đăng ký</div><div id="admStatUsers" class="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">0</div></div>
+        <div class="ethnic-card p-4"><div class="text-xs text-slate-500">Cam kết chờ duyệt</div><div id="admStatPledgesPending" class="text-2xl font-black font-mono text-amber-600 mt-1">0</div></div>
+        <div class="ethnic-card p-4"><div class="text-xs text-slate-500">Phản ánh chờ duyệt</div><div id="admStatReportsPending" class="text-2xl font-black font-mono text-rose-600 mt-1">0</div></div>
+        <div class="ethnic-card p-4"><div class="text-xs text-slate-500">Nhật ký hoạt động</div><div id="admStatLogs" class="text-2xl font-black font-mono text-emerald-600 mt-1">0</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Duyệt Phản ánh hư hỏng -->
+        <div class="lg:col-span-6 ethnic-card p-6">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-3 flex items-center gap-2">
+            <i data-lucide="wrench" class="w-4 h-4 text-sky-600"></i> Phê Duyệt Phản Ánh Hư Hỏng KTX
+          </h3>
+          <div id="adminReportsList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Duyệt Bản cam kết sống xanh -->
+        <div class="lg:col-span-6 ethnic-card p-6">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-3 flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-600"></i> Xác Nhận Bản Cam Kết Sống Xanh
+          </h3>
+          <div id="adminPledgesList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Nhật ký hoạt động người dùng -->
+        <div class="lg:col-span-12 ethnic-card p-6">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-3 flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-amber-600"></i> Nhật Ký Hoạt Động Người Dùng
+          </h3>
+          <div id="adminActivityLog" class="space-y-1.5 max-h-56 overflow-y-auto font-mono text-xs pr-1"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ (ĐẦY ĐỦ CÁC TRƯỜNG THÔNG TIN YÊU CẦU)       -->
+  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ                                             -->
   <!-- ===================================================================== -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm p-4 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-amber-200 max-h-[90vh] overflow-y-auto">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-5">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-taynguyen-red text-white flex items-center justify-center font-bold text-xs">
-            ĐS
-          </div>
-          <h3 id="authModalTitle" class="text-lg font-black text-slate-900">Đăng Nhập Tài Khoản</h3>
-        </div>
-        <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-amber-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
+        <h3 id="authModalTitle" class="text-lg font-black text-slate-900 dark:text-white">Đăng Nhập</h3>
+        <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- FORM ĐĂNG NHẬP -->
-      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tên đăng nhập</label>
-          <input id="loginUsername" type="text" required placeholder="Nhập tên đăng nhập..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500" />
+          <label class="block text-xs font-bold uppercase mb-1">Tên đăng nhập</label>
+          <input id="loginUsername" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mật khẩu</label>
-          <input id="loginPassword" type="password" required placeholder="Nhập mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500" />
+          <label class="block text-xs font-bold uppercase mb-1">Mật khẩu</label>
+          <input id="loginPassword" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
-
-        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-          💡 <strong>Tài khoản Giám khảo dùng thử:</strong><br/>
-          Tên đăng nhập: <code class="font-mono font-bold">giamkhao</code> | Mật khẩu: <code class="font-mono font-bold">123456</code>
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs">
+          <strong>Tài khoản Giám khảo mẫu:</strong> <code class="font-mono font-bold">giamkhao</code> / <code class="font-mono font-bold">123456</code>
         </div>
-
-        <button type="submit" class="w-full py-3 rounded-xl bg-taynguyen-red hover:bg-red-900 text-white font-bold text-sm shadow transition-colors">
-          Đăng Nhập Ngay
-        </button>
-
-        <div class="text-center text-xs text-slate-500 pt-2">
-          Chưa có tài khoản? <button type="button" onclick="toggleAuthMode('register')" class="text-taynguyen-red font-bold hover:underline">Đăng ký mới</button>
-        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-taynguyen-red hover:bg-red-800 text-white font-bold text-sm">Đăng Nhập</button>
+        <p class="text-center text-xs text-slate-500">Chưa có tài khoản? <button type="button" onclick="toggleAuthMode('register')" class="text-taynguyen-red dark:text-amber-400 font-bold hover:underline">Đăng ký ngay</button></p>
       </form>
 
-      <!-- FORM ĐĂNG KÝ (ĐẦY ĐỦ THÔNG TIN BẮT BUỘC) -->
-      <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Họ và tên *</label>
-            <input id="regFullName" type="text" required placeholder="VD: Bế Hoàng Duy" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500" />
+            <label class="block text-xs font-bold uppercase mb-1">Họ và tên *</label>
+            <input id="regFullName" type="text" required placeholder="Bế Hoàng Duy" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tên đăng nhập *</label>
-            <input id="regUsername" type="text" required placeholder="VD: hoangduy_11a1" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500" />
+            <label class="block text-xs font-bold uppercase mb-1">Tên đăng nhập *</label>
+            <input id="regUsername" type="text" required placeholder="hoangduy" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số điện thoại *</label>
-            <input id="regPhone" type="tel" required placeholder="VD: 0987654321" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500" />
+            <label class="block text-xs font-bold uppercase mb-1">Số điện thoại *</label>
+            <input id="regPhone" type="tel" required placeholder="09xxxxxxxx" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Giới tính *</label>
-            <select id="regGender" required class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white">
-              <option value="Nam">Nam</option>
-              <option value="Nữ">Nữ</option>
+            <label class="block text-xs font-bold uppercase mb-1">Giới tính *</label>
+            <select id="regGender" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+              <option value="Nam">Nam</option><option value="Nữ">Nữ</option>
             </select>
           </div>
         </div>
-
-        <!-- Trường học với gợi ý sẵn THPT Đam San -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Đơn vị / Trường học *</label>
-          <input id="regSchool" list="schoolOptions" required oninput="checkSchoolSelection()" placeholder="Gõ tên trường..." value="Trường PTDT Nội Trú THPT Đam San" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 font-medium" />
+          <label class="block text-xs font-bold uppercase mb-1">Trường học *</label>
+          <input id="regSchool" list="schoolOptions" required oninput="checkSchoolSelection()" value="Trường PTDT Nội Trú THPT Đam San" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold" />
           <datalist id="schoolOptions">
             <option value="Trường PTDT Nội Trú THPT Đam San"></option>
             <option value="Trường THPT Chuyên Nguyễn Du"></option>
             <option value="Trường THPT Buôn Ma Thuột"></option>
-            <option value="Trường Đại học Tây Nguyên"></option>
           </datalist>
         </div>
-
-        <!-- Hỏi lớp khi chọn THPT Đam San -->
         <div id="regClassBox">
-          <label class="block text-xs font-bold text-taynguyen-forest uppercase mb-1">Bạn là học sinh lớp nào tại Đam San? *</label>
-          <select id="regClassSelect" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border-2 border-emerald-400 bg-emerald-50/50 font-bold text-emerald-950">
-            <!-- Khối 10 -->
-            <option value="10A1">Lớp 10A1</option><option value="10A2">Lớp 10A2</option><option value="10A3">Lớp 10A3</option>
-            <option value="10A4">Lớp 10A4</option><option value="10A5">Lớp 10A5</option><option value="10A6">Lớp 10A6</option>
-            <!-- Khối 11 -->
-            <option value="11A1" selected>Lớp 11A1 (Nhóm Dự Án Sinh Thái)</option><option value="11A2">Lớp 11A2</option>
-            <option value="11A3">Lớp 11A3</option><option value="11A4">Lớp 11A4</option><option value="11A5">Lớp 11A5</option><option value="11A6">Lớp 11A6</option>
-            <!-- Khối 12 -->
-            <option value="12A1">Lớp 12A1</option><option value="12A2">Lớp 12A2</option><option value="12A3">Lớp 12A3</option>
-            <option value="12A4">Lớp 12A4</option><option value="12A5">Lớp 12A5</option><option value="12A6">Lớp 12A6</option>
+          <label class="block text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase mb-1">Lớp tại Trường PTDTNT THPT Đam San *</label>
+          <select id="regClassSelect" class="w-full px-3 py-2 text-xs rounded-xl border-2 border-emerald-400 bg-emerald-50/50 dark:bg-slate-800 font-bold">
+            <option value="10A1">10A1</option><option value="10A2">10A2</option><option value="10A3">10A3</option><option value="10A4">10A4</option><option value="10A5">10A5</option><option value="10A6">10A6</option>
+            <option value="11A1" selected>11A1</option><option value="11A2">11A2</option><option value="11A3">11A3</option><option value="11A4">11A4</option><option value="11A5">11A5</option><option value="11A6">11A6</option>
+            <option value="12A1">12A1</option><option value="12A2">12A2</option><option value="12A3">12A3</option><option value="12A4">12A4</option><option value="12A5">12A5</option><option value="12A6">12A6</option>
           </select>
         </div>
-
-        <!-- Tư cách truy cập -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Truy cập với tư cách là ai? *</label>
-          <select id="regRole" required class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white font-semibold text-slate-800">
+          <label class="block text-xs font-bold uppercase mb-1">Tư cách truy cập *</label>
+          <select id="regRole" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold">
             <option value="Học sinh">Học sinh</option>
             <option value="Giáo viên">Giáo viên</option>
-            <option value="Ban giám khảo">Ban giám khảo (Mở chế độ Đánh giá Tiêu chuẩn 300đ)</option>
-            <option value="Khác">Khách / Khác</option>
+            <option value="Ban giám khảo">Ban giám khảo (Mở Hồ Sơ Đánh Giá 300đ)</option>
+            <option value="Khác">Khác</option>
           </select>
         </div>
-
         <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mật khẩu *</label>
-          <input id="regPassword" type="password" required placeholder="Tối thiểu 6 ký tự..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
+          <label class="block text-xs font-bold uppercase mb-1">Mật khẩu *</label>
+          <input id="regPassword" type="password" required minlength="4" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
         </div>
-
-        <button type="submit" class="w-full py-3 rounded-xl bg-taynguyen-forest hover:bg-emerald-900 text-white font-bold text-sm shadow transition-colors">
-          Hoàn Tất Đăng Ký
-        </button>
-
-        <div class="text-center text-xs text-slate-500 pt-1">
-          Đã có tài khoản? <button type="button" onclick="toggleAuthMode('login')" class="text-taynguyen-red font-bold hover:underline">Đăng nhập</button>
-        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-taynguyen-forest hover:bg-emerald-800 text-white font-bold text-sm">Hoàn Tất Đăng Ký</button>
+        <p class="text-center text-xs text-slate-500">Đã có tài khoản? <button type="button" onclick="toggleAuthMode('login')" class="text-taynguyen-red dark:text-amber-400 font-bold hover:underline">Đăng nhập</button></p>
       </form>
-
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 border-l-4"></div>
+  <!-- MODAL NHẬP MÃ ADMIN (asean20260) -->
+  <div id="adminCodeModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-emerald-300 dark:border-emerald-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-emerald-600"></i> Kích Hoạt Quyền Admin</h3>
+        <button type="button" onclick="closeAdminCodeModal()" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="verifyAdminCode(event)" class="space-y-3">
+        <input id="adminCodeInput" type="password" required placeholder="Nhập mã quản trị viên..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Xác Nhận Mã Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target.id==='lightboxModal') closeLightbox()">
+    <div class="max-w-4xl w-full bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-slate-800">
+        <span id="lightboxCaption" class="text-xs sm:text-sm font-bold truncate"></span>
+        <button type="button" onclick="closeLightbox()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 flex justify-center max-h-[80vh] overflow-auto">
+        <img id="lightboxImg" src="" alt="" class="max-h-[72vh] object-contain rounded-xl" />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold border-l-4"></div>
 
   <!-- FOOTER -->
-  <footer class="mt-auto bg-taynguyen-bark text-amber-100/80 border-t border-amber-900">
+  <footer class="mt-auto bg-taynguyen-bark text-amber-100/80">
     <div class="tay-nguyen-border" aria-hidden="true"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="text-center sm:text-left">
-        <strong class="text-white">Trường PTDTNT THPT Đam San — Tỉnh Đắk Lắk</strong>
-        <p class="text-amber-200/70 mt-0.5">Dự án dự thi Giải thưởng Trường học Sinh thái ASEAN Việt Nam 2026</p>
-      </div>
-      <div class="font-mono text-[11px] text-amber-400">
-        Bế Hoàng Duy &amp; Tập thể 11A1 thực hiện • 2026
-      </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div><strong class="text-white">Trường PTDT Nội Trú THPT Đam San</strong> • Giải thưởng Trường học Sinh thái ASEAN 2026</div>
+      <div class="font-mono text-amber-300">Tập thể Lớp 11A1 thực hiện</div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: LOGIC ĐIỀU HƯỚNG TÁCH BIỆT + AUTH + TIÊU CHÍ GIÁM KHẢO   -->
+  <!-- JAVASCRIPT TOÀN DIỆN                                                  -->
   <!-- ===================================================================== -->
   <script>
-    // Dữ liệu 15 tiêu chí đánh giá (Tổng 300đ)
-    const EVALUATION_DATA = [
-      // Chủ đề A
-      { code: "1.1", topic: "A", points: 20, title: "Kế hoạch xây dựng & duy trì trường học xanh", desc: "Kế hoạch cảnh quan, quy hoạch lớp học/ban công KTX đón gió tự nhiên, kèm dự trù kinh phí 150.000đ/5 bộ kit." },
-      { code: "1.2", topic: "A", points: 20, title: "Hành động phát triển không gian xanh & QR Code", desc: "Bộ Kit QR Mầm Xanh Tái Sinh, ươm Muồng Hoàng Yến, Phượng Vĩ, Bằng Lăng; đèn LED tiết kiệm điện." },
-      { code: "1.3", topic: "A", points: 20, title: "Giáo dục học sinh & chuyên đề giáo viên", desc: "Lồng ghép môn Sinh học, Công nghệ; mỗi học sinh chăm 1 kit; tổ chức tập huấn chuyên môn giáo viên." },
-      { code: "1.4", topic: "A", points: 20, title: "Theo dõi kết quả Google Form & thi đua", desc: "Điểm danh tưới cây qua mã QR, thống kê tỷ lệ nảy mầm và nền nếp vệ sinh phòng nội trú." },
-      { code: "1.5", topic: "A", points: 20, title: "Đồng hành cùng gia đình & cộng đồng", desc: "Tặng bộ kit kèm thư ngỏ gửi phụ huynh; phát động chiến dịch 'Đổi rác nhựa lấy bộ kit xanh'." },
-      // Chủ đề B
-      { code: "2.1", topic: "B", points: 20, title: "Cam kết giảm nhựa 1 lần & kế hoạch tài chính", desc: "Quy định hạn chế chai nhựa/túi nilon; kinh phí chế tạo máy hút bụi mini chỉ 35.000đ từ đồ tái chế." },
-      { code: "2.2", topic: "B", points: 20, title: "Hành động kỹ thuật: Máy hút bụi mini 5V", desc: "Sử dụng phế liệu (vỏ chai, động cơ quạt cũ) tạo lực hút làm sạch khe giường tầng, rãnh cửa KTX an toàn 5V." },
-      { code: "2.3", topic: "B", points: 20, title: "Giáo dục tác hại rác nhựa (450 năm phân hủy)", desc: "Vận dụng Vật lý, Công nghệ rèn tư duy thiết kế kỹ thuật tái chế đồ dùng tập thể." },
-      { code: "2.4", topic: "B", points: 20, title: "Quy trình nhân rộng 'Tự chế thiết bị xanh'", desc: "Đóng gói quy trình 4 bước đơn giản để 82 phòng KTX có thể tự chế tạo phục vụ vệ sinh." },
-      { code: "2.5", topic: "B", points: 20, title: "Đồng hành cộng đồng & chia sẻ giải pháp", desc: "Hình thành nếp sống không rác nhựa cho học sinh đồng bào về bản làng và trường bạn." },
-      // Chủ đề C
-      { code: "3.1", topic: "C", points: 20, title: "Kế hoạch KTX Xanh & Tổ Tự quản Nước", desc: "Thành lập Tổ Tự quản tại KTX B1 & B2; ban hành 5 quy tắc sử dụng nước tiết kiệm (~280.000đ kinh phí)." },
-      { code: "3.2", topic: "C", points: 20, title: "Hành động công nghệ IoT ESP32 & tuần hoàn nước", desc: "Cảnh báo vòi giặt mở >5p, phao chống tràn bể tổng, rò rỉ đêm 22h30–5h00 >3p; tuần hoàn nước tưới rau." },
-      { code: "3.3", topic: "C", points: 20, title: "Truyền thông sáng tạo: Video & Infographic KTX", desc: "Video 02:30 'Một giọt nước đi - Một ý thức ở lại', sticker chống nước dán tại từng vòi nước." },
-      { code: "3.4", topic: "C", points: 20, title: "Số hóa dữ liệu Website & giảm 12-15% nước", desc: "Đẩy dữ liệu cảnh báo từ ESP32 lên Website, theo dõi hóa đơn và cổng QR báo hỏng 10 giây." },
-      { code: "3.5", topic: "C", points: 20, title: "Đồng hành buôn làng & mở mã nguồn ESP32", desc: "Phát tờ rơi tuyên truyền giữ nước suối; công khai sơ đồ mạch và code (.ino) cho các trường nội trú khác." }
+    const ADMIN_SECRET = "asean20260";
+    const KEYS = {
+      USERS: "ds_eco_users_v3",
+      SESSION: "ds_eco_session_v3",
+      ADMIN_ACTIVE: "ds_eco_admin_v3",
+      REPORTS: "ds_eco_reports_v3",
+      PLEDGES: "ds_eco_pledges_v3",
+      NOTIFS: "ds_eco_notifs_v3",
+      LOGS: "ds_eco_logs_v3",
+      THEME: "ds_eco_theme_v3"
+    };
+
+    const GREEN_MESSAGES = [
+      "🌱 Một vỏ chai nhựa được giữ lại giúp Trái Đất nhẹ đi 450 năm phân hủy!",
+      "🌿 Cảm ơn bạn đã tưới nước! Cây bóng mát sân trường Đam San đang lớn lên từng ngày.",
+      "💧 1 vòi nhỏ giọt mất 20 lít/đêm — hãy nhớ kiểm tra vòi nước phòng mình trước 22h30!",
+      "🌳 Muồng Hoàng Yến, Phượng Vĩ và Bằng Lăng đang chờ ngày hạ thổ phủ xanh sân trường!",
+      "♻️ Hành động nhỏ – Ý nghĩa lớn. Vì một mái trường Đam San xanh, sạch, đẹp!"
     ];
 
-    // Danh sách 9 thành viên 11A1
     const TEAM_DATA = [
-      { name: "Bế Hoàng Duy", role: "Phát triển Website & Hệ Thống IoT ESP32" },
-      { name: "Vy Triệu Mẫn", role: "Chủ đề A • Phụ trách Bộ Kit Mầm Xanh Tái Sinh" },
-      { name: "Nông Hoàng Lan", role: "Chủ đề A • Vườn ươm bóng mát Đam San" },
-      { name: "Hoàng Anh Thư", role: "Nội dung & Kịch bản Truyền thông Xanh" },
-      { name: "Lưu Tiểu Nhạn", role: "Thiết kế & Minh chứng hồ sơ dự thi" },
+      { name: "Bế Hoàng Duy", role: "Phát triển Website & Tích hợp Công nghệ IoT ESP32" },
+      { name: "Vy Triệu Mẫn", role: "Chủ đề A • Đồng phụ trách Bộ Kit Mầm Xanh Tái Sinh" },
+      { name: "Nông Hoàng Lan", role: "Chủ đề A • Đồng phụ trách Bộ Kit Mầm Xanh Tái Sinh" },
+      { name: "Hoàng Anh Thư", role: "Nghiên cứu nội dung & Truyền thông Xanh" },
+      { name: "Lưu Tiểu Nhạn", role: "Thiết kế sản phẩm & Tổng hợp minh chứng" },
       { name: "Ma Thị Diệu Châu", role: "Chế tạo Máy hút bụi mini tái chế 5V" },
-      { name: "Marona La Luyn", role: "Khảo sát KTX & Lan tỏa cộng đồng buôn làng" },
-      { name: "Nguyễn Thị Cát Tân", role: "Biên tập báo cáo & Đa phương tiện" },
-      { name: "Nông Trương Mỹ Thư", role: "Quản lý dữ liệu thi đua & Tổ Tự quản" }
+      { name: "Marona La Luyn", role: "Triển khai thực nghiệm & Lan tỏa cộng đồng" },
+      { name: "Nguyễn Thị Cát Tân", role: "Biên tập báo cáo & Truyền thông đa phương tiện" },
+      { name: "Nông Trương Mỹ Thư", role: "Quản lý dữ liệu thi đua & Hỗ trợ kỹ thuật" }
     ];
 
-    // Quiz Data
+    const EVAL_DATA = [
+      { code: "1.1", topic: "A", title: "Kế hoạch xây dựng & duy trì trường học xanh", desc: "Kế hoạch cảnh quan, lớp học đón gió tự nhiên & dự trù 150.000đ/5 bộ kit." },
+      { code: "1.2", topic: "A", title: "Hành động không gian xanh & công nghệ QR", desc: "Bộ Kit QR Mầm Xanh Tái Sinh, ươm cây bóng mát, đèn LED, thùng phân loại rác." },
+      { code: "1.3", topic: "A", title: "Giáo dục học sinh & chuyên đề giáo viên", desc: "Lồng ghép Sinh học, Công nghệ, HĐTN; sinh hoạt chuyên môn giáo viên." },
+      { code: "1.4", topic: "A", title: "Theo dõi Google Form & thi đua xanh", desc: "Điểm danh tưới cây qua QR, thống kê tỷ lệ nảy mầm và thi đua phòng KTX." },
+      { code: "1.5", topic: "A", title: "Đồng hành gia đình & cộng đồng", desc: "Tặng bộ kit kèm thư ngỏ phụ huynh; chiến dịch Đổi rác nhựa lấy bộ kit xanh." },
+      { code: "2.1", topic: "B", title: "Cam kết giảm nhựa 1 lần & tài chính", desc: "Hạn chế nhựa 1 lần; dự trù 35.000đ/máy hút bụi mini (6/8 linh kiện 0đ)." },
+      { code: "2.2", topic: "B", title: "Hành động kỹ thuật: Máy hút bụi mini 5V", desc: "Tái chế vỏ chai nhựa + quạt cũ vệ sinh khe giường tầng, rãnh cửa KTX." },
+      { code: "2.3", topic: "B", title: "Giáo dục tác hại rác thải nhựa", desc: "Vận dụng liên môn Vật lý – Công nghệ phân tích vòng đời chai nhựa 450 năm." },
+      { code: "2.4", topic: "B", title: "Nhân rộng phong trào Tự chế thiết bị xanh", desc: "Quy trình 4 bước đơn giản phổ biến tới 82 phòng nội trú B1 & B2." },
+      { code: "2.5", topic: "B", title: "Đồng hành cộng đồng giảm nhựa", desc: "Lan tỏa phân loại, tái sử dụng từ KTX về gia đình và trường bạn." },
+      { code: "3.1", topic: "C", title: "Kế hoạch KTX Xanh & Tổ Tự quản Nước", desc: "Thành lập Tổ Tự quản B1 & B2, 5 quy tắc tiết kiệm nước, dự trù ~280.000đ." },
+      { code: "3.2", topic: "C", title: "Công nghệ IoT ESP32 & tuần hoàn nước", desc: "Giám sát 3 điểm nóng (vòi >5p, phao bể, rò đêm 22h30–5h00 >3p); tưới rau bằng nước RO." },
+      { code: "3.3", topic: "C", title: "Truyền thông Video & Infographic KTX", desc: "Video 02:30 'Một giọt nước đi – Một ý thức ở lại', sticker chống nước." },
+      { code: "3.4", topic: "C", title: "Số hóa Website & giảm 12–15% nước", desc: "Biểu đồ trước – sau, cổng phản ánh sự cố KTX kết nối Admin phê duyệt." },
+      { code: "3.5", topic: "C", title: "Đồng hành buôn làng & mã nguồn mở", desc: "Tờ rơi bảo vệ nước giếng/suối; công khai sơ đồ & code ESP32 cho trường bạn." }
+    ];
+
     const QUIZ_DATA = [
-      { q: "1. Vỏ chai nhựa PET cần bao nhiêu năm để phân hủy ngoài tự nhiên?", opts: ["10 năm", "50 năm", "450 năm", "100 năm"], a: 2, exp: "Cần đến 450 năm để phân hủy một vỏ chai nhựa PET." },
-      { q: "2. Tại KTX, 30 phút quên khóa vòi nước làm lãng phí khoảng bao nhiêu lít?", opts: ["50 lít", "300 lít (đủ 15 bạn dùng cả ngày)", "100 lít", "600 lít"], a: 1, exp: "300 lít nước sạch đủ nhu cầu 15 học sinh nội trú trong cả ngày." },
-      { q: "3. Vì sao thiết bị tái chế và IoT ESP32 của dự án đều dùng nguồn điện 5V?", opts: ["Để an toàn điện tuyệt đối trong môi trường nội trú ẩm ướt", "Vì trường không có điện", "Do nguồn 5V đắt nhất", "Chỉ để thử nghiệm"], a: 0, exp: "Nguồn 5V triệt tiêu hoàn toàn nguy cơ rò điện tại khu vệ sinh KTX." },
-      { q: "4. Ban đêm sau 22h30, ESP32 sẽ hú còi và báo tin khi vòi rò rỉ liên tục bao lâu?", opts: ["30 phút", "15 phút", "Trên 3 phút", "1 tiếng"], a: 2, exp: "Giờ giới nghiêm đêm chỉ cần dòng rò rỉ trên 3 phút là hệ thống cảnh báo ngay." },
-      { q: "5. Khu KTX Đam San có quy mô gồm mấy dãy nhà và bao nhiêu phòng?", opts: ["1 dãy - 40 phòng", "2 dãy B1 & B2 - 82 phòng (3 tầng)", "3 dãy - 100 phòng", "2 dãy - 50 phòng"], a: 1, exp: "Gồm 2 dãy nhà B1 và B2, mỗi dãy 3 tầng với tổng cộng 82 phòng KTX." }
+      { q: "1. Thiên nhiên mất khoảng bao lâu để phân hủy một vỏ chai nhựa PET?", opts: ["10 năm", "50 năm", "450 năm", "100 năm"], a: 2, exp: "Mất tới 450 năm để phân hủy một vỏ chai nhựa." },
+      { q: "2. Quên khóa vòi nước 30 phút tại KTX làm trôi đi bao nhiêu lít nước sạch?", opts: ["50 lít", "300 lít (đủ 15 bạn dùng cả ngày)", "100 lít", "600 lít"], a: 1, exp: "300 lít nước sạch đủ cho 15 học sinh dùng cả ngày." },
+      { q: "3. Vì sao Máy hút bụi mini và Hệ thống IoT ESP32 đều dùng nguồn 5V?", opts: ["An toàn điện tuyệt đối trong khu nội trú ẩm ướt", "Vì trường không có điện", "Vì nguồn 5V đắt nhất", "Chỉ để chạy thử"], a: 0, exp: "Nguồn thấp áp 5V đảm bảo an toàn tuyệt đối cho học sinh nội trú." },
+      { q: "4. Ban đêm sau 22h30, ESP32 báo động rò rỉ khi dòng chảy kéo dài trên bao lâu?", opts: ["30 phút", "15 phút", "Trên 3 phút", "1 tiếng"], a: 2, exp: "Giờ giới nghiêm 22h30–5h00 chỉ cần rò rỉ trên 3 phút là báo động ngay." },
+      { q: "5. Khu KTX Trường PTDTNT THPT Đam San gồm mấy dãy nhà và bao nhiêu phòng?", opts: ["1 dãy – 40 phòng", "2 dãy B1 & B2 (3 tầng) – 82 phòng", "3 dãy – 100 phòng", "2 dãy – 50 phòng"], a: 1, exp: "Gồm 2 dãy B1 & B2, mỗi dãy 3 tầng với 82 phòng KTX." }
     ];
 
-    /* =====================================================================
-     * 1. HỆ THỐNG ĐIỀU HƯỚNG TÁCH BIỆT (SPA TAB NAVIGATION)
-     * ===================================================================== */
-    function switchNav(viewId) {
-      // Ẩn tất cả view
-      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active-view"));
-      
-      // Hiện view được chọn
-      const target = document.getElementById(`view-${viewId}`);
-      if (target) {
-        target.classList.add("active-view");
-      }
+    /* ===== HELPERS LƯU TRỮ ===== */
+    const loadJSON = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v !== null ? v : def; } catch { return def; } };
+    const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-      // Cập nhật trạng thái nút menu
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.remove("text-taynguyen-red", "font-bold", "bg-amber-50/90", "border", "border-amber-200");
-        if (!btn.classList.contains("bg-gradient-to-r")) {
-          btn.classList.add("text-slate-700");
-        }
+    function getCurrentUser() { return loadJSON(KEYS.SESSION, null); }
+    function isAdmin() { return localStorage.getItem(KEYS.ADMIN_ACTIVE) === "true"; }
+
+    function addLog(text) {
+      const logs = loadJSON(KEYS.LOGS, []);
+      const now = new Date().toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+      logs.unshift(`[${now}] ${text}`);
+      saveJSON(KEYS.LOGS, logs.slice(0, 80));
+    }
+
+    function pushNotif(targetUsername, message, type = "info") {
+      if (!targetUsername) return;
+      const all = loadJSON(KEYS.NOTIFS, []);
+      all.unshift({
+        id: Date.now() + Math.random(),
+        to: targetUsername,
+        message,
+        type,
+        read: false,
+        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
       });
-      const activeBtn = document.getElementById(`nav-${viewId}`);
-      if (activeBtn && !activeBtn.classList.contains("bg-gradient-to-r")) {
-        activeBtn.classList.add("text-taynguyen-red", "font-bold", "bg-amber-50/90", "border", "border-amber-200");
-      }
+      saveJSON(KEYS.NOTIFS, all);
+      renderNotifs();
+    }
 
-      // Đóng menu mobile nếu đang mở
-      document.getElementById("mobileMenu").classList.add("hidden");
+    function showToast(msg, type = "success") {
+      const t = document.getElementById("toast");
+      const styles = {
+        success: "bg-slate-900 text-white border-emerald-500",
+        error: "bg-rose-950 text-white border-rose-500",
+        warning: "bg-amber-950 text-amber-50 border-amber-400",
+        info: "bg-sky-950 text-sky-50 border-sky-400"
+      };
+      t.textContent = msg;
+      t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold border-l-4 ${styles[type] || styles.success}`;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3400);
+    }
 
-      // Cuộn êm lên đầu nội dung
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      // Nếu chuyển về home -> vẽ biểu đồ
-      if (viewId === "home") {
-        setTimeout(initHomeCharts, 100);
+    /* ===== CHẾ ĐỘ SÁNG / TỐI (MẶC ĐỊNH SÁNG) ===== */
+    function initTheme() {
+      const saved = localStorage.getItem(KEYS.THEME) || "light";
+      if (saved === "dark") document.documentElement.classList.add("dark");
+      else document.documentElement.classList.remove("dark");
+      updateThemeIcon();
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(KEYS.THEME, isDark ? "dark" : "light");
+      updateThemeIcon();
+    }
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const icon = document.getElementById("themeIcon");
+      if (icon) {
+        icon.setAttribute("data-lucide", isDark ? "sun" : "moon");
+        lucide.createIcons();
       }
     }
 
-    // Mobile menu toggle
+    /* ===== ĐIỀU HƯỚNG SPA ===== */
+    function switchNav(viewId) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active-view"));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.add("active-view");
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        if (!b.classList.contains("bg-gradient-to-r")) {
+          b.className = "nav-btn px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-slate-800 transition-all";
+        }
+      });
+      const active = document.getElementById(`nav-${viewId}`);
+      if (active && !active.classList.contains("bg-gradient-to-r")) {
+        active.className = "nav-btn px-3 py-2 rounded-xl text-taynguyen-red dark:text-amber-300 font-extrabold bg-amber-100/80 dark:bg-slate-800 border border-amber-300/70 dark:border-amber-600/50 transition-all";
+      }
+      document.getElementById("mobileMenu").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (viewId === "home") setTimeout(initHomeCharts, 80);
+      if (viewId === "admin") renderAdminPanel();
+      if (viewId === "water-report") { updateReportAutoFill(); renderIncidents(); }
+      if (viewId === "interactive") { renderPledgeSection(); renderPledgeWall(); }
+    }
+
     document.getElementById("mobileMenuBtn").addEventListener("click", () => {
       document.getElementById("mobileMenu").classList.toggle("hidden");
     });
 
-    /* =====================================================================
-     * 2. XỬ LÝ KHU VỰC BÁO HỎNG NƯỚC (KTX B1/B2, HỌC TẬP A1/A2, NHÀ ĂN)
-     * ===================================================================== */
-    function handleZoneChange() {
-      const zone = document.getElementById("mainZoneSelect").value;
-      const ktx = document.getElementById("ktxFields");
-      const study = document.getElementById("studyFields");
-
-      if (zone === "KTX") {
-        ktx.classList.remove("hidden");
-        study.classList.add("hidden");
-      } else if (zone === "HOC_TAP") {
-        ktx.classList.add("hidden");
-        study.classList.remove("hidden");
-      } else {
-        ktx.classList.add("hidden");
-        study.classList.add("hidden");
-      }
+    /* ===== TUYÊN TRUYỀN TABS ===== */
+    function openPropagandaTab(tab) {
+      switchNav("propaganda");
+      switchPropTab(tab);
+    }
+    function switchPropTab(tab) {
+      document.querySelectorAll(".prop-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`prop-panel-${tab}`).classList.remove("hidden");
+      const activeColors = { A: "bg-emerald-600 text-white shadow", B: "bg-amber-600 text-white shadow", C: "bg-sky-600 text-white shadow" };
+      ["A", "B", "C"].forEach(k => {
+        const b = document.getElementById(`prop-btn-${k}`);
+        b.className = `prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${k === tab ? activeColors[k] : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700"}`;
+      });
     }
 
-    const INCIDENTS_KEY = "damsan_campus_incidents_v2";
-    function getIncidents() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(INCIDENTS_KEY));
-        return Array.isArray(saved) && saved.length ? saved : [
-          { id: 1, loc: "KTX Tòa B1 - Tầng 2 (Khu Nam - P.203)", type: "Vòi nước rỉ nhỏ giọt", reporter: "Bế Hoàng Duy (11A1)", time: "07:30 Hôm nay", status: "Đã khắc phục" },
-          { id: 2, loc: "Khu học tập Dãy A1 - Tầng 1", type: "Hỏng van khóa", reporter: "Lưu Tiểu Nhạn (11A1)", time: "11:15 Hôm nay", status: "Đang xử lý" }
-        ];
-      } catch {
-        return [];
-      }
+    let qrCount = 24;
+    function scanGreenQR() {
+      qrCount++;
+      document.getElementById("qrCountBadge").textContent = `${qrCount} lượt tưới`;
+      document.getElementById("greenMsgBox").textContent = GREEN_MESSAGES[Math.floor(Math.random() * GREEN_MESSAGES.length)];
+      showToast("Đã điểm danh tưới cây trên hệ thống Mầm Xanh Tái Sinh!");
     }
 
-    function renderIncidents() {
-      const list = getIncidents();
-      document.getElementById("incidentCountBadge").textContent = `${list.length} sự cố`;
-      const container = document.getElementById("incidentListContainer");
-      container.innerHTML = list.map(item => `
-        <div class="p-3 rounded-xl border ${item.status === 'Đã khắc phục' ? 'bg-emerald-50/70 border-emerald-200' : 'bg-amber-50/70 border-amber-200'} text-xs flex items-start justify-between gap-2">
-          <div>
-            <div class="font-bold text-slate-900">${item.loc}</div>
-            <div class="text-taynguyen-red font-medium mt-0.5">${item.type}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Báo bởi: ${item.reporter} • ${item.time}</div>
-          </div>
-          <button type="button" onclick="toggleIncidentStatus(${item.id})" class="px-2 py-1 rounded-lg text-[10px] font-mono font-bold ${item.status === 'Đã khắc phục' ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-900'}">
-            ${item.status}
-          </button>
-        </div>
-      `).join("");
+    function simIoT(mode) {
+      const b = document.getElementById("iotSimBanner");
+      const map = {
+        normal: { cls: "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300", txt: "[ESP32 ONLINE] 3 điểm nóng đang hoạt động ổn định. Còi Buzzer: TẮT." },
+        faucet: { cls: "bg-amber-50 dark:bg-amber-950/60 border-amber-400 text-amber-900 dark:text-amber-200 alarm-active", txt: "[CẢNH BÁO D27 YF-S201] Vòi giặt KTX mở quá 5 phút! Còi Buzzer 5V hú + gửi tin Zalo Tổ Tự quản." },
+        tank:   { cls: "bg-sky-50 dark:bg-sky-950/60 border-sky-400 text-sky-900 dark:text-sky-200 alarm-active", txt: "[CẢNH BÁO D26 PHAO ĐIỆN] Bể nước tổng đạt 99% sắp tràn! Bật đèn LED Đỏ D33 báo ngắt bơm." },
+        night:  { cls: "bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200 alarm-active", txt: "[CẢNH BÁO KHẨN 22H30–5H00] Phát hiện dòng rò rỉ ban đêm >3 phút! Đã nhắn Quản nhiệm KTX." }
+      };
+      b.className = `p-3.5 rounded-xl border text-xs font-mono font-bold transition-all ${map[mode].cls}`;
+      b.textContent = map[mode].txt;
     }
 
-    function toggleIncidentStatus(id) {
-      const list = getIncidents().map(i => i.id === id ? { ...i, status: i.status === "Đã khắc phục" ? "Đang xử lý" : "Đã khắc phục" } : i);
-      localStorage.setItem(INCIDENTS_KEY, JSON.stringify(list));
-      renderIncidents();
-      showToast("Đã cập nhật trạng thái xử lý!", "success");
+    /* ===== LIGHTBOX ===== */
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption;
+      document.getElementById("lightboxModal").classList.remove("hidden");
     }
+    function closeLightbox() { document.getElementById("lightboxModal").classList.add("hidden"); }
 
-    document.getElementById("campusReportForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const zone = document.getElementById("mainZoneSelect").value;
-      let locText = "";
-
-      if (zone === "KTX") {
-        const b = document.getElementById("ktxBuilding").value;
-        const f = document.getElementById("ktxFloor").value;
-        const g = document.getElementById("ktxGender").value;
-        const r = document.getElementById("ktxRoomNumber").value.trim() || "Khu giặt chung";
-        locText = `KTX ${b} - ${f} (${g} - ${r})`;
-      } else if (zone === "HOC_TAP") {
-        const b = document.getElementById("studyBuilding").value;
-        const f = document.getElementById("studyFloor").value;
-        const d = document.getElementById("studyRoomDetail").value.trim() || "Khu hành lang";
-        locText = `Phòng học ${b} - ${f} (${d})`;
-      } else if (zone === "NHA_AN") {
-        locText = "Khu Nhà ăn tập thể KTX";
-      } else {
-        locText = "Khuôn viên sân trường / Vườn rau";
-      }
-
-      const type = document.getElementById("incidentType").value;
-      const reporter = document.getElementById("incidentReporter").value.trim();
-      const now = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-
-      const newItem = { id: Date.now(), loc: locText, type, reporter, time: `Vừa xong (${now})`, status: "Đang xử lý" };
-      const updated = [newItem, ...getIncidents()];
-      localStorage.setItem(INCIDENTS_KEY, JSON.stringify(updated));
-      e.target.reset();
-      handleZoneChange();
-      renderIncidents();
-      showToast("Đã gửi phản ánh tới Tổ Tự quản Nước KTX!", "success");
-    });
-
-    /* =====================================================================
-     * 3. HỆ THỐNG ĐĂNG KÝ / ĐĂNG NHẬP & PHÂN QUYỀN GIÁM KHẢO
-     * ===================================================================== */
-    const USERS_KEY = "damsan_users_v2";
-    const CURRENT_USER_KEY = "damsan_current_user_v2";
-
+    /* ===== ĐĂNG NHẬP / ĐĂNG KÝ / ADMIN CODE ===== */
     function getUsers() {
-      try {
-        const users = JSON.parse(localStorage.getItem(USERS_KEY));
-        return Array.isArray(users) && users.length ? users : [
-          {
-            fullName: "Ban Giám Khảo Cuộc Thi",
-            username: "giamkhao",
-            phone: "0967181555",
-            gender: "Nam",
-            school: "Ban Tổ chức Giải thưởng Ecoschool ASEAN",
-            className: "",
-            role: "Ban giám khảo",
-            pass: "123456"
-          }
-        ];
-      } catch {
-        return [];
-      }
+      const def = [{ fullName: "Ban Giám Khảo Cuộc Thi", username: "giamkhao", phone: "0967181555", gender: "Nam", school: "BTC Ecoschool ASEAN", className: "", role: "Ban giám khảo", pass: "123456" }];
+      const u = loadJSON(KEYS.USERS, null);
+      if (!u || !u.length) { saveJSON(KEYS.USERS, def); return def; }
+      return u;
     }
 
-    function checkSchoolSelection() {
-      const val = document.getElementById("regSchool").value;
-      const box = document.getElementById("regClassBox");
-      if (val.includes("Đam San") || val.includes("Dam San")) {
-        box.classList.remove("hidden");
-      } else {
-        box.classList.add("hidden");
-      }
-    }
-
-    function openAuthModal(mode) {
-      document.getElementById("authModal").classList.remove("hidden");
-      toggleAuthMode(mode);
-    }
-
-    function closeAuthModal() {
-      document.getElementById("authModal").classList.add("hidden");
-    }
-
+    function openAuthModal(mode) { document.getElementById("authModal").classList.remove("hidden"); toggleAuthMode(mode); }
+    function closeAuthModal() { document.getElementById("authModal").classList.add("hidden"); }
     function toggleAuthMode(mode) {
-      const loginF = document.getElementById("loginForm");
-      const regF = document.getElementById("registerForm");
-      const title = document.getElementById("authModalTitle");
-      if (mode === "register") {
-        loginF.classList.add("hidden");
-        regF.classList.remove("hidden");
-        title.textContent = "Đăng Ký Thành Viên Đam San";
-      } else {
-        loginF.classList.remove("hidden");
-        regF.classList.add("hidden");
-        title.textContent = "Đăng Nhập Tài Khoản";
-      }
+      document.getElementById("loginForm").classList.toggle("hidden", mode === "register");
+      document.getElementById("registerForm").classList.toggle("hidden", mode !== "register");
+      document.getElementById("authModalTitle").textContent = mode === "register" ? "Đăng Ký Thành Viên" : "Đăng Nhập Tài Khoản";
+    }
+    function checkSchoolSelection() {
+      const v = document.getElementById("regSchool").value;
+      document.getElementById("regClassBox").classList.toggle("hidden", !(v.includes("Đam San") || v.includes("Dam San")));
     }
 
     function handleRegister(e) {
@@ -1072,320 +1172,473 @@
       const school = document.getElementById("regSchool").value.trim();
       const role = document.getElementById("regRole").value;
       const pass = document.getElementById("regPassword").value;
-      let className = "";
-
-      if (school.includes("Đam San") || school.includes("Dam San")) {
-        className = document.getElementById("regClassSelect").value;
-      }
+      const className = (school.includes("Đam San") || school.includes("Dam San")) ? document.getElementById("regClassSelect").value : "";
 
       const users = getUsers();
-      if (users.find(u => u.username === username)) {
-        showToast("Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!", "error");
-        return;
-      }
-
+      if (users.find(x => x.username === username)) { showToast("Tên đăng nhập đã tồn tại!", "error"); return; }
       const newUser = { fullName, username, phone, gender, school, className, role, pass };
       users.push(newUser);
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-
-      // Tự động đăng nhập
-      loginUser(newUser);
+      saveJSON(KEYS.USERS, users);
+      saveJSON(KEYS.SESSION, newUser);
+      addLog(`Tài khoản mới đăng ký: ${fullName} (${username} - ${role}${className ? " " + className : ""})`);
       closeAuthModal();
-      showToast(`Đăng ký thành công! Chào mừng ${fullName}.`, "success");
+      syncAuthState();
+      showToast(`Chào mừng ${fullName} đã tham gia Đam San Eco-School!`);
     }
 
     function handleLogin(e) {
       e.preventDefault();
-      const uName = document.getElementById("loginUsername").value.trim().toLowerCase();
-      const pass = document.getElementById("loginPassword").value;
-      const users = getUsers();
-      const found = users.find(u => u.username === uName && u.pass === pass);
-
-      if (found) {
-        loginUser(found);
-        closeAuthModal();
-        showToast(`Đăng nhập thành công! Xin chào ${found.fullName}.`, "success");
-      } else {
-        showToast("Sai tên đăng nhập hoặc mật khẩu!", "error");
-      }
-    }
-
-    function loginUser(user) {
-      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+      const u = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const p = document.getElementById("loginPassword").value;
+      const found = getUsers().find(x => x.username === u && x.pass === p);
+      if (!found) { showToast("Sai tên đăng nhập hoặc mật khẩu!", "error"); return; }
+      saveJSON(KEYS.SESSION, found);
+      addLog(`Đăng nhập: ${found.fullName} (${found.username})`);
+      closeAuthModal();
       syncAuthState();
+      showToast(`Xin chào ${found.fullName}!`);
     }
 
     function logout() {
-      localStorage.removeItem(CURRENT_USER_KEY);
+      const u = getCurrentUser();
+      if (u) addLog(`Đăng xuất: ${u.fullName}`);
+      localStorage.removeItem(KEYS.SESSION);
+      localStorage.removeItem(KEYS.ADMIN_ACTIVE);
       syncAuthState();
       switchNav("home");
-      showToast("Đã đăng xuất tài khoản.", "info");
+      showToast("Đã đăng xuất.", "info");
+    }
+
+    function openAdminCodeModal() {
+      document.getElementById("adminCodeModal").classList.remove("hidden");
+      document.getElementById("adminCodeInput").value = "";
+    }
+    function closeAdminCodeModal() { document.getElementById("adminCodeModal").classList.add("hidden"); }
+
+    function verifyAdminCode(e) {
+      e.preventDefault();
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (code === ADMIN_SECRET) {
+        localStorage.setItem(KEYS.ADMIN_ACTIVE, "true");
+        addLog("Kích hoạt quyền Quản trị viên (Admin)");
+        closeAdminCodeModal();
+        syncAuthState();
+        switchNav("admin");
+        showToast("Đã kích hoạt quyền Quản trị viên (Admin) thành công!");
+      } else {
+        showToast("Mã Admin không chính xác!", "error");
+      }
+    }
+
+    function deactivateAdmin() {
+      localStorage.removeItem(KEYS.ADMIN_ACTIVE);
+      syncAuthState();
+      switchNav("home");
+      showToast("Đã thoát chế độ Admin.", "info");
     }
 
     function syncAuthState() {
-      const user = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
-      const guestBox = document.getElementById("authGuestBox");
-      const userBox = document.getElementById("authUserBox");
-      const navEval = document.getElementById("nav-evaluation");
-      const mobileNavEval = document.getElementById("mobileNavEvaluation");
+      const user = getCurrentUser();
+      const adm = isAdmin();
+      document.getElementById("authGuestBox").classList.toggle("hidden", !!user);
+      document.getElementById("authUserBox").classList.toggle("hidden", !user);
+      document.getElementById("notifWrapper").classList.toggle("hidden", !user);
+
+      const isJudge = user && user.role === "Ban giám khảo";
+      document.getElementById("nav-evaluation").classList.toggle("hidden", !isJudge);
+      document.getElementById("mobileNavEval").classList.toggle("hidden", !isJudge);
+      document.getElementById("nav-admin").classList.toggle("hidden", !adm);
+      document.getElementById("mobileNavAdmin").classList.toggle("hidden", !adm);
 
       if (user) {
-        guestBox.classList.add("hidden");
-        userBox.classList.remove("hidden");
         document.getElementById("userDisplayName").textContent = user.fullName;
-        
-        const roleBadge = document.getElementById("userDisplayRoleBadge");
-        roleBadge.textContent = user.role + (user.className ? ` • ${user.className}` : '');
+        const badge = document.getElementById("userDisplayRoleBadge");
+        badge.textContent = (adm ? "ADMIN • " : "") + user.role + (user.className ? ` ${user.className}` : "");
+        badge.className = `inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${adm ? "bg-emerald-600 text-white" : (isJudge ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-900")}`;
+      }
+      renderNotifs();
+      updateReportAutoFill();
+      renderPledgeSection();
+      renderIncidents();
+    }
 
-        // CHỈ HIỆN CHẾ ĐỘ ĐÁNH GIÁ NẾU LÀ BAN GIÁM KHẢO
-        if (user.role === "Ban giám khảo") {
-          navEval.classList.remove("hidden");
-          mobileNavEval.classList.remove("hidden");
-          roleBadge.className = "inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
-        } else {
-          navEval.classList.add("hidden");
-          mobileNavEval.classList.add("hidden");
-          roleBadge.className = "inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
-        }
+    /* ===== THÔNG BÁO TÀI KHOẢN ===== */
+    function toggleNotifDropdown() {
+      document.getElementById("notifDropdown").classList.toggle("hidden");
+    }
+    function renderNotifs() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const mine = loadJSON(KEYS.NOTIFS, []).filter(n => n.to === user.username);
+      const unread = mine.filter(n => !n.read).length;
+      const badge = document.getElementById("notifBadgeCount");
+      badge.textContent = unread;
+      badge.classList.toggle("hidden", unread === 0);
+
+      const list = document.getElementById("notifList");
+      if (!mine.length) {
+        list.innerHTML = `<div class="text-slate-400 text-center py-4">Chưa có thông báo nào.</div>`;
+        return;
+      }
+      list.innerHTML = mine.map(n => `
+        <div class="p-2.5 rounded-xl border ${n.read ? "bg-slate-50 dark:bg-slate-800/50 border-slate-100 dark:border-slate-800" : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800"}">
+          <p class="text-slate-800 dark:text-slate-100 leading-snug">${n.message}</p>
+          <span class="text-[10px] font-mono text-slate-400">${n.time}</span>
+        </div>
+      `).join("");
+    }
+    function markAllNotifRead() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const all = loadJSON(KEYS.NOTIFS, []).map(n => n.to === user.username ? { ...n, read: true } : n);
+      saveJSON(KEYS.NOTIFS, all);
+      renderNotifs();
+    }
+
+    /* ===== BÁO HỎNG KTX (AUTO-FILL + THU HỒI + ADMIN DUYỆT/HỦY) ===== */
+    function handleZoneChange() {
+      const z = document.getElementById("mainZoneSelect").value;
+      document.getElementById("ktxFields").classList.toggle("hidden", z !== "KTX");
+      document.getElementById("studyFields").classList.toggle("hidden", z !== "HOC_TAP");
+    }
+
+    function updateReportAutoFill() {
+      const box = document.getElementById("reportAutoFillInfo");
+      const user = getCurrentUser();
+      if (user) {
+        box.innerHTML = `<strong>Tự động điền từ tài khoản:</strong> ${user.fullName} ${user.className ? `• Lớp <strong>${user.className}</strong>` : ""} (${user.role}). Bạn không cần nhập lại thông tin cá nhân!`;
       } else {
-        guestBox.classList.remove("hidden");
-        userBox.classList.add("hidden");
-        navEval.classList.add("hidden");
-        mobileNavEval.classList.add("hidden");
+        box.innerHTML = `Vui lòng <button type="button" onclick="openAuthModal('login')" class="underline font-bold text-taynguyen-red dark:text-amber-400">Đăng nhập</button> để tự động điền Họ tên, Lớp và nhận thông báo kết quả duyệt từ Admin.`;
       }
     }
 
-    /* =====================================================================
-     * 4. HỒ SƠ TIÊU CHUẨN ĐÁNH GIÁ (DÀNH RIÊNG CHO BAN GIÁM KHẢO)
-     * ===================================================================== */
-    function filterEval(topic) {
-      document.querySelectorAll(".eval-btn").forEach(b => {
-        b.className = "eval-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300";
-      });
-      const activeBtn = document.getElementById(`filter-eval-${topic}`);
-      if (activeBtn) {
-        activeBtn.className = "eval-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-taynguyen-red text-white shadow-sm";
-      }
+    function getReports() { return loadJSON(KEYS.REPORTS, []); }
 
-      const list = topic === "ALL" ? EVALUATION_DATA : EVALUATION_DATA.filter(i => i.topic === topic);
-      const container = document.getElementById("evaluationCardsContainer");
+    document.getElementById("campusReportForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) { showToast("Vui lòng đăng nhập trước khi gửi phản ánh!", "warning"); openAuthModal("login"); return; }
 
-      const colors = {
-        A: "border-l-4 border-l-emerald-600 bg-emerald-50/30",
-        B: "border-l-4 border-l-amber-600 bg-amber-50/30",
-        C: "border-l-4 border-l-sky-600 bg-sky-50/30"
+      const z = document.getElementById("mainZoneSelect").value;
+      let loc = "";
+      if (z === "KTX") {
+        loc = `KTX ${document.getElementById("ktxBuilding").value} - ${document.getElementById("ktxFloor").value} (${document.getElementById("ktxGender").value}${document.getElementById("ktxRoomNumber").value ? " - " + document.getElementById("ktxRoomNumber").value.trim() : ""})`;
+      } else if (z === "HOC_TAP") {
+        loc = `Khu học tập ${document.getElementById("studyBuilding").value} - ${document.getElementById("studyFloor").value} (${document.getElementById("studyRoomDetail").value.trim() || "Hành lang"})`;
+      } else if (z === "NHA_AN") loc = "Khu Nhà ăn tập thể";
+      else loc = "Khuôn viên sân trường / Vườn rau";
+
+      const item = {
+        id: Date.now(),
+        username: user.username,
+        reporter: `${user.fullName}${user.className ? " (" + user.className + ")" : ""}`,
+        loc,
+        type: document.getElementById("incidentType").value,
+        desc: document.getElementById("incidentDesc").value.trim(),
+        status: "pending", // pending | approved | rejected
+        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
       };
+      const list = getReports();
+      list.unshift(item);
+      saveJSON(KEYS.REPORTS, list);
+      addLog(`${item.reporter} gửi phản ánh hư hỏng tại ${loc}`);
+      e.target.reset();
+      handleZoneChange();
+      renderIncidents();
+      showToast("Đã gửi phản ánh tới Admin! Bạn có thể thu hồi nếu Admin chưa xác nhận.");
+    });
 
-      container.innerHTML = list.map(item => `
-        <div class="ethnic-card p-5 ${colors[item.topic]} flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200">Mã ${item.code}</span>
-              <span class="text-xs font-mono font-extrabold text-taynguyen-red bg-red-50 px-2 py-0.5 rounded-md">${item.points} Điểm</span>
-            </div>
-            <h4 class="font-bold text-slate-900 text-sm mb-1.5 leading-snug">${item.title}</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+    function recallReport(id) {
+      const user = getCurrentUser();
+      const list = getReports();
+      const target = list.find(r => r.id === id);
+      if (!target || !user || target.username !== user.username || target.status !== "pending") return;
+      saveJSON(KEYS.REPORTS, list.filter(r => r.id !== id));
+      addLog(`${target.reporter} đã thu hồi phản ánh tại ${target.loc}`);
+      renderIncidents();
+      showToast("Đã thu hồi phản ánh thành công!", "info");
+    }
+
+    function renderIncidents() {
+      const list = getReports();
+      const user = getCurrentUser();
+      document.getElementById("incidentCountBadge").textContent = `${list.length} phản ánh`;
+      const container = document.getElementById("incidentListContainer");
+      if (!list.length) {
+        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-8">Chưa có phản ánh nào được gửi.</div>`;
+        return;
+      }
+      const statusBadge = {
+        pending: `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono text-[10px] font-bold">Chờ Admin xác nhận</span>`,
+        approved: `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">✓ Đã phê duyệt khắc phục</span>`,
+        rejected: `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-[10px] font-bold">✕ Đã bị từ chối</span>`
+      };
+      container.innerHTML = list.map(r => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <strong class="text-slate-900 dark:text-white">${r.loc}</strong>
+            ${statusBadge[r.status]}
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs">
-            <span class="text-[11px] font-mono text-slate-400">Chuẩn QĐ 01/QĐ-BTC</span>
-            <button type="button" onclick="downloadNotice('${item.title}')" class="text-taynguyen-red font-bold hover:underline">
-              Xem minh chứng →
-            </button>
+          <div class="text-taynguyen-red dark:text-amber-400 font-semibold">${r.type}</div>
+          <p class="text-slate-600 dark:text-slate-300">${r.desc}</p>
+          <div class="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+            <span>Người gửi: ${r.reporter} • ${r.time}</span>
+            ${(user && r.username === user.username && r.status === "pending")
+              ? `<button type="button" onclick="recallReport(${r.id})" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white font-bold transition-colors">Thu hồi</button>`
+              : ""}
           </div>
         </div>
       `).join("");
     }
 
-    /* =====================================================================
-     * 5. MINI-QUIZ TƯƠNG TÁC
-     * ===================================================================== */
-    let qIdx = 0;
-    let qScore = 0;
+    /* ===== BẢN CAM KẾT XANH (1 LẦN/TÀI KHOẢN + AUTO-FILL + ADMIN DUYỆT) ===== */
+    function getPledges() { return loadJSON(KEYS.PLEDGES, []); }
+
+    function renderPledgeSection() {
+      const box = document.getElementById("pledgeUserStateBox");
+      const user = getCurrentUser();
+      if (!user) {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-slate-700 text-xs">
+          Vui lòng <button type="button" onclick="openAuthModal('login')" class="font-bold underline text-taynguyen-red dark:text-amber-400">Đăng nhập</button> để ký Bản Cam Kết Xanh (mỗi tài khoản chỉ gửi 1 lần và tự động điền tên, lớp của bạn).
+        </div>`;
+        return;
+      }
+      const existing = getPledges().find(p => p.username === user.username);
+      if (existing) {
+        box.innerHTML = `
+          <div class="p-4 rounded-2xl border ${existing.status === "approved" ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300" : "bg-amber-50 dark:bg-amber-950/40 border-amber-300"} text-xs space-y-2">
+            <div class="font-bold text-sm ${existing.status === "approved" ? "text-emerald-800 dark:text-emerald-300" : "text-amber-800 dark:text-amber-300"}">
+              ${existing.status === "approved" ? "✓ Bản cam kết của bạn đã được Admin chấp thuận!" : "⏳ Bạn đã gửi bản cam kết (Đang chờ Admin xác nhận)"}
+            </div>
+            <p class="text-slate-600 dark:text-slate-300">Mỗi tài khoản chỉ được gửi bản cam kết 01 lần duy nhất. Cảm ơn <strong>${existing.fullName}</strong> (${existing.unit}) đã đồng hành cùng Đam San Xanh!</p>
+          </div>`;
+        return;
+      }
+      box.innerHTML = `
+        <form onsubmit="submitPledge(event)" class="space-y-3 text-xs">
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+            <strong>Người ký (tự động điền):</strong> ${user.fullName} ${user.className ? "• Lớp " + user.className : ""} (${user.school})
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-2">
+            <label class="flex items-center gap-2"><input type="checkbox" name="pCheck" value="Giảm nhựa 1 lần" checked /> Hạn chế tối đa chai nhựa, túi nilon dùng 1 lần</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="pCheck" value="Chăm sóc Mầm Xanh" checked /> Tham gia chăm sóc cây xanh &amp; Bộ Kit Mầm Xanh Tái Sinh</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="pCheck" value="Tiết kiệm nước KTX" checked /> Giặt đồ dùng chậu, khóa vòi ngay &amp; tuần hoàn nước sạch</label>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-taynguyen-forest hover:bg-emerald-800 text-white font-bold text-sm">Gửi Bản Cam Kết Để Admin Xác Nhận</button>
+        </form>`;
+    }
+
+    function submitPledge(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const list = getPledges();
+      if (list.some(p => p.username === user.username)) { showToast("Mỗi tài khoản chỉ được gửi bản cam kết 1 lần!", "warning"); return; }
+      const items = Array.from(document.querySelectorAll('input[name="pCheck"]:checked')).map(c => c.value);
+      list.unshift({
+        id: Date.now(),
+        username: user.username,
+        fullName: user.fullName,
+        unit: user.className ? `Lớp ${user.className} • Đam San` : user.school,
+        items,
+        status: "pending",
+        time: new Date().toLocaleDateString("vi-VN")
+      });
+      saveJSON(KEYS.PLEDGES, list);
+      addLog(`${user.fullName} đã gửi Bản Cam Kết Sống Xanh`);
+      renderPledgeSection();
+      renderPledgeWall();
+      showToast("Đã gửi Bản Cam Kết tới Admin chờ xác nhận!");
+    }
+
+    function renderPledgeWall() {
+      const approved = getPledges().filter(p => p.status === "approved");
+      document.getElementById("pledgeCounter").textContent = `${approved.length} đã xác nhận`;
+      const wall = document.getElementById("pledgeWall");
+      if (!approved.length) {
+        wall.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">Các bản cam kết sau khi Admin xác nhận sẽ vinh danh tại đây.</div>`;
+        return;
+      }
+      wall.innerHTML = approved.map(p => `
+        <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between text-xs">
+          <div><strong class="text-slate-900 dark:text-white">${p.fullName}</strong> <span class="text-slate-500">• ${p.unit}</span></div>
+          <span class="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">✓ Đã duyệt</span>
+        </div>
+      `).join("");
+    }
+
+    /* ===== BẢNG QUẢN TRỊ ADMIN ===== */
+    function renderAdminPanel() {
+      const users = getUsers();
+      const reports = getReports();
+      const pledges = getPledges();
+      const logs = loadJSON(KEYS.LOGS, []);
+
+      document.getElementById("admStatUsers").textContent = users.length;
+      document.getElementById("admStatPledgesPending").textContent = pledges.filter(p => p.status === "pending").length;
+      document.getElementById("admStatReportsPending").textContent = reports.filter(r => r.status === "pending").length;
+      document.getElementById("admStatLogs").textContent = logs.length;
+
+      // Danh sách phản ánh cho Admin
+      const rBox = document.getElementById("adminReportsList");
+      rBox.innerHTML = reports.length ? reports.map(r => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+          <div class="flex justify-between gap-2">
+            <strong>${r.loc}</strong>
+            <span class="font-mono text-[10px] font-bold uppercase ${r.status==='approved'?'text-emerald-600':r.status==='rejected'?'text-rose-600':'text-amber-600'}">${r.status}</span>
+          </div>
+          <div class="text-taynguyen-red dark:text-amber-400 font-semibold">${r.type}</div>
+          <p class="text-slate-600 dark:text-slate-300">${r.desc} — <em>${r.reporter}</em></p>
+          ${r.status === "pending" ? `
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="adminHandleReport(${r.id}, 'approved')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Xác nhận &amp; Phê duyệt</button>
+              <button type="button" onclick="adminHandleReport(${r.id}, 'rejected')" class="flex-1 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold">Hủy / Từ chối</button>
+            </div>` : ""}
+        </div>
+      `).join("") : `<div class="text-xs text-slate-400">Chưa có phản ánh nào.</div>`;
+
+      // Danh sách bản cam kết cho Admin
+      const pBox = document.getElementById("adminPledgesList");
+      pBox.innerHTML = pledges.length ? pledges.map(p => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+          <div class="flex justify-between">
+            <strong>${p.fullName} (${p.unit})</strong>
+            <span class="font-mono text-[10px] font-bold ${p.status==='approved'?'text-emerald-600':'text-amber-600'}">${p.status==='approved'?'Đã xác nhận':'Chờ duyệt'}</span>
+          </div>
+          <div class="text-slate-600 dark:text-slate-300">Nội dung: ${p.items.join(" • ")}</div>
+          ${p.status === "pending" ? `
+            <button type="button" onclick="adminApprovePledge(${p.id})" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Xác nhận &amp; Chấp thuận Cam kết</button>` : ""}
+        </div>
+      `).join("") : `<div class="text-xs text-slate-400">Chưa có bản cam kết nào.</div>`;
+
+      // Nhật ký hoạt động
+      document.getElementById("adminActivityLog").innerHTML = logs.length
+        ? logs.map(l => `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300">${l}</div>`).join("")
+        : `<div class="text-slate-400">Chưa có hoạt động nào.</div>`;
+    }
+
+    function adminHandleReport(id, decision) {
+      const list = getReports();
+      const target = list.find(r => r.id === id);
+      if (!target) return;
+      target.status = decision;
+      saveJSON(KEYS.REPORTS, list);
+      if (decision === "approved") {
+        pushNotif(target.username, `✅ Phản ánh sự cố tại "${target.loc}" của bạn đã được Admin xác nhận và phê duyệt khắc phục!`, "success");
+        addLog(`Admin đã PHÊ DUYỆT phản ánh tại ${target.loc}`);
+        showToast("Đã xác nhận phê duyệt phản ánh & gửi thông báo tới học sinh!");
+      } else {
+        pushNotif(target.username, `❌ Phản ánh tại "${target.loc}" của bạn đã bị Admin từ chối do không đúng sự thật hoặc chưa đúng quy định.`, "error");
+        addLog(`Admin đã TỪ CHỐI phản ánh tại ${target.loc}`);
+        showToast("Đã hủy/từ chối phản ánh & gửi thông báo tới học sinh!", "warning");
+      }
+      renderAdminPanel();
+      renderIncidents();
+    }
+
+    function adminApprovePledge(id) {
+      const list = getPledges();
+      const target = list.find(p => p.id === id);
+      if (!target) return;
+      target.status = "approved";
+      saveJSON(KEYS.PLEDGES, list);
+      pushNotif(target.username, `🎉 Bản Cam Kết Sống Xanh của bạn đã được Admin chấp thuận và xác nhận!`, "success");
+      addLog(`Admin đã XÁC NHẬN bản cam kết của ${target.fullName}`);
+      renderAdminPanel();
+      renderPledgeWall();
+      renderPledgeSection();
+      showToast(`Đã xác nhận bản cam kết của ${target.fullName}!`);
+    }
+
+    /* ===== MINI-QUIZ & ĐÁNH GIÁ GIÁM KHẢO & BIỂU ĐỒ ===== */
+    let qIdx = 0, qScore = 0;
     function renderQuiz() {
       const box = document.getElementById("quizBox");
       const badge = document.getElementById("quizBadge");
-
       if (qIdx >= QUIZ_DATA.length) {
-        badge.textContent = `Hoàn thành • ${qScore}/5 Điểm`;
-        box.innerHTML = `
-          <div class="text-center py-6">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-black text-xl mb-3">★</div>
-            <h4 class="text-xl font-bold text-slate-900">Bạn đạt ${qScore} / 5 câu hỏi chính xác!</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">Cảm ơn bạn đã tìm hiểu và chung tay lan tỏa ý thức xanh cùng Trường PTDTNT THPT Đam San.</p>
-            <button type="button" onclick="qIdx=0; qScore=0; renderQuiz();" class="px-5 py-2.5 rounded-xl bg-taynguyen-forest text-white text-xs font-bold">Làm Lại Quiz</button>
-          </div>
-        `;
+        badge.textContent = `Hoàn thành • ${qScore}/5`;
+        box.innerHTML = `<div class="text-center py-4"><h4 class="text-xl font-black mb-2">Bạn đạt ${qScore} / 5 câu chính xác!</h4><button type="button" onclick="qIdx=0;qScore=0;renderQuiz();" class="px-5 py-2 rounded-xl bg-taynguyen-forest text-white text-xs font-bold">Làm lại Quiz</button></div>`;
         return;
       }
-
       const q = QUIZ_DATA[qIdx];
-      badge.textContent = `Câu ${qIdx + 1} / 5 • Điểm: ${qScore}`;
-
+      badge.textContent = `Câu ${qIdx + 1}/5 • Điểm: ${qScore}`;
       box.innerHTML = `
-        <div>
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-3">${q.q}</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${q.opts.map((opt, i) => `
-              <button type="button" onclick="checkQuizAnswer(${i})" class="quiz-btn text-left p-3 rounded-xl border border-slate-300 hover:border-amber-500 hover:bg-amber-50 text-xs sm:text-sm transition-all font-medium">
-                <span class="inline-block w-5 h-5 rounded bg-slate-100 text-center font-mono font-bold mr-2 text-xs">${String.fromCharCode(65 + i)}</span>
-                ${opt}
-              </button>
-            `).join("")}
-          </div>
-          <div id="quizExplain" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
-          <button id="quizNextBtn" type="button" onclick="qIdx++; renderQuiz();" class="hidden mt-3 px-4 py-2 rounded-xl bg-taynguyen-red text-white text-xs font-bold">Câu Tiếp Theo →</button>
+        <h4 class="font-bold text-sm sm:text-base mb-3">${q.q}</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.opts.map((o, i) => `<button type="button" onclick="ansQuiz(${i})" class="q-opt text-left p-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-xs sm:text-sm font-medium">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}
         </div>
+        <div id="qExp" class="hidden mt-3 p-3 rounded-xl text-xs bg-emerald-50 dark:bg-emerald-950/40"></div>
+        <button id="qNext" type="button" onclick="qIdx++;renderQuiz();" class="hidden mt-3 px-4 py-2 rounded-xl bg-taynguyen-red text-white text-xs font-bold">Câu tiếp theo →</button>
       `;
     }
-
-    function checkQuizAnswer(chosen) {
+    function ansQuiz(i) {
       const q = QUIZ_DATA[qIdx];
-      const isCorrect = (chosen === q.a);
-      if (isCorrect) qScore++;
-
-      document.querySelectorAll(".quiz-btn").forEach((btn, i) => {
-        btn.disabled = true;
-        if (i === q.a) {
-          btn.className = "quiz-btn text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm";
-        } else if (i === chosen && !isCorrect) {
-          btn.className = "quiz-btn text-left p-3 rounded-xl border-2 border-red-400 bg-red-50 text-red-950 text-xs sm:text-sm";
-        }
+      if (i === q.a) qScore++;
+      document.querySelectorAll(".q-opt").forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === q.a) b.className = "q-opt text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-xs sm:text-sm font-bold";
       });
-
-      const exp = document.getElementById("quizExplain");
-      exp.className = `mt-3 p-3 rounded-xl text-xs border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}`;
-      exp.innerHTML = `<strong>${isCorrect ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.exp}`;
-      exp.classList.remove("hidden");
-      document.getElementById("quizNextBtn").classList.remove("hidden");
+      const e = document.getElementById("qExp");
+      e.innerHTML = `<strong>${i === q.a ? "Chính xác!" : "Chưa đúng!"}</strong> ${q.exp}`;
+      e.classList.remove("hidden");
+      document.getElementById("qNext").classList.remove("hidden");
     }
 
-    /* =====================================================================
-     * 6. CAM KẾT XANH & TƯỜNG CAM KẾT
-     * ===================================================================== */
-    const PLEDGES_KEY = "damsan_pledges_v2";
-    function getPledges() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(PLEDGES_KEY));
-        return Array.isArray(saved) && saved.length ? saved : [
-          { name: "Bế Hoàng Duy", cls: "11A1 • Phòng 302 KTX B1", time: "04/12/2026" },
-          { name: "Vy Triệu Mẫn", cls: "11A1 • KTX B2", time: "04/12/2026" },
-          { name: "Nông Hoàng Lan", cls: "11A1 • KTX B2", time: "04/12/2026" }
-        ];
-      } catch {
-        return [];
-      }
-    }
-
-    function renderPledges() {
-      const list = getPledges();
-      document.getElementById("pledgeCounter").textContent = `${140 + list.length} lượt`;
-      document.getElementById("pledgeWall").innerHTML = list.map(p => `
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-          <div>
-            <strong class="text-slate-900">${p.name}</strong>
-            <span class="text-slate-500"> • ${p.cls}</span>
-          </div>
-          <span class="text-[10px] font-mono text-emerald-700 font-bold">✓ Đã cam kết</span>
+    function filterEval(topic) {
+      const list = topic === "ALL" ? EVAL_DATA : EVAL_DATA.filter(x => x.topic === topic);
+      document.getElementById("evaluationCardsContainer").innerHTML = list.map(c => `
+        <div class="ethnic-card p-5">
+          <div class="flex justify-between mb-2"><span class="font-mono text-xs font-bold text-taynguyen-red dark:text-amber-400">Mã ${c.code}</span><span class="font-mono text-xs font-bold">20đ</span></div>
+          <h4 class="font-bold text-sm mb-1">${c.title}</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300">${c.desc}</p>
         </div>
       `).join("");
-    }
-
-    document.getElementById("pledgeForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("pledgeFullName").value.trim();
-      const cls = document.getElementById("pledgeUserClass").value.trim();
-      const today = new Date().toLocaleDateString("vi-VN");
-
-      const updated = [{ name, cls, time: today }, ...getPledges()];
-      localStorage.setItem(PLEDGES_KEY, JSON.stringify(updated));
-      e.target.reset();
-      renderPledges();
-      showToast(`Cảm ơn ${name} đã ký cam kết sống xanh!`, "success");
-    });
-
-    /* =====================================================================
-     * 7. TIỆN ÍCH CHUNG & KHỞI TẠO
-     * ===================================================================== */
-    function showToast(msg, type = "success") {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 border-l-4 ${type === 'error' ? 'bg-red-950 text-white border-red-500' : 'bg-slate-900 text-white border-amber-500'}`;
-      t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3200);
-    }
-
-    function downloadNotice(name) {
-      showToast(`Hồ sơ "${name}" đã sẵn sàng trong thư mục dự án!`, "info");
     }
 
     function initHomeCharts() {
       if (typeof Chart === "undefined") return;
-      Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
-
-      const ctxWater = document.getElementById("homeWaterChart");
-      if (ctxWater && !ctxWater.chartInstance) {
-        ctxWater.chartInstance = new Chart(ctxWater, {
+      const w = document.getElementById("homeWaterChart");
+      if (w && !w.chartInstance) {
+        w.chartInstance = new Chart(w, {
           type: "bar",
           data: {
             labels: ["Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4"],
             datasets: [
-              { label: "Trước khi lắp IoT (m³)", data: [42.5, 44.0, 43.2, 45.1], backgroundColor: "rgba(153, 27, 27, 0.45)", borderRadius: 6 },
-              { label: "Sau khi áp dụng KTX Xanh (m³)", data: [39.8, 37.9, 36.8, 36.2], backgroundColor: "rgba(5, 150, 105, 0.9)", borderRadius: 6 }
+              { label: "Trước IoT (m³)", data: [42.5, 44.0, 43.2, 45.1], backgroundColor: "rgba(153,27,27,0.5)", borderRadius: 6 },
+              { label: "Sau KTX Xanh (m³)", data: [39.8, 37.9, 36.8, 36.2], backgroundColor: "rgba(5,150,105,0.9)", borderRadius: 6 }
             ]
           },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
-            scales: { y: { beginAtZero: true } }
-          }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
         });
       }
-
-      const ctxBudget = document.getElementById("homeBudgetChart");
-      if (ctxBudget && !ctxBudget.chartInstance) {
-        ctxBudget.chartInstance = new Chart(ctxBudget, {
+      const b = document.getElementById("homeBudgetChart");
+      if (b && !b.chartInstance) {
+        b.chartInstance = new Chart(b, {
           type: "doughnut",
           data: {
-            labels: ["Kit Mầm Xanh (150k)", "Máy hút bụi (35k)", "IoT ESP32 (280k)"],
-            datasets: [{
-              data: [150000, 35000, 280000],
-              backgroundColor: ["#059669", "#D97706", "#0284C7"],
-              borderWidth: 2
-            }]
+            labels: ["Chủ đề A (150k)", "Chủ đề B (35k)", "Chủ đề C (280k)"],
+            datasets: [{ data: [150000, 35000, 280000], backgroundColor: ["#059669", "#D97706", "#0284C7"], borderWidth: 2 }]
           },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: "60%",
-            plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }
-          }
+          options: { responsive: true, maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "bottom" } } }
         });
       }
     }
 
-    // Render danh sách 9 thành viên 11A1
-    document.getElementById("teamCardsGrid").innerHTML = TEAM_DATA.map((m, idx) => `
+    document.getElementById("teamCardsGrid").innerHTML = TEAM_DATA.map((m, i) => `
       <div class="ethnic-card p-4 flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-taynguyen-red to-taynguyen-ochre text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">
-          ${idx + 1}
-        </div>
-        <div>
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base">${m.name}</h4>
-          <p class="text-xs text-slate-500">${m.role}</p>
-        </div>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-taynguyen-red to-taynguyen-ochre text-white font-mono font-bold flex items-center justify-center shrink-0">${i + 1}</div>
+        <div><h4 class="font-bold text-sm">${m.name}</h4><p class="text-xs text-slate-500 dark:text-slate-400">${m.role}</p></div>
       </div>
     `).join("");
 
-    // Khởi tạo toàn bộ trang khi tải xong
     window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
       lucide.createIcons();
       syncAuthState();
-      renderIncidents();
       renderQuiz();
-      renderPledges();
+      renderPledgeWall();
       filterEval("ALL");
-      initHomeCharts();
+      switchNav("home");
     });
   </script>
 </body>
