@@ -152,11 +152,10 @@
       animation: snappyViewIn 0.22s var(--fluid-ease) both;
     }
 
-    /* Giọt nước lỏng chảy qua lại trên thanh Menu & Tab */
+    /* Giọt nước lỏng chảy qua lại trên thanh Menu & Tab (bám đúng 1 mục, không bị kéo 2 dòng) */
     .water-drop-pill {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 0;
       left: 0;
       border-radius: 9999px;
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.28));
@@ -164,8 +163,8 @@
       box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7), 0 4px 14px rgba(14, 165, 233, 0.22);
       pointer-events: none;
       z-index: 0;
-      transition: transform 0.36s var(--water-ease), width 0.36s var(--water-ease), opacity 0.2s ease;
-      will-change: transform, width;
+      transition: transform 0.34s var(--water-ease), width 0.34s var(--water-ease), height 0.34s var(--water-ease), opacity 0.2s ease;
+      will-change: transform, width, height;
     }
     html.dark .water-drop-pill {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(16, 185, 129, 0.35));
@@ -473,7 +472,7 @@
           <span class="text-xs font-mono font-bold uppercase text-taynguyen-red dark:text-amber-400">Toàn văn tuyên truyền &amp; báo cáo khoa học</span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Tuyên Truyền &amp; Chi Tiết 3 Dự Án (A – B – C)</h2>
         </div>
-        <div id="propTabBar" class="relative inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div id="propTabBar" class="relative inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
           <span id="propWaterDrop" class="water-drop-pill opacity-0" aria-hidden="true"></span>
           <button type="button" onclick="switchPropTab('A')" id="prop-btn-A" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300">Chủ đề A: Trường Học Xanh</button>
           <button type="button" onclick="switchPropTab('B')" id="prop-btn-B" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Chủ đề B: Giảm Rác Nhựa</button>
@@ -545,10 +544,10 @@
               <span class="text-[11px] font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">Công khai toàn trường • Cập nhật tự động</span>
               <h4 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
                 <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
-                Bảng Xếp Hạng Tưới Cây &amp; Chuỗi Ngày Liên Tiếp
+                Bảng Xếp Hạng Tưới Cây &amp; Streak
               </h4>
             </div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">🔥 Chuỗi chỉ giữ khi tưới liên tục không nghỉ ngày nào</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">🔥 Streak chỉ giữ khi tưới liên tục không nghỉ ngày nào • Bằng nhau xét Streak → Điểm danh sớm hơn</span>
           </div>
           <div id="wateringLeaderboardList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
@@ -1186,7 +1185,7 @@
       <div>
         <h3 class="text-lg font-black text-slate-900 dark:text-white">Hôm nay bạn chưa điểm danh tưới cây!</h3>
         <p id="wateringReminderText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-          Hãy dành 10 giây điểm danh tưới cây để tích lũy chuỗi ngày liên tiếp và leo lên Bảng Xếp Hạng Xanh của Trường Đam San nhé!
+          Hãy dành 10 giây điểm danh tưới cây để giữ Streak liên tiếp và leo lên Bảng Xếp Hạng Xanh của Trường Đam San nhé!
         </p>
       </div>
       <div class="flex gap-2.5 pt-1">
@@ -1476,10 +1475,18 @@
       pill.classList.add("flowing");
       pill.style.opacity = "1";
       pill.style.width = `${targetBtn.offsetWidth}px`;
-      pill.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
+      pill.style.height = `${targetBtn.offsetHeight}px`;
+      pill.style.transform = `translate3d(${targetBtn.offsetLeft}px, ${targetBtn.offsetTop}px, 0)`;
       clearTimeout(pill._flowTimer);
-      pill._flowTimer = setTimeout(() => pill.classList.remove("flowing"), 260);
+      pill._flowTimer = setTimeout(() => pill.classList.remove("flowing"), 240);
     }
+
+    window.addEventListener("resize", () => {
+      const activeNav = document.querySelector("#desktopNav .nav-btn.font-extrabold");
+      if (activeNav) moveWaterDrop("navWaterDrop", activeNav);
+      const activeProp = document.querySelector("#propTabBar .prop-tab-btn.active-prop");
+      if (activeProp) moveWaterDrop("propWaterDrop", activeProp);
+    });
 
     /* ===== SPA NAVIGATION ===== */
     function switchNav(viewId) {
@@ -1611,10 +1618,23 @@
       const byUser = {};
       all.forEach(r => {
         const k = safeKey(r.username);
+        const ts = Number(r.id) || Number.MAX_SAFE_INTEGER;
         if (!byUser[k]) {
-          byUser[k] = { username: k, fullName: r.fullName, unit: r.unit, dates: new Set() };
+          byUser[k] = {
+            username: k,
+            fullName: r.fullName,
+            unit: r.unit,
+            dates: new Set(),
+            latestTimestamp: ts,
+            latestTimeLabel: r.time || ""
+          };
         }
         if (r.date) byUser[k].dates.add(r.date);
+        // Ghi nhận thời điểm điểm danh mới nhất để so sánh ai điểm danh sớm hơn
+        if (ts > byUser[k].latestTimestamp) {
+          byUser[k].latestTimestamp = ts;
+          byUser[k].latestTimeLabel = r.time || "";
+        }
       });
 
       const ranked = Object.values(byUser).map(u => {
@@ -1624,7 +1644,14 @@
           total: datesArr.length,
           streak: calculateStreak(datesArr)
         };
-      }).sort((a, b) => (b.total - a.total) || (b.streak - a.streak));
+      }).sort((a, b) => {
+        // 1. Ưu tiên tổng số ngày đã điểm danh (nhiều hơn xếp trên)
+        if (b.total !== a.total) return b.total - a.total;
+        // 2. Nếu bằng nhau -> xếp theo số Streak đang sở hữu (cao hơn xếp trên)
+        if (b.streak !== a.streak) return b.streak - a.streak;
+        // 3. Nếu tiếp tục bằng nhau -> xếp theo thời gian điểm danh (sớm hơn xếp trên)
+        return a.latestTimestamp - b.latestTimestamp;
+      });
 
       const medals = ["🥇", "🥈", "🥉"];
       box.innerHTML = ranked.map((u, idx) => `
@@ -1635,12 +1662,12 @@
             </span>
             <div class="min-w-0">
               <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${u.fullName}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">${u.unit} • Tổng <strong>${u.total}</strong> ngày</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${u.unit} • <strong>${u.total}</strong> ngày${u.latestTimeLabel ? ` • ${u.latestTimeLabel}` : ""}</div>
             </div>
           </div>
           <div class="shrink-0 text-right">
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[11px] font-extrabold ${u.streak > 0 ? 'bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}">
-              🔥 Chuỗi ${u.streak} ngày
+              🔥 Streak ${u.streak}
             </span>
           </div>
         </div>
@@ -1663,9 +1690,9 @@
       const streak = calculateStreak(mineDates);
       const txtEl = document.getElementById("wateringReminderText");
       if (streak > 0) {
-        txtEl.innerHTML = `Xin chào <strong>${user.fullName}</strong>! Bạn đang có <strong class="text-orange-600 dark:text-orange-400">🔥 chuỗi ${streak} ngày tưới cây liên tiếp</strong>. Đừng quên điểm danh hôm nay để không bị mất chuỗi nhé!`;
+        txtEl.innerHTML = `Xin chào <strong>${user.fullName}</strong>! Bạn đang có <strong class="text-orange-600 dark:text-orange-400">🔥 Streak ${streak} ngày liên tiếp</strong>. Đừng quên điểm danh hôm nay để không bị mất Streak nhé!`;
       } else {
-        txtEl.innerHTML = `Xin chào <strong>${user.fullName}</strong>! Hôm nay bạn chưa điểm danh tưới cây. Hãy điểm danh ngay để bắt đầu chuỗi ngày xanh và ghi tên lên Bảng Xếp Hạng nhé!`;
+        txtEl.innerHTML = `Xin chào <strong>${user.fullName}</strong>! Hôm nay bạn chưa điểm danh tưới cây. Hãy điểm danh ngay để bắt đầu Streak và ghi tên lên Bảng Xếp Hạng nhé!`;
       }
       document.getElementById("wateringReminderModal").classList.remove("hidden");
       lucide.createIcons();
@@ -1703,12 +1730,12 @@
       const doneToday = !!STATE.watering[`${uKey}_${todayISO()}`];
 
       if (doneToday) {
-        const myStreak = calculateStreak(mine.map(r => r.date)); statusBox.innerHTML = `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ ${user.fullName} đã điểm danh hôm nay!</span> • <strong class="text-orange-600 dark:text-orange-400">🔥 Chuỗi ${myStreak} ngày liên tiếp</strong>`;
+        const myStreak = calculateStreak(mine.map(r => r.date)); statusBox.innerHTML = `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ ${user.fullName} đã điểm danh hôm nay!</span> • <strong class="text-orange-600 dark:text-orange-400">🔥 Streak ${myStreak} ngày</strong>`;
         btn.disabled = true;
         btn.className = "w-full py-3 rounded-xl bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-bold cursor-not-allowed flex items-center justify-center gap-2";
         btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Đã Điểm Danh Hôm Nay`;
       } else {
-        const myStreak = calculateStreak(mine.map(r => r.date)); statusBox.innerHTML = `Xin chào <strong>${user.fullName}</strong>${user.className ? ` (Lớp ${user.className})` : ""} • <strong class="text-orange-600 dark:text-orange-400">🔥 Chuỗi hiện tại: ${myStreak} ngày</strong>. Hôm nay bạn chưa điểm danh!`;
+        const myStreak = calculateStreak(mine.map(r => r.date)); statusBox.innerHTML = `Xin chào <strong>${user.fullName}</strong>${user.className ? ` (Lớp ${user.className})` : ""} • <strong class="text-orange-600 dark:text-orange-400">🔥 Streak hiện tại: ${myStreak} ngày</strong>. Hôm nay bạn chưa điểm danh!`;
         btn.disabled = false;
         btn.className = "w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition-all flex items-center justify-center gap-2";
         btn.innerHTML = `<i data-lucide="droplet" class="w-4 h-4"></i> Điểm Danh Đã Tưới Cây Hôm Nay`;
