@@ -152,20 +152,23 @@
       animation: snappyViewIn 0.22s var(--fluid-ease) both;
     }
 
-    /* Giọt nước lỏng chảy qua lại trên thanh Menu & Tab (bám đúng 1 mục, không bị kéo 2 dòng) */
+    /* Giọt nước lỏng nhỏ gọn chảy qua lại — chỉ ôm đúng 1 mục đang mở */
     .water-drop-pill {
       position: absolute;
       top: 0;
+      bottom: auto !important;
       left: 0;
       border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.28));
-      border: 1px solid rgba(14, 165, 233, 0.45);
-      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7), 0 4px 14px rgba(14, 165, 233, 0.22);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(16, 185, 129, 0.26));
+      border: 1px solid rgba(14, 165, 233, 0.48);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(14, 165, 233, 0.18);
       pointer-events: none;
       z-index: 0;
-      transition: transform 0.34s var(--water-ease), width 0.34s var(--water-ease), height 0.34s var(--water-ease), opacity 0.2s ease;
+      transition: transform 0.32s var(--water-ease), width 0.32s var(--water-ease), height 0.32s var(--water-ease), opacity 0.18s ease;
       will-change: transform, width, height;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     html.dark .water-drop-pill {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(16, 185, 129, 0.35));
       border-color: rgba(56, 189, 248, 0.5);
@@ -467,16 +470,18 @@
 
     <!-- ==================== VIEW 2: TUYÊN TRUYỀN & BÁO CÁO ĐẦY ĐỦ 3 CHỦ ĐỀ ==================== -->
     <section id="view-propaganda" class="view-section space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
         <div>
           <span class="text-xs font-mono font-bold uppercase text-taynguyen-red dark:text-amber-400">Toàn văn tuyên truyền &amp; báo cáo khoa học</span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Tuyên Truyền &amp; Chi Tiết 3 Dự Án (A – B – C)</h2>
         </div>
-        <div id="propTabBar" class="relative inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-          <span id="propWaterDrop" class="water-drop-pill opacity-0" aria-hidden="true"></span>
-          <button type="button" onclick="switchPropTab('A')" id="prop-btn-A" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300">Chủ đề A: Trường Học Xanh</button>
-          <button type="button" onclick="switchPropTab('B')" id="prop-btn-B" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Chủ đề B: Giảm Rác Nhựa</button>
-          <button type="button" onclick="switchPropTab('C')" id="prop-btn-C" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Chủ đề C: Nước Tiết Kiệm</button>
+        <div class="max-w-full overflow-x-auto no-scrollbar pb-0.5">
+          <div id="propTabBar" class="relative inline-flex flex-nowrap items-center gap-0.5 p-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span id="propWaterDrop" class="water-drop-pill opacity-0" aria-hidden="true"></span>
+            <button type="button" onclick="switchPropTab('A')" id="prop-btn-A" class="prop-tab-btn active-prop relative z-10 px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap text-emerald-800 dark:text-emerald-300">Chủ đề A: Trường Học Xanh</button>
+            <button type="button" onclick="switchPropTab('B')" id="prop-btn-B" class="prop-tab-btn relative z-10 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300">Chủ đề B: Giảm Rác Nhựa</button>
+            <button type="button" onclick="switchPropTab('C')" id="prop-btn-C" class="prop-tab-btn relative z-10 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300">Chủ đề C: Nước Tiết Kiệm</button>
+          </div>
         </div>
       </div>
 
@@ -1472,11 +1477,16 @@
     function moveWaterDrop(pillId, targetBtn) {
       const pill = document.getElementById(pillId);
       if (!pill || !targetBtn || targetBtn.offsetWidth === 0) return;
+      // Giọt nước ôm sát và gọn hơn 2px để không bao giờ trùm sang nút bên cạnh
+      const insetX = 2;
+      const insetY = 2;
+      const w = Math.max(24, targetBtn.offsetWidth - insetX * 2);
+      const h = Math.max(22, targetBtn.offsetHeight - insetY * 2);
       pill.classList.add("flowing");
       pill.style.opacity = "1";
-      pill.style.width = `${targetBtn.offsetWidth}px`;
-      pill.style.height = `${targetBtn.offsetHeight}px`;
-      pill.style.transform = `translate3d(${targetBtn.offsetLeft}px, ${targetBtn.offsetTop}px, 0)`;
+      pill.style.width = `${w}px`;
+      pill.style.height = `${h}px`;
+      pill.style.transform = `translate3d(${targetBtn.offsetLeft + insetX}px, ${targetBtn.offsetTop + insetY}px, 0)`;
       clearTimeout(pill._flowTimer);
       pill._flowTimer = setTimeout(() => pill.classList.remove("flowing"), 240);
     }
@@ -1532,10 +1542,10 @@
       ["A", "B", "C"].forEach(k => {
         const b = document.getElementById(`prop-btn-${k}`);
         if (k === tab) {
-          b.className = `prop-tab-btn active-prop relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold ${textColors[k]}`;
+          b.className = `prop-tab-btn active-prop relative z-10 px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap ${textColors[k]}`;
           requestAnimationFrame(() => moveWaterDrop("propWaterDrop", b));
         } else {
-          b.className = "prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+          b.className = "prop-tab-btn relative z-10 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
         }
       });
     }
@@ -1871,6 +1881,14 @@
       localStorage.removeItem(LOCAL_KEYS.ADMIN_ACTIVE);
       refreshAllUI();
       switchNav("home");
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const aNav = document.querySelector("#desktopNav .nav-btn.font-extrabold");
+          if (aNav) moveWaterDrop("navWaterDrop", aNav);
+          const aProp = document.querySelector("#propTabBar .prop-tab-btn.active-prop");
+          if (aProp) moveWaterDrop("propWaterDrop", aProp);
+        });
+      }
       showToast("Đã đăng xuất.", "info");
     }
 
@@ -1901,10 +1919,26 @@
       if (u && u.isAdmin) {
         showToast("Tài khoản Giáo viên luôn có sẵn quyền Admin.", "info");
         switchNav("home");
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const aNav = document.querySelector("#desktopNav .nav-btn.font-extrabold");
+          if (aNav) moveWaterDrop("navWaterDrop", aNav);
+          const aProp = document.querySelector("#propTabBar .prop-tab-btn.active-prop");
+          if (aProp) moveWaterDrop("propWaterDrop", aProp);
+        });
+      }
         return;
       }
       syncAuthState();
       switchNav("home");
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const aNav = document.querySelector("#desktopNav .nav-btn.font-extrabold");
+          if (aNav) moveWaterDrop("navWaterDrop", aNav);
+          const aProp = document.querySelector("#propTabBar .prop-tab-btn.active-prop");
+          if (aProp) moveWaterDrop("propWaterDrop", aProp);
+        });
+      }
       showToast("Đã thoát chế độ Admin.", "info");
     }
 
@@ -2323,6 +2357,14 @@
       renderQuiz();
       filterEval("ALL");
       switchNav("home");
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const aNav = document.querySelector("#desktopNav .nav-btn.font-extrabold");
+          if (aNav) moveWaterDrop("navWaterDrop", aNav);
+          const aProp = document.querySelector("#propTabBar .prop-tab-btn.active-prop");
+          if (aProp) moveWaterDrop("propWaterDrop", aProp);
+        });
+      }
       await syncFromCloud();
       checkWateringReminder();
       // Tự động đồng bộ dữ liệu mới mỗi 15 giây giữa các máy
