@@ -99,61 +99,81 @@
     .orb-float { animation: floatOrb 9s ease-in-out infinite; }
     .orb-float-delay { animation: floatOrb 12s ease-in-out infinite reverse; }
 
-    /* Hiệu ứng chuyển động mượt mà phong cách Samsung One UI (Spring & Fluid Motion) */
+    /* Hiệu ứng chuyển cảnh siêu mượt, nhanh nhạy (60fps GPU) + Giọt nước chảy qua lại */
     :root {
-      --oneui-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --oneui-spring: cubic-bezier(0.175, 0.885, 0.32, 1.18);
+      --fluid-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+      --water-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
     }
 
     button, a, select, input, textarea {
-      transition: transform 0.28s var(--oneui-ease),
-                  background-color 0.28s var(--oneui-ease),
-                  border-color 0.28s var(--oneui-ease),
-                  box-shadow 0.28s var(--oneui-ease),
-                  opacity 0.25s ease;
+      transition: transform 0.18s var(--fluid-ease),
+                  background-color 0.18s ease,
+                  border-color 0.18s ease,
+                  color 0.18s ease,
+                  box-shadow 0.2s ease;
     }
     button:active:not(:disabled) {
       transform: scale(0.96);
     }
 
     .ethnic-card {
-      background: rgba(255, 255, 255, 0.93);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(217, 119, 6, 0.18);
-      box-shadow: 0 8px 28px -6px rgba(69, 26, 3, 0.07);
-      border-radius: 1.75rem;
-      transition: transform 0.45s var(--oneui-ease),
-                  box-shadow 0.45s var(--oneui-ease),
-                  border-color 0.35s ease, background-color 0.35s ease;
+      box-shadow: 0 6px 22px -6px rgba(69, 26, 3, 0.07);
+      border-radius: 1.5rem;
+      transition: transform 0.22s var(--fluid-ease),
+                  box-shadow 0.22s var(--fluid-ease),
+                  border-color 0.2s ease;
     }
     html.dark .ethnic-card {
-      background: rgba(18, 26, 38, 0.9);
+      background: rgba(18, 26, 38, 0.92);
       border-color: rgba(245, 158, 11, 0.18);
-      box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
     }
     .ethnic-card:hover {
-      transform: translateY(-4px) scale(1.005);
-      border-color: rgba(217, 119, 6, 0.48);
-      box-shadow: 0 20px 42px -12px rgba(153, 27, 27, 0.14);
+      transform: translateY(-2px);
+      border-color: rgba(217, 119, 6, 0.45);
+      box-shadow: 0 14px 30px -10px rgba(153, 27, 27, 0.12);
     }
 
+    /* Chuyển cảnh nhanh & mượt (không dùng filter blur gây giật lag) */
     .view-section { display: none; }
     .view-section.active-view {
       display: block;
-      animation: oneUiViewEnter 0.55s var(--oneui-ease) both;
+      animation: snappyViewIn 0.24s var(--fluid-ease) both;
+      will-change: transform, opacity;
     }
-    @keyframes oneUiViewEnter {
-      0% { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(4px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    @keyframes snappyViewIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .prop-panel:not(.hidden) {
-      animation: oneUiTabEnter 0.48s var(--oneui-ease) both;
+      animation: snappyViewIn 0.22s var(--fluid-ease) both;
     }
-    @keyframes oneUiTabEnter {
-      0% { opacity: 0; transform: translateY(14px) scale(0.99); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Giọt nước lỏng chảy qua lại trên thanh Menu & Tab */
+    .water-drop-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.28));
+      border: 1px solid rgba(14, 165, 233, 0.45);
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7), 0 4px 14px rgba(14, 165, 233, 0.22);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.36s var(--water-ease), width 0.36s var(--water-ease), opacity 0.2s ease;
+      will-change: transform, width;
+    }
+    html.dark .water-drop-pill {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(16, 185, 129, 0.35));
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.2), 0 4px 14px rgba(14, 165, 233, 0.25);
+    }
+    .water-drop-pill.flowing {
+      border-radius: 42% 58% 58% 42% / 55% 45% 55% 45%;
     }
 
     /* Thông báo nổi giữa màn hình kiểu Samsung One UI */
@@ -246,17 +266,18 @@
         </button>
 
         <!-- MENU TÁCH BIỆT (DESKTOP) -->
-        <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
-          <button type="button" onclick="switchNav('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-xl transition-all">Trang chủ</button>
-          <button type="button" onclick="switchNav('propaganda')" id="nav-propaganda" class="nav-btn px-3 py-2 rounded-xl transition-all">Tuyên truyền &amp; 3 Dự án</button>
-          <button type="button" onclick="switchNav('water-report')" id="nav-water-report" class="nav-btn px-3 py-2 rounded-xl transition-all">Báo hỏng KTX</button>
-          <button type="button" onclick="switchNav('interactive')" id="nav-interactive" class="nav-btn px-3 py-2 rounded-xl transition-all">Tương tác Xanh</button>
-          <button type="button" onclick="switchNav('team')" id="nav-team" class="nav-btn px-3 py-2 rounded-xl transition-all">Đội ngũ 11A1</button>
+        <nav id="desktopNav" class="relative hidden xl:flex items-center gap-1 text-xs font-semibold p-1 rounded-full bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          <span id="navWaterDrop" class="water-drop-pill opacity-0" aria-hidden="true"></span>
+          <button type="button" onclick="switchNav('home')" id="nav-home" class="nav-btn relative z-10 px-3.5 py-1.5 rounded-full transition-colors">Trang chủ</button>
+          <button type="button" onclick="switchNav('propaganda')" id="nav-propaganda" class="nav-btn relative z-10 px-3.5 py-1.5 rounded-full transition-colors">Tuyên truyền &amp; 3 Dự án</button>
+          <button type="button" onclick="switchNav('water-report')" id="nav-water-report" class="nav-btn relative z-10 px-3.5 py-1.5 rounded-full transition-colors">Báo hỏng KTX</button>
+          <button type="button" onclick="switchNav('interactive')" id="nav-interactive" class="nav-btn relative z-10 px-3.5 py-1.5 rounded-full transition-colors">Tương tác Xanh</button>
+          <button type="button" onclick="switchNav('team')" id="nav-team" class="nav-btn relative z-10 px-3.5 py-1.5 rounded-full transition-colors">Đội ngũ 11A1</button>
           <!-- Chỉ hiện cho Ban giám khảo -->
           <button type="button" onclick="switchNav('evaluation')" id="nav-evaluation" class="nav-btn hidden px-3 py-2 rounded-xl text-white bg-gradient-to-r from-taynguyen-red to-taynguyen-ochre shadow-sm">
             Hồ Sơ Đánh Giá (300đ)
           </button>
-          <!-- Hiện cho Giáo viên đã xác thực hoặc nhập mã Admin asean20260 -->
+          <!-- Hiện cho Quản trị viên -->
           <button type="button" onclick="switchNav('admin')" id="nav-admin" class="nav-btn hidden px-3 py-2 rounded-xl text-white bg-gradient-to-r from-emerald-700 to-teal-600 shadow-sm">
             Quản trị Admin
           </button>
@@ -452,10 +473,11 @@
           <span class="text-xs font-mono font-bold uppercase text-taynguyen-red dark:text-amber-400">Toàn văn tuyên truyền &amp; báo cáo khoa học</span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Tuyên Truyền &amp; Chi Tiết 3 Dự Án (A – B – C)</h2>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="switchPropTab('A')" id="prop-btn-A" class="prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow">Chủ đề A: Trường Học Xanh</button>
-          <button type="button" onclick="switchPropTab('B')" id="prop-btn-B" class="prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Chủ đề B: Giảm Rác Nhựa</button>
-          <button type="button" onclick="switchPropTab('C')" id="prop-btn-C" class="prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Chủ đề C: Nước Tiết Kiệm</button>
+        <div id="propTabBar" class="relative inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <span id="propWaterDrop" class="water-drop-pill opacity-0" aria-hidden="true"></span>
+          <button type="button" onclick="switchPropTab('A')" id="prop-btn-A" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300">Chủ đề A: Trường Học Xanh</button>
+          <button type="button" onclick="switchPropTab('B')" id="prop-btn-B" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Chủ đề B: Giảm Rác Nhựa</button>
+          <button type="button" onclick="switchPropTab('C')" id="prop-btn-C" class="prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Chủ đề C: Nước Tiết Kiệm</button>
         </div>
       </div>
 
@@ -514,6 +536,21 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- BẢNG XẾP HẠNG CÔNG KHAI ĐIỂM DANH TƯỚI CÂY & CHUỖI NGÀY LIÊN TIẾP (STREAK) -->
+        <div class="ethnic-card p-6 border-t-4 border-t-emerald-500">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">Công khai toàn trường • Cập nhật tự động</span>
+              <h4 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+                Bảng Xếp Hạng Tưới Cây &amp; Chuỗi Ngày Liên Tiếp
+              </h4>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">🔥 Chuỗi chỉ giữ khi tưới liên tục không nghỉ ngày nào</span>
+          </div>
+          <div id="wateringLeaderboardList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
 
         <!-- Toàn bộ 5 tiêu chí Chủ đề A + Bảng kinh phí -->
@@ -951,7 +988,7 @@
       <div id="evaluationCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== VIEW 7: BẢNG QUẢN TRỊ ADMIN (GIÁO VIÊN XÁC THỰC / MÃ asean20260) ==================== -->
+    <!-- ==================== VIEW 7: BẢNG QUẢN TRỊ ADMIN ==================== -->
     <section id="view-admin" class="view-section space-y-6">
       <div class="ethnic-card p-6 bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -1069,7 +1106,7 @@
           <label class="block text-xs font-bold uppercase mb-1">Truy cập với tư cách là ai? *</label>
           <select id="regRole" required onchange="updateRegisterDynamicFields()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold">
             <option value="Học sinh">Học sinh</option>
-            <option value="Giáo viên">Giáo viên (Yêu cầu mã quản trị viên → Tự động có quyền Admin)</option>
+            <option value="Giáo viên">Giáo viên</option>
             <option value="Ban giám khảo">Ban giám khảo (Mở Hồ Sơ Đánh Giá 300đ)</option>
             <option value="Khác">Khác</option>
           </select>
@@ -1078,8 +1115,8 @@
         <!-- Ô nhập mã quản trị viên CHỈ HIỆN KHI CHỌN GIÁO VIÊN -->
         <div id="regTeacherCodeBox" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-400 space-y-1.5">
           <label class="block text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase">Mã quản trị viên xác nhận Giáo viên *</label>
-          <input id="regTeacherAdminCode" type="password" placeholder="Nhập mã quản trị viên..." class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-900" />
-          <p class="text-[11px] text-emerald-700 dark:text-emerald-400">Sau khi xác nhận, tài khoản Giáo viên sẽ được cấp sẵn chức năng Admin mà không cần nhập lại mã.</p>
+          <input id="regTeacherAdminCode" type="password" autocomplete="new-password" value="" placeholder="Giáo viên tự nhập mã quản trị viên..." class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-900" />
+          <p class="text-[11px] text-emerald-700 dark:text-emerald-400">Vui lòng tự nhập mã quản trị viên do nhà trường cấp để xác nhận tư cách Giáo viên.</p>
         </div>
 
         <!-- Trường học -->
@@ -1121,7 +1158,7 @@
         <button type="button" onclick="closeAdminCodeModal()" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form onsubmit="verifyAdminCode(event)" class="space-y-3">
-        <input id="adminCodeInput" type="password" required placeholder="Nhập mã quản trị viên..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono" />
+        <input id="adminCodeInput" type="password" autocomplete="new-password" required placeholder="Nhập mã quản trị viên..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono" />
         <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Xác Nhận Mã Admin</button>
       </form>
     </div>
@@ -1136,6 +1173,29 @@
       </div>
       <div class="p-4 flex justify-center max-h-[80vh] overflow-auto">
         <img id="lightboxImg" src="" alt="" class="max-h-[72vh] object-contain rounded-xl" />
+      </div>
+    </div>
+  </div>
+
+  <!-- THÔNG BÁO NHẮC NHỞ ĐIỂM DANH TƯỚI CÂY TRỰC TIẾP TRÊN MÀN HÌNH -->
+  <div id="wateringReminderModal" class="fixed inset-0 z-[90] hidden bg-slate-950/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-400 dark:border-emerald-600 text-center space-y-4 toast-center-show" style="transform:none;animation:snappyViewIn 0.25s ease both;">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <i data-lucide="sprout" class="w-8 h-8"></i>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">Hôm nay bạn chưa điểm danh tưới cây!</h3>
+        <p id="wateringReminderText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+          Hãy dành 10 giây điểm danh tưới cây để tích lũy chuỗi ngày liên tiếp và leo lên Bảng Xếp Hạng Xanh của Trường Đam San nhé!
+        </p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button type="button" onclick="dismissWateringReminder()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold">
+          Để sau
+        </button>
+        <button type="button" onclick="goToWateringFromReminder()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow">
+          Điểm danh ngay 🌱
+        </button>
       </div>
     </div>
   </div>
@@ -1409,6 +1469,18 @@
       }
     }
 
+    /* ===== HIỆU ỨNG GIỌT NƯỚC CHẢY QUA LẠI KHI CHUYỂN MỤC ===== */
+    function moveWaterDrop(pillId, targetBtn) {
+      const pill = document.getElementById(pillId);
+      if (!pill || !targetBtn || targetBtn.offsetWidth === 0) return;
+      pill.classList.add("flowing");
+      pill.style.opacity = "1";
+      pill.style.width = `${targetBtn.offsetWidth}px`;
+      pill.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
+      clearTimeout(pill._flowTimer);
+      pill._flowTimer = setTimeout(() => pill.classList.remove("flowing"), 260);
+    }
+
     /* ===== SPA NAVIGATION ===== */
     function switchNav(viewId) {
       document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active-view"));
@@ -1417,17 +1489,25 @@
 
       document.querySelectorAll(".nav-btn").forEach(b => {
         if (!b.classList.contains("bg-gradient-to-r")) {
-          b.className = "nav-btn px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-slate-800 transition-all";
+          b.className = "nav-btn relative z-10 px-3.5 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 transition-colors";
         }
       });
       const active = document.getElementById(`nav-${viewId}`);
       if (active && !active.classList.contains("bg-gradient-to-r")) {
-        active.className = "nav-btn px-3 py-2 rounded-xl text-taynguyen-red dark:text-amber-300 font-extrabold bg-amber-100/80 dark:bg-slate-800 border border-amber-300/70 dark:border-amber-600/50 transition-all";
+        active.className = "nav-btn relative z-10 px-3.5 py-1.5 rounded-full text-sky-900 dark:text-sky-200 font-extrabold transition-colors";
+        requestAnimationFrame(() => moveWaterDrop("navWaterDrop", active));
+      } else {
+        const pill = document.getElementById("navWaterDrop");
+        if (pill) pill.style.opacity = "0";
       }
       document.getElementById("mobileMenu").classList.add("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (viewId === "home") setTimeout(initHomeCharts, 80);
-      if (viewId === "propaganda") renderWateringUI();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (viewId === "home") setTimeout(initHomeCharts, 40);
+      if (viewId === "propaganda") {
+        renderWateringUI();
+        const curPropBtn = document.querySelector(".prop-tab-btn.active-prop") || document.getElementById("prop-btn-A");
+        requestAnimationFrame(() => moveWaterDrop("propWaterDrop", curPropBtn));
+      }
       if (viewId === "admin") { syncFromCloud(true).then(renderAdminPanel); }
       if (viewId === "water-report") { updateReportAutoFill(); renderIncidents(); }
       if (viewId === "interactive") { renderPledgeSection(); renderPledgeWall(); }
@@ -1441,10 +1521,15 @@
     function switchPropTab(tab) {
       document.querySelectorAll(".prop-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById(`prop-panel-${tab}`).classList.remove("hidden");
-      const activeColors = { A: "bg-emerald-600 text-white shadow", B: "bg-amber-600 text-white shadow", C: "bg-sky-600 text-white shadow" };
+      const textColors = { A: "text-emerald-800 dark:text-emerald-300", B: "text-amber-800 dark:text-amber-300", C: "text-sky-800 dark:text-sky-300" };
       ["A", "B", "C"].forEach(k => {
         const b = document.getElementById(`prop-btn-${k}`);
-        b.className = `prop-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${k === tab ? activeColors[k] : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700"}`;
+        if (k === tab) {
+          b.className = `prop-tab-btn active-prop relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold ${textColors[k]}`;
+          requestAnimationFrame(() => moveWaterDrop("propWaterDrop", b));
+        } else {
+          b.className = "prop-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+        }
       });
     }
 
@@ -1491,6 +1576,110 @@
       }
     }
 
+
+    /* ===== TÍNH CHUỖI NGÀY TƯỚI CÂY LIÊN TIẾP (STREAK) & BẢNG XẾP HẠNG ===== */
+    function shiftDateISO(isoStr, deltaDays) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
+    function calculateStreak(dateList) {
+      const set = new Set(dateList);
+      const today = todayISO();
+      const yesterday = shiftDateISO(today, -1);
+      // Nếu hôm nay đã tưới -> đếm ngược từ hôm nay; nếu chưa nhưng hôm qua có tưới -> đếm ngược từ hôm qua; ngược lại mất chuỗi (0)
+      let cursor = set.has(today) ? today : (set.has(yesterday) ? yesterday : null);
+      if (!cursor) return 0;
+      let streak = 0;
+      while (set.has(cursor)) {
+        streak++;
+        cursor = shiftDateISO(cursor, -1);
+      }
+      return streak;
+    }
+
+    function renderWateringLeaderboard() {
+      const box = document.getElementById("wateringLeaderboardList");
+      if (!box) return;
+      const all = getWateringList();
+      if (!all.length) {
+        box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-6">Chưa có dữ liệu điểm danh tưới cây. Hãy là người đầu tiên ghi tên lên Bảng Xếp Hạng!</div>`;
+        return;
+      }
+
+      const byUser = {};
+      all.forEach(r => {
+        const k = safeKey(r.username);
+        if (!byUser[k]) {
+          byUser[k] = { username: k, fullName: r.fullName, unit: r.unit, dates: new Set() };
+        }
+        if (r.date) byUser[k].dates.add(r.date);
+      });
+
+      const ranked = Object.values(byUser).map(u => {
+        const datesArr = Array.from(u.dates);
+        return {
+          ...u,
+          total: datesArr.length,
+          streak: calculateStreak(datesArr)
+        };
+      }).sort((a, b) => (b.total - a.total) || (b.streak - a.streak));
+
+      const medals = ["🥇", "🥈", "🥉"];
+      box.innerHTML = ranked.map((u, idx) => `
+        <div class="p-3.5 rounded-2xl border ${idx === 0 ? 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700' : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700'} flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-mono font-black text-sm shrink-0">
+              ${medals[idx] || ("#" + (idx + 1))}
+            </span>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${u.fullName}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${u.unit} • Tổng <strong>${u.total}</strong> ngày</div>
+            </div>
+          </div>
+          <div class="shrink-0 text-right">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[11px] font-extrabold ${u.streak > 0 ? 'bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}">
+              🔥 Chuỗi ${u.streak} ngày
+            </span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ===== THÔNG BÁO NHẮC NHỞ ĐIỂM DANH TƯỚI CÂY KHI VÀO WEBSITE ===== */
+    let _reminderShownThisSession = false;
+    function checkWateringReminder(force = false) {
+      const user = getCurrentUser();
+      if (!user || !STATE.loaded) return;
+      if (_reminderShownThisSession && !force) return;
+
+      const uKey = safeKey(user.username);
+      const doneToday = !!STATE.watering[`${uKey}_${todayISO()}`];
+      if (doneToday) return;
+
+      _reminderShownThisSession = true;
+      const mineDates = getWateringList().filter(r => safeKey(r.username) === uKey).map(r => r.date);
+      const streak = calculateStreak(mineDates);
+      const txtEl = document.getElementById("wateringReminderText");
+      if (streak > 0) {
+        txtEl.innerHTML = `Xin chào <strong>${user.fullName}</strong>! Bạn đang có <strong class="text-orange-600 dark:text-orange-400">🔥 chuỗi ${streak} ngày tưới cây liên tiếp</strong>. Đừng quên điểm danh hôm nay để không bị mất chuỗi nhé!`;
+      } else {
+        txtEl.innerHTML = `Xin chào <strong>${user.fullName}</strong>! Hôm nay bạn chưa điểm danh tưới cây. Hãy điểm danh ngay để bắt đầu chuỗi ngày xanh và ghi tên lên Bảng Xếp Hạng nhé!`;
+      }
+      document.getElementById("wateringReminderModal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function dismissWateringReminder() {
+      document.getElementById("wateringReminderModal").classList.add("hidden");
+    }
+
+    function goToWateringFromReminder() {
+      dismissWateringReminder();
+      openPropagandaTab("A");
+    }
+
     function renderWateringUI() {
       const all = getWateringList();
       document.getElementById("qrTotalBadge").textContent = `${all.length} lượt toàn trường`;
@@ -1514,12 +1703,12 @@
       const doneToday = !!STATE.watering[`${uKey}_${todayISO()}`];
 
       if (doneToday) {
-        statusBox.innerHTML = `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ ${user.fullName} đã điểm danh tưới cây hôm nay!</span> (Mỗi ngày chỉ điểm danh 1 lần).`;
+        const myStreak = calculateStreak(mine.map(r => r.date)); statusBox.innerHTML = `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ ${user.fullName} đã điểm danh hôm nay!</span> • <strong class="text-orange-600 dark:text-orange-400">🔥 Chuỗi ${myStreak} ngày liên tiếp</strong>`;
         btn.disabled = true;
         btn.className = "w-full py-3 rounded-xl bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-bold cursor-not-allowed flex items-center justify-center gap-2";
         btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Đã Điểm Danh Hôm Nay`;
       } else {
-        statusBox.innerHTML = `Xin chào <strong>${user.fullName}</strong>${user.className ? ` (Lớp ${user.className})` : ""}. Hôm nay bạn chưa điểm danh tưới cây!`;
+        const myStreak = calculateStreak(mine.map(r => r.date)); statusBox.innerHTML = `Xin chào <strong>${user.fullName}</strong>${user.className ? ` (Lớp ${user.className})` : ""} • <strong class="text-orange-600 dark:text-orange-400">🔥 Chuỗi hiện tại: ${myStreak} ngày</strong>. Hôm nay bạn chưa điểm danh!`;
         btn.disabled = false;
         btn.className = "w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition-all flex items-center justify-center gap-2";
         btn.innerHTML = `<i data-lucide="droplet" class="w-4 h-4"></i> Điểm Danh Đã Tưới Cây Hôm Nay`;
@@ -1532,6 +1721,7 @@
             <span class="font-mono text-[10px] text-slate-500">${r.time}</span>
           </div>`).join("")
         : `<div class="text-slate-400">Bạn chưa có lượt điểm danh tưới cây nào.</div>`;
+      renderWateringLeaderboard();
       lucide.createIcons();
     }
 
@@ -1577,7 +1767,7 @@
 
       const isTeacher = (role === "Giáo viên");
       document.getElementById("regTeacherCodeBox").classList.toggle("hidden", !isTeacher);
-      document.getElementById("regTeacherAdminCode").required = isTeacher;
+      const tInput = document.getElementById("regTeacherAdminCode"); tInput.required = isTeacher; tInput.value = "";
     }
 
     async function handleRegister(e) {
@@ -1641,6 +1831,7 @@
         closeAuthModal();
         await syncFromCloud(true);
         showToast(`Xin chào ${found.fullName}!${found.isAdmin ? " Quyền Admin Giáo viên đã tự động kích hoạt." : ""}`);
+        setTimeout(() => checkWateringReminder(true), 600);
       } catch {
         showToast("Lỗi kết nối Firebase khi đăng nhập!", "error");
       }
@@ -2106,6 +2297,7 @@
       filterEval("ALL");
       switchNav("home");
       await syncFromCloud();
+      checkWateringReminder();
       // Tự động đồng bộ dữ liệu mới mỗi 15 giây giữa các máy
       setInterval(() => syncFromCloud(true), 15000);
     });
