@@ -99,15 +99,33 @@
     .orb-float { animation: floatOrb 9s ease-in-out infinite; }
     .orb-float-delay { animation: floatOrb 12s ease-in-out infinite reverse; }
 
+    /* Hiệu ứng chuyển động mượt mà phong cách Samsung One UI (Spring & Fluid Motion) */
+    :root {
+      --oneui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --oneui-spring: cubic-bezier(0.175, 0.885, 0.32, 1.18);
+    }
+
+    button, a, select, input, textarea {
+      transition: transform 0.28s var(--oneui-ease),
+                  background-color 0.28s var(--oneui-ease),
+                  border-color 0.28s var(--oneui-ease),
+                  box-shadow 0.28s var(--oneui-ease),
+                  opacity 0.25s ease;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
     .ethnic-card {
       background: rgba(255, 255, 255, 0.93);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(217, 119, 6, 0.2);
-      box-shadow: 0 8px 28px -6px rgba(69, 26, 3, 0.08);
-      border-radius: 1.5rem;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.3s ease, background-color 0.3s ease;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(217, 119, 6, 0.18);
+      box-shadow: 0 8px 28px -6px rgba(69, 26, 3, 0.07);
+      border-radius: 1.75rem;
+      transition: transform 0.45s var(--oneui-ease),
+                  box-shadow 0.45s var(--oneui-ease),
+                  border-color 0.35s ease, background-color 0.35s ease;
     }
     html.dark .ethnic-card {
       background: rgba(18, 26, 38, 0.9);
@@ -115,19 +133,36 @@
       box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45);
     }
     .ethnic-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(217, 119, 6, 0.5);
-      box-shadow: 0 16px 36px -10px rgba(153, 27, 27, 0.13);
+      transform: translateY(-4px) scale(1.005);
+      border-color: rgba(217, 119, 6, 0.48);
+      box-shadow: 0 20px 42px -12px rgba(153, 27, 27, 0.14);
     }
 
     .view-section { display: none; }
     .view-section.active-view {
       display: block;
-      animation: viewEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: oneUiViewEnter 0.55s var(--oneui-ease) both;
     }
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes oneUiViewEnter {
+      0% { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .prop-panel:not(.hidden) {
+      animation: oneUiTabEnter 0.48s var(--oneui-ease) both;
+    }
+    @keyframes oneUiTabEnter {
+      0% { opacity: 0; transform: translateY(14px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Thông báo nổi giữa màn hình kiểu Samsung One UI */
+    @keyframes oneUiToastIn {
+      0% { opacity: 0; transform: translate(-50%, -42%) scale(0.88); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    .toast-center-show {
+      animation: oneUiToastIn 0.38s var(--oneui-spring) both;
     }
 
     @keyframes alarmPulse {
@@ -485,27 +520,27 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 ethnic-card p-6 space-y-3 text-xs sm:text-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-              <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Báo Cáo Kết Quả Triển Khai 5 Tiêu Chí (Chủ đề A)</h4>
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Hành Trình Xanh Hóa Mái Trường Cùng “Mầm Xanh Tái Sinh”</h4>
               <span class="text-xs font-mono text-emerald-700 dark:text-emerald-400">Vy Triệu Mẫn • Nông Hoàng Lan</span>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
-              <div class="font-bold text-emerald-700 dark:text-emerald-400">1. Tiêu chí 1.1: Kế hoạch xây dựng và duy trì trường học xanh (20/20đ)</div>
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">🌿 Khởi nguồn từ ý tưởng không gian học tập ngập tràn nắng gió</div>
               <p class="text-slate-600 dark:text-slate-300">Ban hành Kế hoạch xây dựng cảnh quan trường học xanh, phát động thu gom rác thải nhựa và ươm mầm cây bóng mát; quy hoạch góc học tập và ban công KTX đón ánh sáng, gió tự nhiên; lập bảng dự trù kinh phí tiết kiệm tận dụng vật liệu tái chế tại chỗ.</p>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
-              <div class="font-bold text-emerald-700 dark:text-emerald-400">2. Tiêu chí 1.2: Hành động phát triển không gian xanh &amp; Mã QR thông minh</div>
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">🌱 “Trạm khởi động xanh” &amp; Bộ Kit ươm mầm gắn mã QR</div>
               <p class="text-slate-600 dark:text-slate-300">Triển khai “Trạm khởi động xanh” với Bộ Kit “Mầm Xanh Tái Sinh” ươm Muồng Hoàng Yến, Phượng Vĩ, Bằng Lăng bằng giá thể hữu cơ ủ tại vườn trường. Gắn mã QR tra cứu kỹ thuật chăm sóc và nhận Daily Green Message; bố trí thùng phân loại rác &amp; thay hệ thống đèn LED tiết kiệm điện.</p>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
-              <div class="font-bold text-emerald-700 dark:text-emerald-400">3. Tiêu chí 1.3: Giáo dục học sinh &amp; Chuyên đề giáo viên (20/20đ)</div>
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">📚 Học đi đôi với hành trong từng tiết học trải nghiệm</div>
               <p class="text-slate-600 dark:text-slate-300">Lồng ghép tái chế nhựa, kỹ thuật gieo ươm vào Sinh học, Công nghệ và Hoạt động trải nghiệm; mỗi học sinh trực tiếp chăm sóc 1 bộ kit đến khi hạ thổ; tổ chức sinh hoạt chuyên môn cho giáo viên về phương pháp hướng dẫn dự án khoa học – môi trường.</p>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
-              <div class="font-bold text-emerald-700 dark:text-emerald-400">4. Tiêu chí 1.4: Theo dõi kết quả &amp; Thi đua xanh (20/20đ)</div>
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">📱 Nhật ký tưới cây số hóa &amp; Phong trào thi đua giữa các lớp</div>
               <p class="text-slate-600 dark:text-slate-300">Ứng dụng công nghệ số kết nối mã QR để học sinh điểm danh nhật ký tưới cây hằng ngày, tự động thống kê tỷ lệ chăm sóc từng lớp và chấm điểm thi đua định kỳ dựa trên tỷ lệ nảy mầm, sức sống cây con và nề nếp vệ sinh phòng nội trú.</p>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
-              <div class="font-bold text-emerald-700 dark:text-emerald-400">5. Tiêu chí 1.5: Đồng hành cùng gia đình &amp; Cộng đồng (20/20đ)</div>
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">🤝 Lan tỏa lối sống xanh từ mái trường về tới từng gia đình</div>
               <p class="text-slate-600 dark:text-slate-300">Gửi tặng Bộ Kit “Mầm Xanh Tái Sinh” kèm thư ngỏ tới phụ huynh học sinh; phối hợp đoàn thể địa phương thực hiện chiến dịch “Đổi rác thải nhựa lấy bộ kit xanh”, vệ sinh môi trường và tuyên truyền lối sống xanh tại khu dân cư.</p>
             </div>
           </div>
@@ -565,7 +600,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 space-y-5">
             <div class="ethnic-card p-6 space-y-3 text-xs sm:text-sm">
-              <h4 class="text-base font-extrabold text-amber-800 dark:text-amber-400">I. Lý Do Chọn Đề Tài &amp; III. Những Điểm Mới Đột Phá</h4>
+              <h4 class="text-base font-extrabold text-amber-800 dark:text-amber-400">Câu Chuyện Ra Đời &amp; Những Điểm Sáng Tạo Nổi Bật</h4>
               <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
                 Khu vực Đông Nam Á chịu nhiều tác động từ rác thải nhựa và biến đổi khí hậu. Tại các trường nội trú, lượng vỏ chai nhựa thải ra hằng ngày khá lớn, đồng thời không gian sinh hoạt tập trung (giường tầng, rãnh cửa lùa, bàn học) tích tụ bụi mịn khó làm sạch bằng chổi. Đề tài <strong>“Chế tạo máy hút bụi mini tái chế từ vỏ chai nhựa phục vụ vệ sinh các vị trí khó xử lí tại khu nội trú”</strong> giải quyết đồng thời cả hai bài toán này.
               </p>
@@ -586,7 +621,7 @@
             </div>
 
             <div class="ethnic-card p-6 space-y-3 text-xs sm:text-sm">
-              <h4 class="text-base font-extrabold text-amber-800 dark:text-amber-400">II. Ý Nghĩa Khoa Học – Thực Tiễn &amp; IV. Mục Tiêu Nghiên Cứu</h4>
+              <h4 class="text-base font-extrabold text-amber-800 dark:text-amber-400">Giá Trị Thiết Thực Cho Đời Sống Học Sinh Nội Trú</h4>
               <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
                 <strong>Ý nghĩa khoa học:</strong> Vận dụng kiến thức liên môn Vật lý, Công nghệ, Mỹ thuật và Giáo dục môi trường; rèn luyện phương pháp quan sát, khảo sát, thu thập và phân tích dữ liệu môi trường học đường.
               </p>
@@ -599,7 +634,7 @@
             </div>
 
             <div class="ethnic-card p-6 space-y-2.5 text-xs sm:text-sm">
-              <h4 class="text-base font-extrabold text-amber-800 dark:text-amber-400">V. 6 Phương Pháp Nghiên Cứu Áp Dụng</h4>
+              <h4 class="text-base font-extrabold text-amber-800 dark:text-amber-400">Cách Nhóm Chúng Mình Tìm Hiểu &amp; Chế Tạo Sản Phẩm</h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>1. Quan sát:</strong> Khảo sát lớp học, sân trường, nhà vệ sinh, điểm tập kết rác.</div>
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>2. Khảo sát:</strong> Đo lượng chai thải hằng ngày &amp; kiểm tra khe bụi khó quét KTX.</div>
@@ -613,7 +648,7 @@
 
           <div class="lg:col-span-5 space-y-5">
             <div class="ethnic-card p-6">
-              <h4 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">VI. Vật Liệu &amp; Kinh Phí Dự Trù (Đầy đủ 8 mục)</h4>
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">Vật Liệu Tái Chế &amp; Chi Phí Siêu Tiết Kiệm</h4>
               <table class="w-full text-xs text-left">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 font-mono uppercase text-[10px]">
@@ -703,12 +738,12 @@
         <!-- 5 Biện pháp triển khai + Kết luận triển vọng -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 ethnic-card p-6 space-y-3 text-xs sm:text-sm">
-            <h4 class="text-base font-extrabold text-sky-800 dark:text-sky-400">5 Nhóm Biện Pháp Đồng Bộ (Bám Sát Tiêu Chí 3.1 – 3.5)</h4>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>Biện pháp 1 (3.1 – Kế hoạch &amp; Tổ chức):</strong> Xây dựng Kế hoạch “Ký túc xá Xanh”, thành lập “Tổ Tự quản Nước KTX” trực kiểm tra hằng ngày, ban hành “5 Quy tắc sử dụng nước tiết kiệm” &amp; dự trù ~280.000đ.</div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>Biện pháp 2 (3.2 – IoT &amp; Tuần hoàn nước):</strong> Lắp Module ESP32 CH340 + YF-S201 + phao điện tại 3 điểm nóng; hứng nước xả cuối khu giặt &amp; nước thải máy lọc RO tưới vườn rau tăng gia; 100% dùng bình nước cá nhân, thay gioăng vòi rỉ hằng tuần.</div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>Biện pháp 3 (3.3 – Truyền thông sáng tạo):</strong> Sản xuất Video 2 phút 30 giây “Một giọt nước đi – Một ý thức ở lại” chiếu giờ sinh hoạt tối KTX; in ép plastic bộ Infographic &amp; sticker “Khóa vòi ngay – Đừng để còi hú!”; demo mạch trong sinh hoạt STEM.</div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>Biện pháp 4 (3.4 – Số hóa &amp; Lan tỏa):</strong> Thống kê số lần còi báo động giảm dần theo tuần, công khai biểu đồ nước Trước – Sau, xếp hạng thi đua phòng ở và mã QR báo hỏng 10 giây.</div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>Biện pháp 5 (3.5 – Cộng đồng &amp; Open-source):</strong> Phát tờ rơi kèm QR mang về gia đình, thôn buôn bảo vệ nước giếng/suối; công khai toàn bộ sơ đồ mạch &amp; code ESP32 cho trường bạn nhân rộng.</div>
+            <h4 class="text-base font-extrabold text-sky-800 dark:text-sky-400">5 Giải Pháp Đồng Bộ Giữ Gìn Nguồn Nước Nội Trú</h4>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>1. Chung tay tổ chức “Tổ Tự quản Nước KTX”:</strong> Xây dựng Kế hoạch “Ký túc xá Xanh”, thành lập “Tổ Tự quản Nước KTX” trực kiểm tra hằng ngày, ban hành “5 Quy tắc sử dụng nước tiết kiệm” &amp; dự trù ~280.000đ.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>2. Ứng dụng công nghệ IoT &amp; Tuần hoàn nước tưới rau:</strong> Lắp Module ESP32 CH340 + YF-S201 + phao điện tại 3 điểm nóng; hứng nước xả cuối khu giặt &amp; nước thải máy lọc RO tưới vườn rau tăng gia; 100% dùng bình nước cá nhân, thay gioăng vòi rỉ hằng tuần.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>3. Truyền thông gần gũi bằng Video &amp; Infographic:</strong> Sản xuất Video 2 phút 30 giây “Một giọt nước đi – Một ý thức ở lại” chiếu giờ sinh hoạt tối KTX; in ép plastic bộ Infographic &amp; sticker “Khóa vòi ngay – Đừng để còi hú!”; demo mạch trong sinh hoạt STEM.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>4. Minh bạch số liệu &amp; Lan tỏa thói quen tiết kiệm:</strong> Thống kê số lần còi báo động giảm dần theo tuần, công khai biểu đồ nước Trước – Sau, xếp hạng thi đua phòng ở và mã QR báo hỏng 10 giây.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>5. Chia sẻ về thôn buôn &amp; Mở mã nguồn cho trường bạn:</strong> Phát tờ rơi kèm QR mang về gia đình, thôn buôn bảo vệ nước giếng/suối; công khai toàn bộ sơ đồ mạch &amp; code ESP32 cho trường bạn nhân rộng.</div>
           </div>
 
           <!-- Bảng dự trù kinh phí C + Chân ESP32 -->
@@ -1105,8 +1140,8 @@
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold border-l-4"></div>
+  <!-- TOAST THÔNG BÁO GIỮA MÀN HÌNH (SAMSUNG ONE UI STYLE) -->
+  <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] hidden w-[90%] max-w-md px-6 py-4 rounded-3xl shadow-2xl text-sm font-bold text-center backdrop-blur-xl border-2"></div>
 
   <!-- FOOTER -->
   <footer class="mt-auto bg-slate-950 text-slate-300">
@@ -1342,16 +1377,17 @@
     function showToast(msg, type = "success") {
       const t = document.getElementById("toast");
       const styles = {
-        success: "bg-slate-900 text-white border-emerald-500",
-        error: "bg-rose-950 text-white border-rose-500",
-        warning: "bg-amber-950 text-amber-50 border-amber-400",
-        info: "bg-sky-950 text-sky-50 border-sky-400"
+        success: "bg-slate-900/95 text-white border-emerald-400 shadow-emerald-950/40",
+        error: "bg-rose-950/95 text-white border-rose-400 shadow-rose-950/40",
+        warning: "bg-amber-950/95 text-amber-50 border-amber-400 shadow-amber-950/40",
+        info: "bg-sky-950/95 text-sky-50 border-sky-400 shadow-sky-950/40"
       };
-      t.textContent = msg;
-      t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold border-l-4 ${styles[type] || styles.success}`;
+      const icons = { success: "✅", error: "❌", warning: "⚠️", info: "💡" };
+      t.innerHTML = `<div class="flex flex-col items-center gap-1.5"><span class="text-xl">${icons[type] || "✨"}</span><span class="leading-snug">${msg}</span></div>`;
+      t.className = `fixed top-1/2 left-1/2 z-[100] w-[90%] max-w-md px-6 py-4 rounded-3xl shadow-2xl text-sm font-bold text-center backdrop-blur-xl border-2 toast-center-show ${styles[type] || styles.success}`;
       t.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3600);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
     }
 
     /* ===== SÁNG / TỐI (MẶC ĐỊNH SÁNG) ===== */
